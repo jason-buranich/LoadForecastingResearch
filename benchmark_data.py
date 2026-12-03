@@ -20,7 +20,7 @@ SHEET_MAP = {
 TIER_NAMES = {
     "T1": "Tier 1: ISO (GW)",
     "T2": "Tier 2: Regional/Substation (MW)",
-    "T3": "Tier 3: Facility/Feeder (kW)",
+    "T3": "Tier 3: Facility (kW)",
     "T4": "Tier 4: Microgrid (kW)",
 }
 
