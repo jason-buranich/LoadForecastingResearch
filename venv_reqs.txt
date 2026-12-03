@@ -21,3 +21,5 @@ gymnasium
 # Visualization and Development
 jupyter
 matplotlib
+seaborn
+adjustText
