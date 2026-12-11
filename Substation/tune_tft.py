@@ -12,7 +12,7 @@ from slidingWindow import create_safe_sequences
 from models import GridTransformer
 
 # 1-Hour Substation Configuration
-HORIZON = 96              # Predict 96 steps ahead (24 hours)
+HORIZON = 4              # Predict 4 steps ahead (1 hour)
 SEQ_LEN = 96             # 96 intervals = 24 hours of history
 TARGET_IDX = 1           
 COVARIATE_START_IDX = 2  
@@ -133,7 +133,7 @@ def main():
     # Configure MedianPruner to allow 5 startup trials before pruning, and 10 warmup epochs per trial
     # Allow 5 startup trials, but kill bad trials after just 3 epochs
     pruner = MedianPruner(n_startup_trials=5, n_warmup_steps=3, interval_steps=1)
-    study = optuna.create_study(direction="minimize", pruner=pruner, study_name="24hr_tft_opt")
+    study = optuna.create_study(direction="minimize", pruner=pruner, study_name="1hr_tft_opt")
     
     # Run 20 trials
     study.optimize(objective, n_trials=20, timeout=3600)

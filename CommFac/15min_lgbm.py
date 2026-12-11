@@ -1,9 +1,8 @@
 import numpy as np
-import torch
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 # Import components from the configured La Trobe pipeline
-from data import train_df, val_df, test_df, scaler
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import get_tabular_models
 from visualize import plot_single_model_forecast
@@ -39,35 +38,30 @@ def main():
     
     print("--- Starting 15-Minute-Ahead LightGBM Pipeline ---")
     
-    # Slice sequences using the exact same masking constraints as the PyTorch models
+    # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
-    )
-    X_val_hist, X_val_fut, Y_val = create_safe_sequences(
-        val_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     
-    # Combine Train + Val to maximize the data the gradient booster can see during fitting
-    X_train_full_hist = torch.cat([X_train_hist, X_val_hist], dim=0)
-    X_train_full_fut = torch.cat([X_train_fut, X_val_fut], dim=0)
+    # Flatten features into 2D matrices; flatten 1-step targets to 1D arrays
+    X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
+    Y_train_np = Y_train.numpy().ravel()
     
-    # Flatten the 1-step target to a 1D array (N_samples,)
-    Y_train_full = torch.cat([Y_train, Y_val], dim=0).numpy().flatten()
-    
-    # Flatten the features specifically for the tabular model
-    X_train_flat = flatten_sequences(X_train_full_hist, X_train_full_fut)
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
-    Y_test_np = Y_test.numpy().flatten()
+    Y_test_np = Y_test.numpy().ravel()
     
-    # Instantiate the models and extract the LightGBM instance (returns mlr, rf, lgbm)
+    print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
+    
+    # Instantiate standardized single-output LightGBM regressor from models.py (returns mlr, rf, lgbm)
     _, _, lgbm = get_tabular_models(horizon=HORIZON)
     
     print("Fitting LightGBM 15-Minute Predictor...")
     with TrainingTimer(use_cuda=False) as timer:
-        lgbm.fit(X_train_flat, Y_train_full)
+        lgbm.fit(X_train_flat, Y_train_np)
+        
     hw_metrics = profile_model_efficiency(
         model=lgbm,
         test_input=X_test_flat[0:1],
@@ -96,18 +90,18 @@ def main():
     print("\n--- 15-Minute-Ahead LightGBM Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
     
-    # Visualization
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
 
+    # Visualization
     plot_single_model_forecast(
-        targets_kw, 
-        preds_kw, 
-        start_idx=0, 
+        targets_kw,
+        preds_kw,
+        start_idx=0,
         horizon=96,
-        model_name="15-Min LightGBM", 
+        model_name="15-Min LightGBM",
         save_path='lgbm_15min_ahead_forecast.png'
     )
 

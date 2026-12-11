@@ -2,8 +2,8 @@ import numpy as np
 import torch
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import components from the newly configured La Trobe pipeline
-from data import train_df, val_df, test_df, scaler
+# Import components from the configured La Trobe pipeline
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import get_tabular_models
 from visualize import plot_single_model_forecast
@@ -39,50 +39,41 @@ def main():
     
     print("--- Starting 1-Hour-Ahead MLR Baseline Pipeline ---")
     
-    # Slice sequences using the exact same masking constraints as the PyTorch models
+    # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
-    )
-    X_val_hist, X_val_fut, Y_val = create_safe_sequences(
-        val_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     
-    # Scikit-learn doesn't need a distinct validation set for early stopping.
-    # Combine Train + Val to maximize the data the Ridge solver can see during fitting.
-    X_train_full_hist = torch.cat([X_train_hist, X_val_hist], dim=0)
-    X_train_full_fut = torch.cat([X_train_fut, X_val_fut], dim=0)
+    # Flatten features into 2D matrices; keep target as 2D array (N_samples, 4)
+    X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
+    Y_train_np = Y_train.numpy()
     
-    # Keep target as 2D array (N_samples, 4_steps) for the MultiOutputRegressor
-    Y_train_full = torch.cat([Y_train, Y_val], dim=0).numpy()
-    
-    # Flatten the features specifically for the MLR baseline
-    X_train_flat = flatten_sequences(X_train_full_hist, X_train_full_fut)
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
     Y_test_np = Y_test.numpy()
     
-    # Instantiate the Ridge regression model wrapped in MultiOutputRegressor
+    print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
+    
+    # Instantiate the Ridge regression model from models.py
     mlr, _, _ = get_tabular_models(horizon=HORIZON)
     
     print("Fitting Multiple Linear Regression (Ridge) 1-Hour Baseline...")
     with TrainingTimer(use_cuda=False) as timer:
-        mlr.fit(X_train_flat, Y_train_full)
+        mlr.fit(X_train_flat, Y_train_np)
     
     print("Profiling hardware efficiency...")
-    # Slice a single sample to simulate one live RTM dispatch interval
-    single_test_sample = X_test_flat[0:1] 
+    single_test_sample = X_test_flat[0:1]
     
     hw_metrics = profile_model_efficiency(
-        model=mlr, 
+        model=mlr,
         test_input=single_test_sample,
         training_time_seconds=timer.training_time,
-        model_type="tabular", 
+        model_type="tabular",
         save_path="temp_mlr_1hr"
     )
-
-
+    
     # Predict on the test set; returns shape (N_samples, 4)
     preds_np = mlr.predict(X_test_flat)
     
@@ -109,16 +100,16 @@ def main():
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
     
-    # Visualization: Isolate the t+4 interval (index 3) 
+    # Visualization: Isolate the t+4 interval (index 3)
     t4_preds = inverse_scale(preds_np[:, 3])
     t4_targets = inverse_scale(Y_test_np[:, 3])
     
     plot_single_model_forecast(
-        t4_targets, 
-        t4_preds, 
-        start_idx=0, 
+        t4_targets,
+        t4_preds,
+        start_idx=0,
         horizon=96,
-        model_name="1-Hour MLR Baseline (t+4 step)", 
+        model_name="1-Hour MLR Baseline (t+4 step)",
         save_path='mlr_1hr_ahead_forecast.png'
     )
 

@@ -20,7 +20,7 @@ def process_austin_data(filepath, target_dataid=None):
     # Pivot so each house/dataid is its own column
     df_pivot = df.pivot_table(index='Datetime', columns='dataid', values='Load_kW')
     
-    # NEW: Drop any house missing more than 5% of its data to ensure a stable microgrid baseline
+    # Drop any house missing more than 5% of its data to ensure a stable microgrid baseline
     threshold = int(len(df_pivot) * 0.95)
     df_pivot = df_pivot.dropna(thresh=threshold, axis=1)
     
@@ -55,16 +55,25 @@ weather_df = pd.read_csv(weather_file, index_col='Datetime', parse_dates=True)
 # Merge on Datetime index (left join ensures we strictly keep the microgrid's timeline)
 master_df = austin_df.join(weather_df, how='left')
 
-# Impute using ONLY forward fill on the unbroken timeline (causally safe)
+# Impute weather using ONLY forward fill on the unbroken timeline (causally safe)
 master_df[['Temperature_2m', 'Humidity', 'Solar_Rad']] = master_df[['Temperature_2m', 'Humidity', 'Solar_Rad']].ffill()
 
-# Extract covariates and target
+# Add strictly causal 168-hour (7-day = 672 x 15-min) load lag BEFORE splitting
+master_df['Load_Lag_168h'] = master_df['Load_kW'].shift(672)
+
+# Drop the initial 7-day warm-up (also clears any leading meter NaNs before shift(672) can backfill)
+master_df = master_df.dropna(subset=['Load_Lag_168h'])
+
+# Extract covariates and target (lag appended at end to preserve TARGET_IDX=1, COVARIATE_START_IDX=2)
 # Index 0: Month, Index 1: Load_kW (Target), Index 2: Hour, Index 3: DayOfWeek
-# Index 4: Temperature_2m, Index 5: Humidity, Index 6: Solar_Rad
-features = master_df[['Month', 'Load_kW', 'Hour', 'DayOfWeek', 'Temperature_2m', 'Humidity', 'Solar_Rad']].copy()
+# Index 4: Temperature_2m, Index 5: Humidity, Index 6: Solar_Rad, Index 7: Load_Lag_168h
+features = master_df[[
+    'Month', 'Load_kW', 'Hour', 'DayOfWeek',
+    'Temperature_2m', 'Humidity', 'Solar_Rad',
+    'Load_Lag_168h'
+]].copy()
 
 # Month-Based Split for specific seasonal evaluation
-# Note: Ensure these months align with the boundaries of your specific 2023-2024 dataset
 test_months = [8, 12]  # August and December
 val_months = [4, 10]   # April and October
 
@@ -75,8 +84,13 @@ train_data = features[~test_mask & ~val_mask].copy()
 val_data = features[val_mask].copy()
 test_data = features[test_mask].copy()
 
-# Catch any missing values at the very start of the dataset strictly within the train set to prevent leakage
+# Catch any missing weather values at the very start of the dataset strictly within the train set
 train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']] = train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']].bfill()
+
+# Guard against silent NaNs before scaling
+assert not train_data.isna().any().any(), "NaNs detected in train_data"
+assert not val_data.isna().any().any(), "NaNs detected in val_data"
+assert not test_data.isna().any().any(), "NaNs detected in test_data"
 
 # Fit the Scaler STRICTLY on the training set to prevent data leakage
 scaler = StandardScaler()
@@ -91,4 +105,5 @@ val_df = pd.DataFrame(val_scaled, columns=feature_cols, index=val_data.index)
 test_df = pd.DataFrame(test_scaled, columns=feature_cols, index=test_data.index)
 
 print(f"Data Pipeline Initialized. Target Microgrid: {target_file}")
+print(f"Active Date Range (post 7-day lag warm-up): {master_df.index.min()} to {master_df.index.max()}")
 print(f"Train shape: {train_df.shape} | Val shape: {val_df.shape} | Test shape: {test_df.shape}")

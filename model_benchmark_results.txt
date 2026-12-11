@@ -8960,3 +8960,1714 @@ Model Disk Size: 1.382 ± 0.000 MB
 BATCH EVALUATION COMPLETED: 2026-12-11 01:49:54
 ======================================================================
 
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-11 15:52:19
+======================================================================
+
+--- STARTING EVALUATION: Substation/24hr_lstm.py ---
+Timestamp: 2026-12-11 15:52:19
+
+--- Starting 5-Run Evaluation for Substation/24hr_lstm.py ---
+
+[Trial 1/5] Executing Substation/24hr_lstm.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---
+Tensor Shapes | X_train_hist: (21031, 96, 8) | X_train_fut: (21031, 96, 7) | Y_train: (21031, 96)
+Epoch 01/100 | Train (L1): 0.3236 | Val (L1): 0.2315
+Epoch 02/100 | Train (L1): 0.2496 | Val (L1): 0.2199
+Epoch 03/100 | Train (L1): 0.2284 | Val (L1): 0.2030
+Epoch 04/100 | Train (L1): 0.2103 | Val (L1): 0.2037
+Epoch 05/100 | Train (L1): 0.1932 | Val (L1): 0.2001
+Epoch 06/100 | Train (L1): 0.1766 | Val (L1): 0.2065
+Epoch 07/100 | Train (L1): 0.1586 | Val (L1): 0.2095
+Epoch 08/100 | Train (L1): 0.1463 | Val (L1): 0.2216
+Epoch 09/100 | Train (L1): 0.1330 | Val (L1): 0.2336
+Epoch 10/100 | Train (L1): 0.1198 | Val (L1): 0.2256
+Epoch 11/100 | Train (L1): 0.1155 | Val (L1): 0.2224
+Epoch 12/100 | Train (L1): 0.1127 | Val (L1): 0.2294
+Epoch 13/100 | Train (L1): 0.1101 | Val (L1): 0.2180
+Epoch 14/100 | Train (L1): 0.1045 | Val (L1): 0.2212
+Epoch 15/100 | Train (L1): 0.1029 | Val (L1): 0.2239
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 2.07 | MAE: 1.39 | WAPE: 7.53%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001905 seconds (1.905 ms)
+Training Latency  : 119.1618 seconds
+Model Disk Size   : 3.3901 MB
+Graph saved successfully to direct_lstm_24hr_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 2.07 | MAE: 1.39 | WAPE: 7.53%
+
+[Trial 2/5] Executing Substation/24hr_lstm.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---
+Tensor Shapes | X_train_hist: (21031, 96, 8) | X_train_fut: (21031, 96, 7) | Y_train: (21031, 96)
+Epoch 01/100 | Train (L1): 0.3225 | Val (L1): 0.2302
+Epoch 02/100 | Train (L1): 0.2507 | Val (L1): 0.2182
+Epoch 03/100 | Train (L1): 0.2272 | Val (L1): 0.2055
+Epoch 04/100 | Train (L1): 0.2061 | Val (L1): 0.2035
+Epoch 05/100 | Train (L1): 0.1904 | Val (L1): 0.1979
+Epoch 06/100 | Train (L1): 0.1722 | Val (L1): 0.2147
+Epoch 07/100 | Train (L1): 0.1590 | Val (L1): 0.2196
+Epoch 08/100 | Train (L1): 0.1457 | Val (L1): 0.2199
+Epoch 09/100 | Train (L1): 0.1361 | Val (L1): 0.2162
+Epoch 10/100 | Train (L1): 0.1211 | Val (L1): 0.2253
+Epoch 11/100 | Train (L1): 0.1170 | Val (L1): 0.2166
+Epoch 12/100 | Train (L1): 0.1136 | Val (L1): 0.2198
+Epoch 13/100 | Train (L1): 0.1105 | Val (L1): 0.2234
+Epoch 14/100 | Train (L1): 0.1051 | Val (L1): 0.2303
+Epoch 15/100 | Train (L1): 0.1036 | Val (L1): 0.2249
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 2.28 | MAE: 1.46 | WAPE: 7.89%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001915 seconds (1.915 ms)
+Training Latency  : 105.9454 seconds
+Model Disk Size   : 3.3901 MB
+Graph saved successfully to direct_lstm_24hr_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 2.28 | MAE: 1.46 | WAPE: 7.89%
+
+[Trial 3/5] Executing Substation/24hr_lstm.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---
+Tensor Shapes | X_train_hist: (21031, 96, 8) | X_train_fut: (21031, 96, 7) | Y_train: (21031, 96)
+Epoch 01/100 | Train (L1): 0.3243 | Val (L1): 0.2275
+Epoch 02/100 | Train (L1): 0.2516 | Val (L1): 0.2188
+Epoch 03/100 | Train (L1): 0.2292 | Val (L1): 0.2040
+Epoch 04/100 | Train (L1): 0.2077 | Val (L1): 0.2003
+Epoch 05/100 | Train (L1): 0.1873 | Val (L1): 0.1973
+Epoch 06/100 | Train (L1): 0.1689 | Val (L1): 0.2008
+Epoch 07/100 | Train (L1): 0.1537 | Val (L1): 0.2174
+Epoch 08/100 | Train (L1): 0.1424 | Val (L1): 0.2235
+Epoch 09/100 | Train (L1): 0.1315 | Val (L1): 0.2156
+Epoch 10/100 | Train (L1): 0.1191 | Val (L1): 0.2162
+Epoch 11/100 | Train (L1): 0.1153 | Val (L1): 0.2138
+Epoch 12/100 | Train (L1): 0.1125 | Val (L1): 0.2183
+Epoch 13/100 | Train (L1): 0.1094 | Val (L1): 0.2187
+Epoch 14/100 | Train (L1): 0.1041 | Val (L1): 0.2210
+Epoch 15/100 | Train (L1): 0.1026 | Val (L1): 0.2233
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 2.21 | MAE: 1.45 | WAPE: 7.83%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001994 seconds (1.994 ms)
+Training Latency  : 126.7597 seconds
+Model Disk Size   : 3.3901 MB
+Graph saved successfully to direct_lstm_24hr_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 2.21 | MAE: 1.45 | WAPE: 7.83%
+
+[Trial 4/5] Executing Substation/24hr_lstm.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---
+Tensor Shapes | X_train_hist: (21031, 96, 8) | X_train_fut: (21031, 96, 7) | Y_train: (21031, 96)
+Epoch 01/100 | Train (L1): 0.3230 | Val (L1): 0.2255
+Epoch 02/100 | Train (L1): 0.2499 | Val (L1): 0.2155
+Epoch 03/100 | Train (L1): 0.2268 | Val (L1): 0.2054
+Epoch 04/100 | Train (L1): 0.2094 | Val (L1): 0.2002
+Epoch 05/100 | Train (L1): 0.1909 | Val (L1): 0.2088
+Epoch 06/100 | Train (L1): 0.1721 | Val (L1): 0.2050
+Epoch 07/100 | Train (L1): 0.1597 | Val (L1): 0.2102
+Epoch 08/100 | Train (L1): 0.1478 | Val (L1): 0.2280
+Epoch 09/100 | Train (L1): 0.1318 | Val (L1): 0.2121
+Epoch 10/100 | Train (L1): 0.1261 | Val (L1): 0.2171
+Epoch 11/100 | Train (L1): 0.1220 | Val (L1): 0.2199
+Epoch 12/100 | Train (L1): 0.1175 | Val (L1): 0.2234
+Epoch 13/100 | Train (L1): 0.1113 | Val (L1): 0.2239
+Epoch 14/100 | Train (L1): 0.1094 | Val (L1): 0.2240
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 1.94 | MAE: 1.36 | WAPE: 7.33%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002181 seconds (2.181 ms)
+Training Latency  : 113.9727 seconds
+Model Disk Size   : 3.3901 MB
+Graph saved successfully to direct_lstm_24hr_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1.94 | MAE: 1.36 | WAPE: 7.33%
+
+[Trial 5/5] Executing Substation/24hr_lstm.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---
+Tensor Shapes | X_train_hist: (21031, 96, 8) | X_train_fut: (21031, 96, 7) | Y_train: (21031, 96)
+Epoch 01/100 | Train (L1): 0.3222 | Val (L1): 0.2201
+Epoch 02/100 | Train (L1): 0.2497 | Val (L1): 0.2110
+Epoch 03/100 | Train (L1): 0.2259 | Val (L1): 0.2066
+Epoch 04/100 | Train (L1): 0.2055 | Val (L1): 0.2018
+Epoch 05/100 | Train (L1): 0.1857 | Val (L1): 0.2014
+Epoch 06/100 | Train (L1): 0.1688 | Val (L1): 0.2076
+Epoch 07/100 | Train (L1): 0.1553 | Val (L1): 0.2114
+Epoch 08/100 | Train (L1): 0.1427 | Val (L1): 0.2150
+Epoch 09/100 | Train (L1): 0.1331 | Val (L1): 0.2215
+Epoch 10/100 | Train (L1): 0.1195 | Val (L1): 0.2254
+Epoch 11/100 | Train (L1): 0.1153 | Val (L1): 0.2275
+Epoch 12/100 | Train (L1): 0.1122 | Val (L1): 0.2335
+Epoch 13/100 | Train (L1): 0.1096 | Val (L1): 0.2293
+Epoch 14/100 | Train (L1): 0.1043 | Val (L1): 0.2300
+Epoch 15/100 | Train (L1): 0.1028 | Val (L1): 0.2350
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 2.34 | MAE: 1.49 | WAPE: 8.05%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001856 seconds (1.856 ms)
+Training Latency  : 127.5878 seconds
+Model Disk Size   : 3.3901 MB
+Graph saved successfully to direct_lstm_24hr_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 2.34 | MAE: 1.49 | WAPE: 8.05%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: Substation/24hr_lstm.py
+==================================================
+RMSE: 2.17 ± 0.15
+MAE:  1.43 ± 0.05
+WAPE: 7.73% ± 0.26%
+Inference Latency: 0.002 ± 0.000 seconds
+Training Latency: 118.685 ± 8.114 seconds
+Model Disk Size: 3.390 ± 0.000 MB
+==================================================
+
+--- SUCCESS: Substation/24hr_lstm.py ---
+
+======================================================================
+BATCH EVALUATION COMPLETED: 2026-12-11 16:03:12
+======================================================================
+
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-11 17:15:01
+======================================================================
+
+--- STARTING EVALUATION: Substation/1hr_tft.py ---
+Timestamp: 2026-12-11 17:15:01
+
+--- Starting 5-Run Evaluation for Substation/1hr_tft.py ---
+
+[Trial 1/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3066 | Val (L1): 0.2036
+Epoch 02/100 | Train (L1): 0.2111 | Val (L1): 0.2418
+Epoch 03/100 | Train (L1): 0.1779 | Val (L1): 0.1355
+Epoch 04/100 | Train (L1): 0.1650 | Val (L1): 0.1687
+Epoch 05/100 | Train (L1): 0.1572 | Val (L1): 0.1486
+Epoch 06/100 | Train (L1): 0.1505 | Val (L1): 0.1516
+Epoch 07/100 | Train (L1): 0.1474 | Val (L1): 0.1432
+Epoch 08/100 | Train (L1): 0.1406 | Val (L1): 0.1239
+Epoch 09/100 | Train (L1): 0.1389 | Val (L1): 0.1403
+Epoch 10/100 | Train (L1): 0.1370 | Val (L1): 0.1552
+Epoch 11/100 | Train (L1): 0.1354 | Val (L1): 0.1327
+Epoch 12/100 | Train (L1): 0.1349 | Val (L1): 0.1501
+Epoch 13/100 | Train (L1): 0.1318 | Val (L1): 0.1269
+Epoch 14/100 | Train (L1): 0.1306 | Val (L1): 0.1385
+Epoch 15/100 | Train (L1): 0.1303 | Val (L1): 0.1399
+Epoch 16/100 | Train (L1): 0.1290 | Val (L1): 0.1376
+Epoch 17/100 | Train (L1): 0.1282 | Val (L1): 0.1336
+Epoch 18/100 | Train (L1): 0.1276 | Val (L1): 0.1305
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 0.97 | MAE: 0.64 | WAPE: 3.44%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001786 seconds
+Training Latency  : 188.4650 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 0.97 | MAE: 0.64 | WAPE: 3.44%
+
+[Trial 2/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3332 | Val (L1): 0.1801
+Epoch 02/100 | Train (L1): 0.2105 | Val (L1): 0.1843
+Epoch 03/100 | Train (L1): 0.1807 | Val (L1): 0.1665
+Epoch 04/100 | Train (L1): 0.1690 | Val (L1): 0.1636
+Epoch 05/100 | Train (L1): 0.1606 | Val (L1): 0.1527
+Epoch 06/100 | Train (L1): 0.1561 | Val (L1): 0.1377
+Epoch 07/100 | Train (L1): 0.1502 | Val (L1): 0.1597
+Epoch 08/100 | Train (L1): 0.1464 | Val (L1): 0.1407
+Epoch 09/100 | Train (L1): 0.1449 | Val (L1): 0.1431
+Epoch 10/100 | Train (L1): 0.1421 | Val (L1): 0.1519
+Epoch 11/100 | Train (L1): 0.1364 | Val (L1): 0.1363
+Epoch 12/100 | Train (L1): 0.1348 | Val (L1): 0.1432
+Epoch 13/100 | Train (L1): 0.1327 | Val (L1): 0.1260
+Epoch 14/100 | Train (L1): 0.1322 | Val (L1): 0.1520
+Epoch 15/100 | Train (L1): 0.1308 | Val (L1): 0.1296
+Epoch 16/100 | Train (L1): 0.1301 | Val (L1): 0.1251
+Epoch 17/100 | Train (L1): 0.1292 | Val (L1): 0.1296
+Epoch 18/100 | Train (L1): 0.1282 | Val (L1): 0.1344
+Epoch 19/100 | Train (L1): 0.1272 | Val (L1): 0.1297
+Epoch 20/100 | Train (L1): 0.1262 | Val (L1): 0.1323
+Epoch 21/100 | Train (L1): 0.1242 | Val (L1): 0.1305
+Epoch 22/100 | Train (L1): 0.1237 | Val (L1): 0.1295
+Epoch 23/100 | Train (L1): 0.1234 | Val (L1): 0.1342
+Epoch 24/100 | Train (L1): 0.1226 | Val (L1): 0.1291
+Epoch 25/100 | Train (L1): 0.1214 | Val (L1): 0.1218
+Epoch 26/100 | Train (L1): 0.1218 | Val (L1): 0.1220
+Epoch 27/100 | Train (L1): 0.1209 | Val (L1): 0.1281
+Epoch 28/100 | Train (L1): 0.1205 | Val (L1): 0.1283
+Epoch 29/100 | Train (L1): 0.1203 | Val (L1): 0.1226
+Epoch 30/100 | Train (L1): 0.1202 | Val (L1): 0.1254
+Epoch 31/100 | Train (L1): 0.1198 | Val (L1): 0.1252
+Epoch 32/100 | Train (L1): 0.1194 | Val (L1): 0.1230
+Epoch 33/100 | Train (L1): 0.1194 | Val (L1): 0.1263
+Epoch 34/100 | Train (L1): 0.1188 | Val (L1): 0.1247
+Epoch 35/100 | Train (L1): 0.1197 | Val (L1): 0.1253
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 0.91 | MAE: 0.59 | WAPE: 3.18%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001757 seconds
+Training Latency  : 410.5935 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 0.91 | MAE: 0.59 | WAPE: 3.18%
+
+[Trial 3/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3110 | Val (L1): 0.2115
+Epoch 02/100 | Train (L1): 0.1987 | Val (L1): 0.2066
+Epoch 03/100 | Train (L1): 0.1744 | Val (L1): 0.1663
+Epoch 04/100 | Train (L1): 0.1637 | Val (L1): 0.1942
+Epoch 05/100 | Train (L1): 0.1571 | Val (L1): 0.1425
+Epoch 06/100 | Train (L1): 0.1510 | Val (L1): 0.1687
+Epoch 07/100 | Train (L1): 0.1470 | Val (L1): 0.1489
+Epoch 08/100 | Train (L1): 0.1429 | Val (L1): 0.1707
+Epoch 09/100 | Train (L1): 0.1418 | Val (L1): 0.1384
+Epoch 10/100 | Train (L1): 0.1390 | Val (L1): 0.1625
+Epoch 11/100 | Train (L1): 0.1355 | Val (L1): 0.1500
+Epoch 12/100 | Train (L1): 0.1352 | Val (L1): 0.1455
+Epoch 13/100 | Train (L1): 0.1325 | Val (L1): 0.1575
+Epoch 14/100 | Train (L1): 0.1275 | Val (L1): 0.1328
+Epoch 15/100 | Train (L1): 0.1271 | Val (L1): 0.1328
+Epoch 16/100 | Train (L1): 0.1259 | Val (L1): 0.1404
+Epoch 17/100 | Train (L1): 0.1247 | Val (L1): 0.1441
+Epoch 18/100 | Train (L1): 0.1240 | Val (L1): 0.1311
+Epoch 19/100 | Train (L1): 0.1233 | Val (L1): 0.1478
+Epoch 20/100 | Train (L1): 0.1223 | Val (L1): 0.1443
+Epoch 21/100 | Train (L1): 0.1217 | Val (L1): 0.1417
+Epoch 22/100 | Train (L1): 0.1208 | Val (L1): 0.1363
+Epoch 23/100 | Train (L1): 0.1186 | Val (L1): 0.1315
+Epoch 24/100 | Train (L1): 0.1186 | Val (L1): 0.1311
+Epoch 25/100 | Train (L1): 0.1177 | Val (L1): 0.1279
+Epoch 26/100 | Train (L1): 0.1177 | Val (L1): 0.1355
+Epoch 27/100 | Train (L1): 0.1175 | Val (L1): 0.1294
+Epoch 28/100 | Train (L1): 0.1168 | Val (L1): 0.1348
+Epoch 29/100 | Train (L1): 0.1163 | Val (L1): 0.1238
+Epoch 30/100 | Train (L1): 0.1164 | Val (L1): 0.1330
+Epoch 31/100 | Train (L1): 0.1157 | Val (L1): 0.1295
+Epoch 32/100 | Train (L1): 0.1158 | Val (L1): 0.1323
+Epoch 33/100 | Train (L1): 0.1158 | Val (L1): 0.1276
+Epoch 34/100 | Train (L1): 0.1147 | Val (L1): 0.1319
+Epoch 35/100 | Train (L1): 0.1144 | Val (L1): 0.1296
+Epoch 36/100 | Train (L1): 0.1141 | Val (L1): 0.1298
+Epoch 37/100 | Train (L1): 0.1135 | Val (L1): 0.1356
+Epoch 38/100 | Train (L1): 0.1135 | Val (L1): 0.1270
+Epoch 39/100 | Train (L1): 0.1135 | Val (L1): 0.1254
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 0.91 | MAE: 0.58 | WAPE: 3.14%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001711 seconds
+Training Latency  : 468.2677 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 0.91 | MAE: 0.58 | WAPE: 3.14%
+
+[Trial 4/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3198 | Val (L1): 0.1993
+Epoch 02/100 | Train (L1): 0.2101 | Val (L1): 0.2154
+Epoch 03/100 | Train (L1): 0.1792 | Val (L1): 0.1942
+Epoch 04/100 | Train (L1): 0.1670 | Val (L1): 0.1932
+Epoch 05/100 | Train (L1): 0.1583 | Val (L1): 0.1678
+Epoch 06/100 | Train (L1): 0.1532 | Val (L1): 0.1754
+Epoch 07/100 | Train (L1): 0.1484 | Val (L1): 0.1961
+Epoch 08/100 | Train (L1): 0.1452 | Val (L1): 0.1772
+Epoch 09/100 | Train (L1): 0.1426 | Val (L1): 0.1462
+Epoch 10/100 | Train (L1): 0.1409 | Val (L1): 0.1698
+Epoch 11/100 | Train (L1): 0.1394 | Val (L1): 0.1551
+Epoch 12/100 | Train (L1): 0.1367 | Val (L1): 0.1476
+Epoch 13/100 | Train (L1): 0.1347 | Val (L1): 0.1695
+Epoch 14/100 | Train (L1): 0.1301 | Val (L1): 0.1605
+Epoch 15/100 | Train (L1): 0.1289 | Val (L1): 0.1589
+Epoch 16/100 | Train (L1): 0.1280 | Val (L1): 0.1554
+Epoch 17/100 | Train (L1): 0.1269 | Val (L1): 0.1737
+Epoch 18/100 | Train (L1): 0.1242 | Val (L1): 0.1509
+Epoch 19/100 | Train (L1): 0.1239 | Val (L1): 0.1516
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1.13 | MAE: 0.81 | WAPE: 4.37%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001760 seconds
+Training Latency  : 212.5740 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1.13 | MAE: 0.81 | WAPE: 4.37%
+
+[Trial 5/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3182 | Val (L1): 0.1766
+Epoch 02/100 | Train (L1): 0.2051 | Val (L1): 0.1829
+Epoch 03/100 | Train (L1): 0.1733 | Val (L1): 0.1384
+Epoch 04/100 | Train (L1): 0.1620 | Val (L1): 0.1466
+Epoch 05/100 | Train (L1): 0.1552 | Val (L1): 0.1531
+Epoch 06/100 | Train (L1): 0.1503 | Val (L1): 0.1269
+Epoch 07/100 | Train (L1): 0.1465 | Val (L1): 0.1369
+Epoch 08/100 | Train (L1): 0.1440 | Val (L1): 0.1595
+Epoch 09/100 | Train (L1): 0.1391 | Val (L1): 0.1996
+Epoch 10/100 | Train (L1): 0.1379 | Val (L1): 0.1616
+Epoch 11/100 | Train (L1): 0.1326 | Val (L1): 0.1594
+Epoch 12/100 | Train (L1): 0.1313 | Val (L1): 0.1397
+Epoch 13/100 | Train (L1): 0.1293 | Val (L1): 0.1643
+Epoch 14/100 | Train (L1): 0.1291 | Val (L1): 0.1538
+Epoch 15/100 | Train (L1): 0.1267 | Val (L1): 0.1417
+Epoch 16/100 | Train (L1): 0.1256 | Val (L1): 0.1375
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1.00 | MAE: 0.66 | WAPE: 3.56%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001758 seconds
+Training Latency  : 191.6663 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 1.00 | MAE: 0.66 | WAPE: 3.56%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: Substation/1hr_tft.py
+==================================================
+RMSE: 0.98 ± 0.08
+MAE:  0.66 ± 0.08
+WAPE: 3.54% ± 0.44%
+Inference Latency: 0.002 ± 0.000 seconds
+Training Latency: 294.313 ± 120.169 seconds
+Model Disk Size: 4.473 ± 0.000 MB
+==================================================
+
+--- SUCCESS: Substation/1hr_tft.py ---
+
+======================================================================
+BATCH EVALUATION COMPLETED: 2026-12-11 17:40:33
+======================================================================
+
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-11 17:47:26
+======================================================================
+
+--- STARTING EVALUATION: Substation/1hr_tft.py ---
+Timestamp: 2026-12-11 17:47:26
+
+--- Starting 5-Run Evaluation for Substation/1hr_tft.py ---
+
+[Trial 1/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+Epoch 01/100 | Train (L1): 0.3245 | Val (L1): 0.2028
+Epoch 02/100 | Train (L1): 0.2150 | Val (L1): 0.1770
+Epoch 03/100 | Train (L1): 0.1772 | Val (L1): 0.1839
+Epoch 04/100 | Train (L1): 0.1643 | Val (L1): 0.1638
+Epoch 05/100 | Train (L1): 0.1573 | Val (L1): 0.1575
+Epoch 06/100 | Train (L1): 0.1515 | Val (L1): 0.1490
+Epoch 07/100 | Train (L1): 0.1468 | Val (L1): 0.1321
+Epoch 08/100 | Train (L1): 0.1454 | Val (L1): 0.1491
+Epoch 09/100 | Train (L1): 0.1418 | Val (L1): 0.1303
+Epoch 10/100 | Train (L1): 0.1385 | Val (L1): 0.1542
+Epoch 11/100 | Train (L1): 0.1361 | Val (L1): 0.1404
+Epoch 12/100 | Train (L1): 0.1342 | Val (L1): 0.1853
+Epoch 13/100 | Train (L1): 0.1333 | Val (L1): 0.1426
+Epoch 14/100 | Train (L1): 0.1285 | Val (L1): 0.1444
+Epoch 15/100 | Train (L1): 0.1268 | Val (L1): 0.1494
+Epoch 16/100 | Train (L1): 0.1268 | Val (L1): 0.1352
+Epoch 17/100 | Train (L1): 0.1254 | Val (L1): 0.1493
+Epoch 18/100 | Train (L1): 0.1233 | Val (L1): 0.1513
+Epoch 19/100 | Train (L1): 0.1231 | Val (L1): 0.1340
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 0.95 | MAE: 0.63 | WAPE: 3.40%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001738 seconds
+Training Latency  : 225.5494 seconds
+Model Disk Size   : 4.4730 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 0.95 | MAE: 0.63 | WAPE: 3.40%
+
+[Trial 2/5] Executing Substation/1hr_tft.py...
+
+Data Pipeline Initialized. Target Substation: Substation/Punchbowl 33_11kV FY25.csv
+Train shape: (22559, 9) | Val shape: (5761, 9) | Test shape: (5952, 9)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-11 19:43:28
+======================================================================
+
+--- STARTING EVALUATION: CommFac/15min_mlr.py ---
+Timestamp: 2026-12-11 19:43:28
+
+--- Starting 1-Run Evaluation for CommFac/15min_mlr.py ---
+
+[Trial 1/1] Executing CommFac/15min_mlr.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute MLR Baseline Pipeline ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Train matrix: (21792, 678) -> (21792,) | Test matrix: (5760, 678)
+Fitting Multiple Linear Regression (Ridge) Baseline...
+
+--- 15-Minute-Ahead MLR Metrics (kW) ---
+RMSE: 9.42 | MAE: 4.44 | WAPE: 8.99%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000792 seconds
+Training Latency  : 2.7760 seconds
+Model Disk Size   : 0.0032 MB
+Graph saved successfully to mlr_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 9.42 | MAE: 4.44 | WAPE: 8.99%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_mlr.py
+==================================================
+RMSE: 9.42 ± 0.00
+MAE:  4.44 ± 0.00
+WAPE: 8.99% ± 0.00%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 2.776 ± 0.000 seconds
+Model Disk Size: 0.003 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_mlr.py ---
+
+--- STARTING EVALUATION: CommFac/15min_rf.py ---
+Timestamp: 2026-12-11 19:43:41
+
+--- Starting 1-Run Evaluation for CommFac/15min_rf.py ---
+
+[Trial 1/1] Executing CommFac/15min_rf.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute Random Forest Pipeline ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Fitting Random Forest Regressor...
+
+--- 15-Minute-Ahead Random Forest Metrics (kW) ---
+RMSE: 8.73 | MAE: 3.65 | WAPE: 7.38%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.027398 seconds
+Training Latency  : 22.2945 seconds
+Model Disk Size   : 8.9825 MB
+Graph saved successfully to rf_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 8.73 | MAE: 3.65 | WAPE: 7.38%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_rf.py
+==================================================
+RMSE: 8.73 ± 0.00
+MAE:  3.65 ± 0.00
+WAPE: 7.38% ± 0.00%
+Inference Latency: 0.027 ± 0.000 seconds
+Training Latency: 22.294 ± 0.000 seconds
+Model Disk Size: 8.982 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_rf.py ---
+
+--- STARTING EVALUATION: CommFac/15min_xgboost.py ---
+Timestamp: 2026-12-11 19:44:09
+
+--- Starting 1-Run Evaluation for CommFac/15min_xgboost.py ---
+
+[Trial 1/1] Executing CommFac/15min_xgboost.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead XGBoost Pipeline ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Train matrix: (21792, 678) -> (21792,) | Test matrix: (5760, 678)
+Fitting XGBoost 15-Minute Predictor...
+
+--- 15-Minute-Ahead XGBoost Metrics (kW) ---
+RMSE: 9.08 | MAE: 3.77 | WAPE: 7.64%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001016 seconds
+Training Latency  : 2.9997 seconds
+Model Disk Size   : 0.2108 MB
+Graph saved successfully to xgboost_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 9.08 | MAE: 3.77 | WAPE: 7.64%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_xgboost.py
+==================================================
+RMSE: 9.08 ± 0.00
+MAE:  3.77 ± 0.00
+WAPE: 7.64% ± 0.00%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 3.000 ± 0.000 seconds
+Model Disk Size: 0.211 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_xgboost.py ---
+
+--- STARTING EVALUATION: CommFac/15min_lgbm.py ---
+Timestamp: 2026-12-11 19:44:17
+
+--- Starting 1-Run Evaluation for CommFac/15min_lgbm.py ---
+
+[Trial 1/1] Executing CommFac/15min_lgbm.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead LightGBM Pipeline ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Train matrix: (21792, 678) -> (21792,) | Test matrix: (5760, 678)
+Fitting LightGBM 15-Minute Predictor...
+
+--- 15-Minute-Ahead LightGBM Metrics (kW) ---
+RMSE: 8.61 | MAE: 3.66 | WAPE: 7.41%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001228 seconds
+Training Latency  : 2.3690 seconds
+Model Disk Size   : 0.1800 MB
+Graph saved successfully to lgbm_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 8.61 | MAE: 3.66 | WAPE: 7.41%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_lgbm.py
+==================================================
+RMSE: 8.61 ± 0.00
+MAE:  3.66 ± 0.00
+WAPE: 7.41% ± 0.00%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 2.369 ± 0.000 seconds
+Model Disk Size: 0.180 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_lgbm.py ---
+
+--- STARTING EVALUATION: CommFac/15min_tft.py ---
+Timestamp: 2026-12-11 19:44:25
+
+--- Starting 5-Run Evaluation for CommFac/15min_tft.py ---
+
+[Trial 1/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.3291 | Val Loss (L1): 0.4549
+Epoch 002/100 | Train Loss (L1): 0.2032 | Val Loss (L1): 0.2336
+Epoch 003/100 | Train Loss (L1): 0.1875 | Val Loss (L1): 0.1663
+Epoch 004/100 | Train Loss (L1): 0.1898 | Val Loss (L1): 0.2791
+Epoch 005/100 | Train Loss (L1): 0.1723 | Val Loss (L1): 0.2732
+Epoch 006/100 | Train Loss (L1): 0.1739 | Val Loss (L1): 0.1720
+Epoch 007/100 | Train Loss (L1): 0.1697 | Val Loss (L1): 0.2963
+Epoch 008/100 | Train Loss (L1): 0.1656 | Val Loss (L1): 0.2310
+Epoch 009/100 | Train Loss (L1): 0.1678 | Val Loss (L1): 0.2000
+Epoch 010/100 | Train Loss (L1): 0.1620 | Val Loss (L1): 0.1639
+Epoch 011/100 | Train Loss (L1): 0.1621 | Val Loss (L1): 0.1994
+Epoch 012/100 | Train Loss (L1): 0.1605 | Val Loss (L1): 0.2190
+Epoch 013/100 | Train Loss (L1): 0.1582 | Val Loss (L1): 0.1648
+Epoch 014/100 | Train Loss (L1): 0.1610 | Val Loss (L1): 0.2770
+Epoch 015/100 | Train Loss (L1): 0.1628 | Val Loss (L1): 0.2402
+Epoch 016/100 | Train Loss (L1): 0.1552 | Val Loss (L1): 0.2427
+Epoch 017/100 | Train Loss (L1): 0.1589 | Val Loss (L1): 0.1842
+Epoch 018/100 | Train Loss (L1): 0.1573 | Val Loss (L1): 0.2538
+Epoch 019/100 | Train Loss (L1): 0.1595 | Val Loss (L1): 0.2385
+Epoch 020/100 | Train Loss (L1): 0.1593 | Val Loss (L1): 0.2721
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 13.01 | MAE: 6.51 | WAPE: 13.17%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001760 seconds
+Training Latency  : 135.7344 seconds
+Model Disk Size   : 2.2510 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 13.01 | MAE: 6.51 | WAPE: 13.17%
+
+[Trial 2/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.3158 | Val Loss (L1): 0.4662
+Epoch 002/100 | Train Loss (L1): 0.2148 | Val Loss (L1): 0.2641
+Epoch 003/100 | Train Loss (L1): 0.1975 | Val Loss (L1): 0.3119
+Epoch 004/100 | Train Loss (L1): 0.1867 | Val Loss (L1): 0.2825
+Epoch 005/100 | Train Loss (L1): 0.1808 | Val Loss (L1): 0.2823
+Epoch 006/100 | Train Loss (L1): 0.2010 | Val Loss (L1): 0.2654
+Epoch 007/100 | Train Loss (L1): 0.2270 | Val Loss (L1): 0.2219
+Epoch 008/100 | Train Loss (L1): 0.1896 | Val Loss (L1): 0.3233
+Epoch 009/100 | Train Loss (L1): 0.2064 | Val Loss (L1): 0.2923
+Epoch 010/100 | Train Loss (L1): 0.1831 | Val Loss (L1): 0.2244
+Epoch 011/100 | Train Loss (L1): 0.1793 | Val Loss (L1): 0.3169
+Epoch 012/100 | Train Loss (L1): 0.1726 | Val Loss (L1): 0.2620
+Epoch 013/100 | Train Loss (L1): 0.1720 | Val Loss (L1): 0.2652
+Epoch 014/100 | Train Loss (L1): 0.1734 | Val Loss (L1): 0.2617
+Epoch 015/100 | Train Loss (L1): 0.1875 | Val Loss (L1): 0.2284
+Epoch 016/100 | Train Loss (L1): 0.1700 | Val Loss (L1): 0.2925
+Epoch 017/100 | Train Loss (L1): 0.1674 | Val Loss (L1): 0.2147
+Epoch 018/100 | Train Loss (L1): 0.1668 | Val Loss (L1): 0.2245
+Epoch 019/100 | Train Loss (L1): 0.1643 | Val Loss (L1): 0.2835
+Epoch 020/100 | Train Loss (L1): 0.1603 | Val Loss (L1): 0.2780
+Epoch 021/100 | Train Loss (L1): 0.1624 | Val Loss (L1): 0.2756
+Epoch 022/100 | Train Loss (L1): 0.1642 | Val Loss (L1): 0.2746
+Epoch 023/100 | Train Loss (L1): 0.1603 | Val Loss (L1): 0.2426
+Epoch 024/100 | Train Loss (L1): 0.1598 | Val Loss (L1): 0.1644
+Epoch 025/100 | Train Loss (L1): 0.1586 | Val Loss (L1): 0.2536
+Epoch 026/100 | Train Loss (L1): 0.1592 | Val Loss (L1): 0.2000
+Epoch 027/100 | Train Loss (L1): 0.1551 | Val Loss (L1): 0.2159
+Epoch 028/100 | Train Loss (L1): 0.1560 | Val Loss (L1): 0.2902
+Epoch 029/100 | Train Loss (L1): 0.1547 | Val Loss (L1): 0.2446
+Epoch 030/100 | Train Loss (L1): 0.1588 | Val Loss (L1): 0.2861
+Epoch 031/100 | Train Loss (L1): 0.1559 | Val Loss (L1): 0.1619
+Epoch 032/100 | Train Loss (L1): 0.1533 | Val Loss (L1): 0.2797
+Epoch 033/100 | Train Loss (L1): 0.1558 | Val Loss (L1): 0.2559
+Epoch 034/100 | Train Loss (L1): 0.1561 | Val Loss (L1): 0.2059
+Epoch 035/100 | Train Loss (L1): 0.1560 | Val Loss (L1): 0.1952
+Epoch 036/100 | Train Loss (L1): 0.1573 | Val Loss (L1): 0.2275
+Epoch 037/100 | Train Loss (L1): 0.1535 | Val Loss (L1): 0.3058
+Epoch 038/100 | Train Loss (L1): 0.1571 | Val Loss (L1): 0.2002
+Epoch 039/100 | Train Loss (L1): 0.1611 | Val Loss (L1): 0.2102
+Epoch 040/100 | Train Loss (L1): 0.1559 | Val Loss (L1): 0.2674
+Epoch 041/100 | Train Loss (L1): 0.1516 | Val Loss (L1): 0.2255
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 14.17 | MAE: 6.84 | WAPE: 13.85%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002902 seconds
+Training Latency  : 254.9992 seconds
+Model Disk Size   : 2.2510 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 14.17 | MAE: 6.84 | WAPE: 13.85%
+
+[Trial 3/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.3018 | Val Loss (L1): 0.3981
+Epoch 002/100 | Train Loss (L1): 0.1970 | Val Loss (L1): 0.2947
+Epoch 003/100 | Train Loss (L1): 0.1828 | Val Loss (L1): 0.2896
+Epoch 004/100 | Train Loss (L1): 0.1730 | Val Loss (L1): 0.3984
+Epoch 005/100 | Train Loss (L1): 0.1757 | Val Loss (L1): 0.3015
+Epoch 006/100 | Train Loss (L1): 0.1762 | Val Loss (L1): 0.2478
+Epoch 007/100 | Train Loss (L1): 0.2013 | Val Loss (L1): 0.3051
+Epoch 008/100 | Train Loss (L1): 0.1732 | Val Loss (L1): 0.2954
+Epoch 009/100 | Train Loss (L1): 0.1738 | Val Loss (L1): 0.4264
+Epoch 010/100 | Train Loss (L1): 0.1740 | Val Loss (L1): 0.2457
+Epoch 011/100 | Train Loss (L1): 0.1690 | Val Loss (L1): 0.2532
+Epoch 012/100 | Train Loss (L1): 0.1616 | Val Loss (L1): 0.1655
+Epoch 013/100 | Train Loss (L1): 0.1600 | Val Loss (L1): 0.1855
+Epoch 014/100 | Train Loss (L1): 0.1600 | Val Loss (L1): 0.2562
+Epoch 015/100 | Train Loss (L1): 0.1765 | Val Loss (L1): 0.2352
+Epoch 016/100 | Train Loss (L1): 0.1612 | Val Loss (L1): 0.2294
+Epoch 017/100 | Train Loss (L1): 0.1607 | Val Loss (L1): 0.2131
+Epoch 018/100 | Train Loss (L1): 0.1601 | Val Loss (L1): 0.2521
+Epoch 019/100 | Train Loss (L1): 0.1571 | Val Loss (L1): 0.1522
+Epoch 020/100 | Train Loss (L1): 0.1608 | Val Loss (L1): 0.2581
+Epoch 021/100 | Train Loss (L1): 0.1540 | Val Loss (L1): 0.1863
+Epoch 022/100 | Train Loss (L1): 0.1565 | Val Loss (L1): 0.2525
+Epoch 023/100 | Train Loss (L1): 0.1628 | Val Loss (L1): 0.1834
+Epoch 024/100 | Train Loss (L1): 0.1586 | Val Loss (L1): 0.2480
+Epoch 025/100 | Train Loss (L1): 0.1557 | Val Loss (L1): 0.2392
+Epoch 026/100 | Train Loss (L1): 0.1594 | Val Loss (L1): 0.1877
+Epoch 027/100 | Train Loss (L1): 0.1827 | Val Loss (L1): 0.2058
+Epoch 028/100 | Train Loss (L1): 0.1630 | Val Loss (L1): 0.2002
+Epoch 029/100 | Train Loss (L1): 0.1632 | Val Loss (L1): 0.2780
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 14.29 | MAE: 6.58 | WAPE: 13.32%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002006 seconds
+Training Latency  : 193.7958 seconds
+Model Disk Size   : 2.2510 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 14.29 | MAE: 6.58 | WAPE: 13.32%
+
+[Trial 4/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.3342 | Val Loss (L1): 0.3099
+Epoch 002/100 | Train Loss (L1): 0.2282 | Val Loss (L1): 0.2753
+Epoch 003/100 | Train Loss (L1): 0.2146 | Val Loss (L1): 0.3602
+Epoch 004/100 | Train Loss (L1): 0.2052 | Val Loss (L1): 0.2597
+Epoch 005/100 | Train Loss (L1): 0.1981 | Val Loss (L1): 0.1981
+Epoch 006/100 | Train Loss (L1): 0.2013 | Val Loss (L1): 0.2606
+Epoch 007/100 | Train Loss (L1): 0.1850 | Val Loss (L1): 0.1847
+Epoch 008/100 | Train Loss (L1): 0.1863 | Val Loss (L1): 0.2569
+Epoch 009/100 | Train Loss (L1): 0.1803 | Val Loss (L1): 0.2574
+Epoch 010/100 | Train Loss (L1): 0.1769 | Val Loss (L1): 0.3269
+Epoch 011/100 | Train Loss (L1): 0.1689 | Val Loss (L1): 0.1952
+Epoch 012/100 | Train Loss (L1): 0.1647 | Val Loss (L1): 0.2786
+Epoch 013/100 | Train Loss (L1): 0.1676 | Val Loss (L1): 0.1869
+Epoch 014/100 | Train Loss (L1): 0.1711 | Val Loss (L1): 0.2088
+Epoch 015/100 | Train Loss (L1): 0.1700 | Val Loss (L1): 0.3064
+Epoch 016/100 | Train Loss (L1): 0.1666 | Val Loss (L1): 0.2431
+Epoch 017/100 | Train Loss (L1): 0.1667 | Val Loss (L1): 0.2746
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 13.46 | MAE: 7.34 | WAPE: 14.86%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002178 seconds
+Training Latency  : 114.9493 seconds
+Model Disk Size   : 2.2510 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 13.46 | MAE: 7.34 | WAPE: 14.86%
+
+[Trial 5/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.3057 | Val Loss (L1): 0.3268
+Epoch 002/100 | Train Loss (L1): 0.1987 | Val Loss (L1): 0.2338
+Epoch 003/100 | Train Loss (L1): 0.1890 | Val Loss (L1): 0.5986
+Epoch 004/100 | Train Loss (L1): 0.2202 | Val Loss (L1): 0.2721
+Epoch 005/100 | Train Loss (L1): 0.1791 | Val Loss (L1): 0.1939
+Epoch 006/100 | Train Loss (L1): 0.1771 | Val Loss (L1): 0.1657
+Epoch 007/100 | Train Loss (L1): 0.1710 | Val Loss (L1): 0.1760
+Epoch 008/100 | Train Loss (L1): 0.1699 | Val Loss (L1): 0.1984
+Epoch 009/100 | Train Loss (L1): 0.1655 | Val Loss (L1): 0.2042
+Epoch 010/100 | Train Loss (L1): 0.1619 | Val Loss (L1): 0.2690
+Epoch 011/100 | Train Loss (L1): 0.1627 | Val Loss (L1): 0.2890
+Epoch 012/100 | Train Loss (L1): 0.1637 | Val Loss (L1): 0.2859
+Epoch 013/100 | Train Loss (L1): 0.1615 | Val Loss (L1): 0.2696
+Epoch 014/100 | Train Loss (L1): 0.2198 | Val Loss (L1): 0.5081
+Epoch 015/100 | Train Loss (L1): 0.2512 | Val Loss (L1): 1.6707
+Epoch 016/100 | Train Loss (L1): 0.1936 | Val Loss (L1): 0.3765
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 14.39 | MAE: 7.13 | WAPE: 14.42%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002047 seconds
+Training Latency  : 114.5314 seconds
+Model Disk Size   : 2.2510 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 14.39 | MAE: 7.13 | WAPE: 14.42%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_tft.py
+==================================================
+RMSE: 13.86 ± 0.54
+MAE:  6.88 ± 0.32
+WAPE: 13.92% ± 0.64%
+Inference Latency: 0.002 ± 0.000 seconds
+Training Latency: 162.802 ± 54.431 seconds
+Model Disk Size: 2.251 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_tft.py ---
+
+--- STARTING EVALUATION: CommFac/15min_seq2seq.py ---
+Timestamp: 2026-12-11 19:59:05
+
+--- Starting 5-Run Evaluation for CommFac/15min_seq2seq.py ---
+
+[Trial 1/5] Executing CommFac/15min_seq2seq.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Seq2Seq Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.3217 | Val Loss (MAE): 0.1267
+Epoch 002/100 | Train Loss (MAE): 0.1386 | Val Loss (MAE): 0.1107
+Epoch 003/100 | Train Loss (MAE): 0.1252 | Val Loss (MAE): 0.1050
+Epoch 004/100 | Train Loss (MAE): 0.1215 | Val Loss (MAE): 0.1033
+Epoch 005/100 | Train Loss (MAE): 0.1177 | Val Loss (MAE): 0.1013
+Epoch 006/100 | Train Loss (MAE): 0.1154 | Val Loss (MAE): 0.0999
+Epoch 007/100 | Train Loss (MAE): 0.1129 | Val Loss (MAE): 0.0999
+Epoch 008/100 | Train Loss (MAE): 0.1116 | Val Loss (MAE): 0.0999
+Epoch 009/100 | Train Loss (MAE): 0.1105 | Val Loss (MAE): 0.0982
+Epoch 010/100 | Train Loss (MAE): 0.1093 | Val Loss (MAE): 0.1013
+Epoch 011/100 | Train Loss (MAE): 0.1096 | Val Loss (MAE): 0.0969
+Epoch 012/100 | Train Loss (MAE): 0.1077 | Val Loss (MAE): 0.0949
+Epoch 013/100 | Train Loss (MAE): 0.1067 | Val Loss (MAE): 0.0951
+Epoch 014/100 | Train Loss (MAE): 0.1067 | Val Loss (MAE): 0.0946
+Epoch 015/100 | Train Loss (MAE): 0.1054 | Val Loss (MAE): 0.0947
+Epoch 016/100 | Train Loss (MAE): 0.1048 | Val Loss (MAE): 0.0940
+Epoch 017/100 | Train Loss (MAE): 0.1043 | Val Loss (MAE): 0.0945
+Epoch 018/100 | Train Loss (MAE): 0.1040 | Val Loss (MAE): 0.0936
+Epoch 019/100 | Train Loss (MAE): 0.1036 | Val Loss (MAE): 0.0942
+Epoch 020/100 | Train Loss (MAE): 0.1036 | Val Loss (MAE): 0.0942
+Epoch 021/100 | Train Loss (MAE): 0.1036 | Val Loss (MAE): 0.0926
+Epoch 022/100 | Train Loss (MAE): 0.1022 | Val Loss (MAE): 0.0929
+Epoch 023/100 | Train Loss (MAE): 0.1027 | Val Loss (MAE): 0.0938
+Epoch 024/100 | Train Loss (MAE): 0.1025 | Val Loss (MAE): 0.0934
+Epoch 025/100 | Train Loss (MAE): 0.1018 | Val Loss (MAE): 0.0934
+Epoch 026/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0922
+Epoch 027/100 | Train Loss (MAE): 0.1013 | Val Loss (MAE): 0.0927
+Epoch 028/100 | Train Loss (MAE): 0.1013 | Val Loss (MAE): 0.0923
+Epoch 029/100 | Train Loss (MAE): 0.1010 | Val Loss (MAE): 0.0943
+Epoch 030/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.0930
+Epoch 031/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.0924
+Epoch 032/100 | Train Loss (MAE): 0.1006 | Val Loss (MAE): 0.0931
+Epoch 033/100 | Train Loss (MAE): 0.0999 | Val Loss (MAE): 0.0932
+Epoch 034/100 | Train Loss (MAE): 0.1010 | Val Loss (MAE): 0.0932
+Epoch 035/100 | Train Loss (MAE): 0.1002 | Val Loss (MAE): 0.0923
+Epoch 036/100 | Train Loss (MAE): 0.0999 | Val Loss (MAE): 0.0932
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Seq2Seq Metrics (kW) ---
+RMSE: 9.16 | MAE: 3.87 | WAPE: 7.83%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002515 seconds
+Training Latency  : 288.0361 seconds
+Model Disk Size   : 1.5472 MB
+Graph saved successfully to seq2seq_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 9.16 | MAE: 3.87 | WAPE: 7.83%
+
+[Trial 2/5] Executing CommFac/15min_seq2seq.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Seq2Seq Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.3297 | Val Loss (MAE): 0.1233
+Epoch 002/100 | Train Loss (MAE): 0.1367 | Val Loss (MAE): 0.1112
+Epoch 003/100 | Train Loss (MAE): 0.1255 | Val Loss (MAE): 0.1066
+Epoch 004/100 | Train Loss (MAE): 0.1199 | Val Loss (MAE): 0.1032
+Epoch 005/100 | Train Loss (MAE): 0.1170 | Val Loss (MAE): 0.1007
+Epoch 006/100 | Train Loss (MAE): 0.1139 | Val Loss (MAE): 0.1007
+Epoch 007/100 | Train Loss (MAE): 0.1131 | Val Loss (MAE): 0.0991
+Epoch 008/100 | Train Loss (MAE): 0.1120 | Val Loss (MAE): 0.0977
+Epoch 009/100 | Train Loss (MAE): 0.1110 | Val Loss (MAE): 0.0970
+Epoch 010/100 | Train Loss (MAE): 0.1092 | Val Loss (MAE): 0.0969
+Epoch 011/100 | Train Loss (MAE): 0.1086 | Val Loss (MAE): 0.1007
+Epoch 012/100 | Train Loss (MAE): 0.1080 | Val Loss (MAE): 0.0973
+Epoch 013/100 | Train Loss (MAE): 0.1068 | Val Loss (MAE): 0.0954
+Epoch 014/100 | Train Loss (MAE): 0.1059 | Val Loss (MAE): 0.0947
+Epoch 015/100 | Train Loss (MAE): 0.1052 | Val Loss (MAE): 0.0943
+Epoch 016/100 | Train Loss (MAE): 0.1043 | Val Loss (MAE): 0.0939
+Epoch 017/100 | Train Loss (MAE): 0.1044 | Val Loss (MAE): 0.0954
+Epoch 018/100 | Train Loss (MAE): 0.1036 | Val Loss (MAE): 0.0933
+Epoch 019/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0958
+Epoch 020/100 | Train Loss (MAE): 0.1036 | Val Loss (MAE): 0.0929
+Epoch 021/100 | Train Loss (MAE): 0.1026 | Val Loss (MAE): 0.0927
+Epoch 022/100 | Train Loss (MAE): 0.1025 | Val Loss (MAE): 0.0934
+Epoch 023/100 | Train Loss (MAE): 0.1018 | Val Loss (MAE): 0.0930
+Epoch 024/100 | Train Loss (MAE): 0.1017 | Val Loss (MAE): 0.0927
+Epoch 025/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0933
+Epoch 026/100 | Train Loss (MAE): 0.1017 | Val Loss (MAE): 0.0941
+Epoch 027/100 | Train Loss (MAE): 0.1020 | Val Loss (MAE): 0.0932
+Epoch 028/100 | Train Loss (MAE): 0.1010 | Val Loss (MAE): 0.0936
+Epoch 029/100 | Train Loss (MAE): 0.1016 | Val Loss (MAE): 0.0916
+Epoch 030/100 | Train Loss (MAE): 0.1006 | Val Loss (MAE): 0.0918
+Epoch 031/100 | Train Loss (MAE): 0.1009 | Val Loss (MAE): 0.0927
+Epoch 032/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0927
+Epoch 033/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0917
+Epoch 034/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0935
+Epoch 035/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.0924
+Epoch 036/100 | Train Loss (MAE): 0.1001 | Val Loss (MAE): 0.0919
+Epoch 037/100 | Train Loss (MAE): 0.1000 | Val Loss (MAE): 0.0941
+Epoch 038/100 | Train Loss (MAE): 0.0996 | Val Loss (MAE): 0.0922
+Epoch 039/100 | Train Loss (MAE): 0.0992 | Val Loss (MAE): 0.0921
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Seq2Seq Metrics (kW) ---
+RMSE: 9.11 | MAE: 3.84 | WAPE: 7.78%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001335 seconds
+Training Latency  : 307.6708 seconds
+Model Disk Size   : 1.5472 MB
+Graph saved successfully to seq2seq_15min_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 9.11 | MAE: 3.84 | WAPE: 7.78%
+
+[Trial 3/5] Executing CommFac/15min_seq2seq.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Seq2Seq Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.3208 | Val Loss (MAE): 0.1291
+Epoch 002/100 | Train Loss (MAE): 0.1390 | Val Loss (MAE): 0.1103
+Epoch 003/100 | Train Loss (MAE): 0.1249 | Val Loss (MAE): 0.1072
+Epoch 004/100 | Train Loss (MAE): 0.1203 | Val Loss (MAE): 0.1021
+Epoch 005/100 | Train Loss (MAE): 0.1170 | Val Loss (MAE): 0.1025
+Epoch 006/100 | Train Loss (MAE): 0.1154 | Val Loss (MAE): 0.0997
+Epoch 007/100 | Train Loss (MAE): 0.1127 | Val Loss (MAE): 0.1063
+Epoch 008/100 | Train Loss (MAE): 0.1119 | Val Loss (MAE): 0.0980
+Epoch 009/100 | Train Loss (MAE): 0.1109 | Val Loss (MAE): 0.0977
+Epoch 010/100 | Train Loss (MAE): 0.1093 | Val Loss (MAE): 0.0970
+Epoch 011/100 | Train Loss (MAE): 0.1078 | Val Loss (MAE): 0.0956
+Epoch 012/100 | Train Loss (MAE): 0.1073 | Val Loss (MAE): 0.0949
+Epoch 013/100 | Train Loss (MAE): 0.1069 | Val Loss (MAE): 0.0973
+Epoch 014/100 | Train Loss (MAE): 0.1056 | Val Loss (MAE): 0.0943
+Epoch 015/100 | Train Loss (MAE): 0.1052 | Val Loss (MAE): 0.0946
+Epoch 016/100 | Train Loss (MAE): 0.1048 | Val Loss (MAE): 0.0944
+Epoch 017/100 | Train Loss (MAE): 0.1040 | Val Loss (MAE): 0.0958
+Epoch 018/100 | Train Loss (MAE): 0.1042 | Val Loss (MAE): 0.0947
+Epoch 019/100 | Train Loss (MAE): 0.1037 | Val Loss (MAE): 0.0934
+Epoch 020/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0933
+Epoch 021/100 | Train Loss (MAE): 0.1028 | Val Loss (MAE): 0.0924
+Epoch 022/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0965
+Epoch 023/100 | Train Loss (MAE): 0.1022 | Val Loss (MAE): 0.0938
+Epoch 024/100 | Train Loss (MAE): 0.1020 | Val Loss (MAE): 0.0951
+Epoch 025/100 | Train Loss (MAE): 0.1024 | Val Loss (MAE): 0.0933
+Epoch 026/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0922
+Epoch 027/100 | Train Loss (MAE): 0.1011 | Val Loss (MAE): 0.0934
+Epoch 028/100 | Train Loss (MAE): 0.1014 | Val Loss (MAE): 0.0924
+Epoch 029/100 | Train Loss (MAE): 0.1015 | Val Loss (MAE): 0.0939
+Epoch 030/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.0925
+Epoch 031/100 | Train Loss (MAE): 0.1011 | Val Loss (MAE): 0.0919
+Epoch 032/100 | Train Loss (MAE): 0.1008 | Val Loss (MAE): 0.0921
+Epoch 033/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0924
+Epoch 034/100 | Train Loss (MAE): 0.1005 | Val Loss (MAE): 0.0921
+Epoch 035/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0930
+Epoch 036/100 | Train Loss (MAE): 0.1000 | Val Loss (MAE): 0.0924
+Epoch 037/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0936
+Epoch 038/100 | Train Loss (MAE): 0.1001 | Val Loss (MAE): 0.0926
+Epoch 039/100 | Train Loss (MAE): 0.0996 | Val Loss (MAE): 0.0920
+Epoch 040/100 | Train Loss (MAE): 0.0996 | Val Loss (MAE): 0.0934
+Epoch 041/100 | Train Loss (MAE): 0.1000 | Val Loss (MAE): 0.0927
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Seq2Seq Metrics (kW) ---
+RMSE: 9.15 | MAE: 3.87 | WAPE: 7.83%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001571 seconds
+Training Latency  : 301.8226 seconds
+Model Disk Size   : 1.5472 MB
+Graph saved successfully to seq2seq_15min_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 9.15 | MAE: 3.87 | WAPE: 7.83%
+
+[Trial 4/5] Executing CommFac/15min_seq2seq.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Seq2Seq Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.3139 | Val Loss (MAE): 0.1250
+Epoch 002/100 | Train Loss (MAE): 0.1376 | Val Loss (MAE): 0.1115
+Epoch 003/100 | Train Loss (MAE): 0.1250 | Val Loss (MAE): 0.1060
+Epoch 004/100 | Train Loss (MAE): 0.1206 | Val Loss (MAE): 0.1036
+Epoch 005/100 | Train Loss (MAE): 0.1174 | Val Loss (MAE): 0.1019
+Epoch 006/100 | Train Loss (MAE): 0.1147 | Val Loss (MAE): 0.1005
+Epoch 007/100 | Train Loss (MAE): 0.1129 | Val Loss (MAE): 0.0999
+Epoch 008/100 | Train Loss (MAE): 0.1117 | Val Loss (MAE): 0.1028
+Epoch 009/100 | Train Loss (MAE): 0.1105 | Val Loss (MAE): 0.0966
+Epoch 010/100 | Train Loss (MAE): 0.1092 | Val Loss (MAE): 0.0974
+Epoch 011/100 | Train Loss (MAE): 0.1083 | Val Loss (MAE): 0.0984
+Epoch 012/100 | Train Loss (MAE): 0.1076 | Val Loss (MAE): 0.0963
+Epoch 013/100 | Train Loss (MAE): 0.1068 | Val Loss (MAE): 0.0964
+Epoch 014/100 | Train Loss (MAE): 0.1060 | Val Loss (MAE): 0.0955
+Epoch 015/100 | Train Loss (MAE): 0.1057 | Val Loss (MAE): 0.0965
+Epoch 016/100 | Train Loss (MAE): 0.1048 | Val Loss (MAE): 0.0946
+Epoch 017/100 | Train Loss (MAE): 0.1043 | Val Loss (MAE): 0.0958
+Epoch 018/100 | Train Loss (MAE): 0.1035 | Val Loss (MAE): 0.0943
+Epoch 019/100 | Train Loss (MAE): 0.1029 | Val Loss (MAE): 0.0938
+Epoch 020/100 | Train Loss (MAE): 0.1027 | Val Loss (MAE): 0.0931
+Epoch 021/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0928
+Epoch 022/100 | Train Loss (MAE): 0.1023 | Val Loss (MAE): 0.0935
+Epoch 023/100 | Train Loss (MAE): 0.1021 | Val Loss (MAE): 0.0928
+Epoch 024/100 | Train Loss (MAE): 0.1016 | Val Loss (MAE): 0.0923
+Epoch 025/100 | Train Loss (MAE): 0.1018 | Val Loss (MAE): 0.0931
+Epoch 026/100 | Train Loss (MAE): 0.1018 | Val Loss (MAE): 0.0927
+Epoch 027/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.0926
+Epoch 028/100 | Train Loss (MAE): 0.1010 | Val Loss (MAE): 0.0926
+Epoch 029/100 | Train Loss (MAE): 0.1009 | Val Loss (MAE): 0.0935
+Epoch 030/100 | Train Loss (MAE): 0.1011 | Val Loss (MAE): 0.0958
+Epoch 031/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.0931
+Epoch 032/100 | Train Loss (MAE): 0.1002 | Val Loss (MAE): 0.0918
+Epoch 033/100 | Train Loss (MAE): 0.1003 | Val Loss (MAE): 0.0926
+Epoch 034/100 | Train Loss (MAE): 0.1005 | Val Loss (MAE): 0.0933
+Epoch 035/100 | Train Loss (MAE): 0.0998 | Val Loss (MAE): 0.0959
+Epoch 036/100 | Train Loss (MAE): 0.1004 | Val Loss (MAE): 0.0924
+Epoch 037/100 | Train Loss (MAE): 0.0996 | Val Loss (MAE): 0.0940
+Epoch 038/100 | Train Loss (MAE): 0.1000 | Val Loss (MAE): 0.0940
+Epoch 039/100 | Train Loss (MAE): 0.1002 | Val Loss (MAE): 0.0920
+Epoch 040/100 | Train Loss (MAE): 0.0992 | Val Loss (MAE): 0.0933
+Epoch 041/100 | Train Loss (MAE): 0.0992 | Val Loss (MAE): 0.0915
+Epoch 042/100 | Train Loss (MAE): 0.0995 | Val Loss (MAE): 0.0911
+Epoch 043/100 | Train Loss (MAE): 0.0997 | Val Loss (MAE): 0.0917
+Epoch 044/100 | Train Loss (MAE): 0.0991 | Val Loss (MAE): 0.0937
+Epoch 045/100 | Train Loss (MAE): 0.0987 | Val Loss (MAE): 0.0921
+Epoch 046/100 | Train Loss (MAE): 0.0987 | Val Loss (MAE): 0.0916
+Epoch 047/100 | Train Loss (MAE): 0.0988 | Val Loss (MAE): 0.0908
+Epoch 048/100 | Train Loss (MAE): 0.0986 | Val Loss (MAE): 0.0913
+Epoch 049/100 | Train Loss (MAE): 0.0984 | Val Loss (MAE): 0.0914
+Epoch 050/100 | Train Loss (MAE): 0.0982 | Val Loss (MAE): 0.0911
+Epoch 051/100 | Train Loss (MAE): 0.0983 | Val Loss (MAE): 0.0917
+Epoch 052/100 | Train Loss (MAE): 0.0980 | Val Loss (MAE): 0.0909
+Epoch 053/100 | Train Loss (MAE): 0.0980 | Val Loss (MAE): 0.0924
+Epoch 054/100 | Train Loss (MAE): 0.0981 | Val Loss (MAE): 0.0910
+Epoch 055/100 | Train Loss (MAE): 0.0973 | Val Loss (MAE): 0.0908
+Epoch 056/100 | Train Loss (MAE): 0.0977 | Val Loss (MAE): 0.0920
+Epoch 057/100 | Train Loss (MAE): 0.0974 | Val Loss (MAE): 0.0906
+Epoch 058/100 | Train Loss (MAE): 0.0971 | Val Loss (MAE): 0.0901
+Epoch 059/100 | Train Loss (MAE): 0.0971 | Val Loss (MAE): 0.0902
+Epoch 060/100 | Train Loss (MAE): 0.0964 | Val Loss (MAE): 0.0903
+Epoch 061/100 | Train Loss (MAE): 0.0965 | Val Loss (MAE): 0.0905
+Epoch 062/100 | Train Loss (MAE): 0.0968 | Val Loss (MAE): 0.0895
+Epoch 063/100 | Train Loss (MAE): 0.0958 | Val Loss (MAE): 0.0904
+Epoch 064/100 | Train Loss (MAE): 0.0962 | Val Loss (MAE): 0.0906
+Epoch 065/100 | Train Loss (MAE): 0.0961 | Val Loss (MAE): 0.0902
+Epoch 066/100 | Train Loss (MAE): 0.0960 | Val Loss (MAE): 0.0910
+Epoch 067/100 | Train Loss (MAE): 0.0959 | Val Loss (MAE): 0.0900
+Epoch 068/100 | Train Loss (MAE): 0.0954 | Val Loss (MAE): 0.0900
+Epoch 069/100 | Train Loss (MAE): 0.0950 | Val Loss (MAE): 0.0913
+Epoch 070/100 | Train Loss (MAE): 0.0951 | Val Loss (MAE): 0.0894
+Epoch 071/100 | Train Loss (MAE): 0.0949 | Val Loss (MAE): 0.0907
+Epoch 072/100 | Train Loss (MAE): 0.0948 | Val Loss (MAE): 0.0894
+Epoch 073/100 | Train Loss (MAE): 0.0952 | Val Loss (MAE): 0.0892
+Epoch 074/100 | Train Loss (MAE): 0.0948 | Val Loss (MAE): 0.0913
+Epoch 075/100 | Train Loss (MAE): 0.0942 | Val Loss (MAE): 0.0893
+Epoch 076/100 | Train Loss (MAE): 0.0946 | Val Loss (MAE): 0.0902
+Epoch 077/100 | Train Loss (MAE): 0.0948 | Val Loss (MAE): 0.0888
+Epoch 078/100 | Train Loss (MAE): 0.0943 | Val Loss (MAE): 0.0900
+Epoch 079/100 | Train Loss (MAE): 0.0943 | Val Loss (MAE): 0.0895
+Epoch 080/100 | Train Loss (MAE): 0.0935 | Val Loss (MAE): 0.0892
+Epoch 081/100 | Train Loss (MAE): 0.0937 | Val Loss (MAE): 0.0891
+Epoch 082/100 | Train Loss (MAE): 0.0936 | Val Loss (MAE): 0.0906
+Epoch 083/100 | Train Loss (MAE): 0.0940 | Val Loss (MAE): 0.0897
+Epoch 084/100 | Train Loss (MAE): 0.0944 | Val Loss (MAE): 0.0902
+Epoch 085/100 | Train Loss (MAE): 0.0933 | Val Loss (MAE): 0.0893
+Epoch 086/100 | Train Loss (MAE): 0.0935 | Val Loss (MAE): 0.0890
+Epoch 087/100 | Train Loss (MAE): 0.0932 | Val Loss (MAE): 0.0882
+Epoch 088/100 | Train Loss (MAE): 0.0927 | Val Loss (MAE): 0.0882
+Epoch 089/100 | Train Loss (MAE): 0.0930 | Val Loss (MAE): 0.0880
+Epoch 090/100 | Train Loss (MAE): 0.0925 | Val Loss (MAE): 0.0887
+Epoch 091/100 | Train Loss (MAE): 0.0925 | Val Loss (MAE): 0.0886
+Epoch 092/100 | Train Loss (MAE): 0.0924 | Val Loss (MAE): 0.0878
+Epoch 093/100 | Train Loss (MAE): 0.0925 | Val Loss (MAE): 0.0896
+Epoch 094/100 | Train Loss (MAE): 0.0926 | Val Loss (MAE): 0.0888
+Epoch 095/100 | Train Loss (MAE): 0.0922 | Val Loss (MAE): 0.0889
+Epoch 096/100 | Train Loss (MAE): 0.0920 | Val Loss (MAE): 0.0882
+Epoch 097/100 | Train Loss (MAE): 0.0916 | Val Loss (MAE): 0.0881
+Epoch 098/100 | Train Loss (MAE): 0.0920 | Val Loss (MAE): 0.0893
+Epoch 099/100 | Train Loss (MAE): 0.0913 | Val Loss (MAE): 0.0884
+Epoch 100/100 | Train Loss (MAE): 0.0917 | Val Loss (MAE): 0.0891
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Seq2Seq Metrics (kW) ---
+RMSE: 9.53 | MAE: 4.09 | WAPE: 8.29%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001319 seconds
+Training Latency  : 733.7572 seconds
+Model Disk Size   : 1.5472 MB
+Graph saved successfully to seq2seq_15min_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 9.53 | MAE: 4.09 | WAPE: 8.29%
+
+[Trial 5/5] Executing CommFac/15min_seq2seq.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Seq2Seq Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.3177 | Val Loss (MAE): 0.1277
+Epoch 002/100 | Train Loss (MAE): 0.1373 | Val Loss (MAE): 0.1094
+Epoch 003/100 | Train Loss (MAE): 0.1255 | Val Loss (MAE): 0.1054
+Epoch 004/100 | Train Loss (MAE): 0.1204 | Val Loss (MAE): 0.1038
+Epoch 005/100 | Train Loss (MAE): 0.1173 | Val Loss (MAE): 0.1012
+Epoch 006/100 | Train Loss (MAE): 0.1145 | Val Loss (MAE): 0.1012
+Epoch 007/100 | Train Loss (MAE): 0.1139 | Val Loss (MAE): 0.1023
+Epoch 008/100 | Train Loss (MAE): 0.1122 | Val Loss (MAE): 0.0984
+Epoch 009/100 | Train Loss (MAE): 0.1098 | Val Loss (MAE): 0.0982
+Epoch 010/100 | Train Loss (MAE): 0.1098 | Val Loss (MAE): 0.0962
+Epoch 011/100 | Train Loss (MAE): 0.1086 | Val Loss (MAE): 0.0972
+Epoch 012/100 | Train Loss (MAE): 0.1085 | Val Loss (MAE): 0.1012
+Epoch 013/100 | Train Loss (MAE): 0.1078 | Val Loss (MAE): 0.0969
+Epoch 014/100 | Train Loss (MAE): 0.1062 | Val Loss (MAE): 0.0963
+Epoch 015/100 | Train Loss (MAE): 0.1058 | Val Loss (MAE): 0.0950
+Epoch 016/100 | Train Loss (MAE): 0.1044 | Val Loss (MAE): 0.0949
+Epoch 017/100 | Train Loss (MAE): 0.1045 | Val Loss (MAE): 0.0942
+Epoch 018/100 | Train Loss (MAE): 0.1039 | Val Loss (MAE): 0.0933
+Epoch 019/100 | Train Loss (MAE): 0.1037 | Val Loss (MAE): 0.0928
+Epoch 020/100 | Train Loss (MAE): 0.1031 | Val Loss (MAE): 0.0927
+Epoch 021/100 | Train Loss (MAE): 0.1028 | Val Loss (MAE): 0.0928
+Epoch 022/100 | Train Loss (MAE): 0.1027 | Val Loss (MAE): 0.0927
+Epoch 023/100 | Train Loss (MAE): 0.1021 | Val Loss (MAE): 0.0921
+Epoch 024/100 | Train Loss (MAE): 0.1020 | Val Loss (MAE): 0.0922
+Epoch 025/100 | Train Loss (MAE): 0.1025 | Val Loss (MAE): 0.0935
+Epoch 026/100 | Train Loss (MAE): 0.1016 | Val Loss (MAE): 0.0931
+Epoch 027/100 | Train Loss (MAE): 0.1020 | Val Loss (MAE): 0.0928
+Epoch 028/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.0930
+Epoch 029/100 | Train Loss (MAE): 0.1015 | Val Loss (MAE): 0.0929
+Epoch 030/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0945
+Epoch 031/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.0924
+Epoch 032/100 | Train Loss (MAE): 0.1011 | Val Loss (MAE): 0.0927
+Epoch 033/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.0927
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Seq2Seq Metrics (kW) ---
+RMSE: 9.17 | MAE: 3.88 | WAPE: 7.85%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001091 seconds
+Training Latency  : 245.4840 seconds
+Model Disk Size   : 1.5472 MB
+Graph saved successfully to seq2seq_15min_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 9.17 | MAE: 3.88 | WAPE: 7.85%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_seq2seq.py
+==================================================
+RMSE: 9.22 ± 0.15
+MAE:  3.91 ± 0.09
+WAPE: 7.92% ± 0.19%
+Inference Latency: 0.002 ± 0.000 seconds
+Training Latency: 375.354 ± 180.517 seconds
+Model Disk Size: 1.547 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_seq2seq.py ---
+
+--- STARTING EVALUATION: CommFac/15min_patchtst.py ---
+Timestamp: 2026-12-11 20:31:35
+
+--- Starting 5-Run Evaluation for CommFac/15min_patchtst.py ---
+
+[Trial 1/5] Executing CommFac/15min_patchtst.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead PatchTST Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.6153 | Val Loss (MAE): 0.1876
+Epoch 002/100 | Train Loss (MAE): 0.2311 | Val Loss (MAE): 0.1624
+Epoch 003/100 | Train Loss (MAE): 0.1912 | Val Loss (MAE): 0.2066
+Epoch 004/100 | Train Loss (MAE): 0.1615 | Val Loss (MAE): 0.1129
+Epoch 005/100 | Train Loss (MAE): 0.1449 | Val Loss (MAE): 0.1243
+Epoch 006/100 | Train Loss (MAE): 0.1351 | Val Loss (MAE): 0.1339
+Epoch 007/100 | Train Loss (MAE): 0.1345 | Val Loss (MAE): 0.1090
+Epoch 008/100 | Train Loss (MAE): 0.1263 | Val Loss (MAE): 0.1006
+Epoch 009/100 | Train Loss (MAE): 0.1247 | Val Loss (MAE): 0.1013
+Epoch 010/100 | Train Loss (MAE): 0.1207 | Val Loss (MAE): 0.1135
+Epoch 011/100 | Train Loss (MAE): 0.1204 | Val Loss (MAE): 0.1011
+Epoch 012/100 | Train Loss (MAE): 0.1246 | Val Loss (MAE): 0.1749
+Epoch 013/100 | Train Loss (MAE): 0.1210 | Val Loss (MAE): 0.1158
+Epoch 014/100 | Train Loss (MAE): 0.1158 | Val Loss (MAE): 0.1186
+Epoch 015/100 | Train Loss (MAE): 0.1184 | Val Loss (MAE): 0.1047
+Epoch 016/100 | Train Loss (MAE): 0.1150 | Val Loss (MAE): 0.1030
+Epoch 017/100 | Train Loss (MAE): 0.1142 | Val Loss (MAE): 0.0974
+Epoch 018/100 | Train Loss (MAE): 0.1148 | Val Loss (MAE): 0.1228
+Epoch 019/100 | Train Loss (MAE): 0.1123 | Val Loss (MAE): 0.0937
+Epoch 020/100 | Train Loss (MAE): 0.1130 | Val Loss (MAE): 0.0994
+Epoch 021/100 | Train Loss (MAE): 0.1138 | Val Loss (MAE): 0.0970
+Epoch 022/100 | Train Loss (MAE): 0.1111 | Val Loss (MAE): 0.1047
+Epoch 023/100 | Train Loss (MAE): 0.1144 | Val Loss (MAE): 0.1012
+Epoch 024/100 | Train Loss (MAE): 0.1080 | Val Loss (MAE): 0.1036
+Epoch 025/100 | Train Loss (MAE): 0.1094 | Val Loss (MAE): 0.1511
+Epoch 026/100 | Train Loss (MAE): 0.1152 | Val Loss (MAE): 0.0924
+Epoch 027/100 | Train Loss (MAE): 0.1056 | Val Loss (MAE): 0.0999
+Epoch 028/100 | Train Loss (MAE): 0.1053 | Val Loss (MAE): 0.0895
+Epoch 029/100 | Train Loss (MAE): 0.1048 | Val Loss (MAE): 0.1054
+Epoch 030/100 | Train Loss (MAE): 0.1086 | Val Loss (MAE): 0.1128
+Epoch 031/100 | Train Loss (MAE): 0.1068 | Val Loss (MAE): 0.1218
+Epoch 032/100 | Train Loss (MAE): 0.1056 | Val Loss (MAE): 0.0973
+Epoch 033/100 | Train Loss (MAE): 0.1042 | Val Loss (MAE): 0.1037
+Epoch 034/100 | Train Loss (MAE): 0.1013 | Val Loss (MAE): 0.1058
+Epoch 035/100 | Train Loss (MAE): 0.1041 | Val Loss (MAE): 0.1087
+Epoch 036/100 | Train Loss (MAE): 0.1029 | Val Loss (MAE): 0.0924
+Epoch 037/100 | Train Loss (MAE): 0.1034 | Val Loss (MAE): 0.1019
+Epoch 038/100 | Train Loss (MAE): 0.1020 | Val Loss (MAE): 0.1003
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead PatchTST Metrics (kW) ---
+RMSE: 8.70 | MAE: 3.90 | WAPE: 7.88%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.008505 seconds
+Training Latency  : 159.7265 seconds
+Model Disk Size   : 2.1837 MB
+Graph saved successfully to patchtst_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 8.70 | MAE: 3.90 | WAPE: 7.88%
+
+[Trial 2/5] Executing CommFac/15min_patchtst.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead PatchTST Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.6159 | Val Loss (MAE): 0.2150
+Epoch 002/100 | Train Loss (MAE): 0.2846 | Val Loss (MAE): 0.1621
+Epoch 003/100 | Train Loss (MAE): 0.1839 | Val Loss (MAE): 0.1778
+Epoch 004/100 | Train Loss (MAE): 0.1559 | Val Loss (MAE): 0.1103
+Epoch 005/100 | Train Loss (MAE): 0.1495 | Val Loss (MAE): 0.1172
+Epoch 006/100 | Train Loss (MAE): 0.1362 | Val Loss (MAE): 0.1269
+Epoch 007/100 | Train Loss (MAE): 0.1328 | Val Loss (MAE): 0.1256
+Epoch 008/100 | Train Loss (MAE): 0.1339 | Val Loss (MAE): 0.0978
+Epoch 009/100 | Train Loss (MAE): 0.1246 | Val Loss (MAE): 0.1126
+Epoch 010/100 | Train Loss (MAE): 0.1269 | Val Loss (MAE): 0.1268
+Epoch 011/100 | Train Loss (MAE): 0.1263 | Val Loss (MAE): 0.1209
+Epoch 012/100 | Train Loss (MAE): 0.1205 | Val Loss (MAE): 0.1347
+Epoch 013/100 | Train Loss (MAE): 0.1226 | Val Loss (MAE): 0.1251
+Epoch 014/100 | Train Loss (MAE): 0.1163 | Val Loss (MAE): 0.1109
+Epoch 015/100 | Train Loss (MAE): 0.1190 | Val Loss (MAE): 0.1155
+Epoch 016/100 | Train Loss (MAE): 0.1140 | Val Loss (MAE): 0.0938
+Epoch 017/100 | Train Loss (MAE): 0.1135 | Val Loss (MAE): 0.1110
+Epoch 018/100 | Train Loss (MAE): 0.1163 | Val Loss (MAE): 0.1083
+Epoch 019/100 | Train Loss (MAE): 0.1103 | Val Loss (MAE): 0.0985
+Epoch 020/100 | Train Loss (MAE): 0.1125 | Val Loss (MAE): 0.0947
+Epoch 021/100 | Train Loss (MAE): 0.1111 | Val Loss (MAE): 0.0948
+Epoch 022/100 | Train Loss (MAE): 0.1117 | Val Loss (MAE): 0.1065
+Epoch 023/100 | Train Loss (MAE): 0.1081 | Val Loss (MAE): 0.1246
+Epoch 024/100 | Train Loss (MAE): 0.1113 | Val Loss (MAE): 0.0939
+Epoch 025/100 | Train Loss (MAE): 0.1075 | Val Loss (MAE): 0.0899
+Epoch 026/100 | Train Loss (MAE): 0.1081 | Val Loss (MAE): 0.1084
+Epoch 027/100 | Train Loss (MAE): 0.1116 | Val Loss (MAE): 0.0947
+Epoch 028/100 | Train Loss (MAE): 0.1043 | Val Loss (MAE): 0.1019
+Epoch 029/100 | Train Loss (MAE): 0.1034 | Val Loss (MAE): 0.1027
+Epoch 030/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0950
+Epoch 031/100 | Train Loss (MAE): 0.1058 | Val Loss (MAE): 0.1010
+Epoch 032/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.1197
+Epoch 033/100 | Train Loss (MAE): 0.1034 | Val Loss (MAE): 0.0890
+Epoch 034/100 | Train Loss (MAE): 0.1012 | Val Loss (MAE): 0.1075
+Epoch 035/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0999
+Epoch 036/100 | Train Loss (MAE): 0.1046 | Val Loss (MAE): 0.0923
+Epoch 037/100 | Train Loss (MAE): 0.1016 | Val Loss (MAE): 0.0997
+Epoch 038/100 | Train Loss (MAE): 0.1011 | Val Loss (MAE): 0.0897
+Epoch 039/100 | Train Loss (MAE): 0.1009 | Val Loss (MAE): 0.1169
+Epoch 040/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.1098
+Epoch 041/100 | Train Loss (MAE): 0.0999 | Val Loss (MAE): 0.0999
+Epoch 042/100 | Train Loss (MAE): 0.1023 | Val Loss (MAE): 0.1018
+Epoch 043/100 | Train Loss (MAE): 0.0991 | Val Loss (MAE): 0.0996
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead PatchTST Metrics (kW) ---
+RMSE: 8.68 | MAE: 3.80 | WAPE: 7.68%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004744 seconds
+Training Latency  : 200.1516 seconds
+Model Disk Size   : 2.1837 MB
+Graph saved successfully to patchtst_15min_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 8.68 | MAE: 3.80 | WAPE: 7.68%
+
+[Trial 3/5] Executing CommFac/15min_patchtst.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead PatchTST Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.6304 | Val Loss (MAE): 0.2167
+Epoch 002/100 | Train Loss (MAE): 0.3240 | Val Loss (MAE): 0.1535
+Epoch 003/100 | Train Loss (MAE): 0.1969 | Val Loss (MAE): 0.1649
+Epoch 004/100 | Train Loss (MAE): 0.1598 | Val Loss (MAE): 0.1334
+Epoch 005/100 | Train Loss (MAE): 0.1484 | Val Loss (MAE): 0.1271
+Epoch 006/100 | Train Loss (MAE): 0.1480 | Val Loss (MAE): 0.1228
+Epoch 007/100 | Train Loss (MAE): 0.1364 | Val Loss (MAE): 0.1055
+Epoch 008/100 | Train Loss (MAE): 0.1296 | Val Loss (MAE): 0.1000
+Epoch 009/100 | Train Loss (MAE): 0.1282 | Val Loss (MAE): 0.1642
+Epoch 010/100 | Train Loss (MAE): 0.1319 | Val Loss (MAE): 0.1548
+Epoch 011/100 | Train Loss (MAE): 0.1275 | Val Loss (MAE): 0.1366
+Epoch 012/100 | Train Loss (MAE): 0.1240 | Val Loss (MAE): 0.0974
+Epoch 013/100 | Train Loss (MAE): 0.1215 | Val Loss (MAE): 0.1339
+Epoch 014/100 | Train Loss (MAE): 0.1216 | Val Loss (MAE): 0.1492
+Epoch 015/100 | Train Loss (MAE): 0.1223 | Val Loss (MAE): 0.0926
+Epoch 016/100 | Train Loss (MAE): 0.1170 | Val Loss (MAE): 0.1046
+Epoch 017/100 | Train Loss (MAE): 0.1159 | Val Loss (MAE): 0.0964
+Epoch 018/100 | Train Loss (MAE): 0.1148 | Val Loss (MAE): 0.0917
+Epoch 019/100 | Train Loss (MAE): 0.1127 | Val Loss (MAE): 0.0980
+Epoch 020/100 | Train Loss (MAE): 0.1111 | Val Loss (MAE): 0.1048
+Epoch 021/100 | Train Loss (MAE): 0.1132 | Val Loss (MAE): 0.1091
+Epoch 022/100 | Train Loss (MAE): 0.1106 | Val Loss (MAE): 0.0992
+Epoch 023/100 | Train Loss (MAE): 0.1102 | Val Loss (MAE): 0.2114
+Epoch 024/100 | Train Loss (MAE): 0.1150 | Val Loss (MAE): 0.1034
+Epoch 025/100 | Train Loss (MAE): 0.1101 | Val Loss (MAE): 0.1350
+Epoch 026/100 | Train Loss (MAE): 0.1134 | Val Loss (MAE): 0.0951
+Epoch 027/100 | Train Loss (MAE): 0.1077 | Val Loss (MAE): 0.1072
+Epoch 028/100 | Train Loss (MAE): 0.1084 | Val Loss (MAE): 0.1026
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead PatchTST Metrics (kW) ---
+RMSE: 8.92 | MAE: 3.92 | WAPE: 7.94%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004934 seconds
+Training Latency  : 131.2664 seconds
+Model Disk Size   : 2.1837 MB
+Graph saved successfully to patchtst_15min_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 8.92 | MAE: 3.92 | WAPE: 7.94%
+
+[Trial 4/5] Executing CommFac/15min_patchtst.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead PatchTST Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.6273 | Val Loss (MAE): 0.2028
+Epoch 002/100 | Train Loss (MAE): 0.3014 | Val Loss (MAE): 0.1452
+Epoch 003/100 | Train Loss (MAE): 0.1867 | Val Loss (MAE): 0.1510
+Epoch 004/100 | Train Loss (MAE): 0.1568 | Val Loss (MAE): 0.1146
+Epoch 005/100 | Train Loss (MAE): 0.1471 | Val Loss (MAE): 0.1371
+Epoch 006/100 | Train Loss (MAE): 0.1395 | Val Loss (MAE): 0.1172
+Epoch 007/100 | Train Loss (MAE): 0.1310 | Val Loss (MAE): 0.1316
+Epoch 008/100 | Train Loss (MAE): 0.1269 | Val Loss (MAE): 0.1077
+Epoch 009/100 | Train Loss (MAE): 0.1233 | Val Loss (MAE): 0.1182
+Epoch 010/100 | Train Loss (MAE): 0.1243 | Val Loss (MAE): 0.1260
+Epoch 011/100 | Train Loss (MAE): 0.1225 | Val Loss (MAE): 0.1060
+Epoch 012/100 | Train Loss (MAE): 0.1237 | Val Loss (MAE): 0.1118
+Epoch 013/100 | Train Loss (MAE): 0.1200 | Val Loss (MAE): 0.1064
+Epoch 014/100 | Train Loss (MAE): 0.1220 | Val Loss (MAE): 0.1074
+Epoch 015/100 | Train Loss (MAE): 0.1193 | Val Loss (MAE): 0.1410
+Epoch 016/100 | Train Loss (MAE): 0.1179 | Val Loss (MAE): 0.1023
+Epoch 017/100 | Train Loss (MAE): 0.1154 | Val Loss (MAE): 0.1103
+Epoch 018/100 | Train Loss (MAE): 0.1130 | Val Loss (MAE): 0.0946
+Epoch 019/100 | Train Loss (MAE): 0.1121 | Val Loss (MAE): 0.1046
+Epoch 020/100 | Train Loss (MAE): 0.1176 | Val Loss (MAE): 0.0945
+Epoch 021/100 | Train Loss (MAE): 0.1102 | Val Loss (MAE): 0.1176
+Epoch 022/100 | Train Loss (MAE): 0.1110 | Val Loss (MAE): 0.1379
+Epoch 023/100 | Train Loss (MAE): 0.1143 | Val Loss (MAE): 0.0947
+Epoch 024/100 | Train Loss (MAE): 0.1094 | Val Loss (MAE): 0.0944
+Epoch 025/100 | Train Loss (MAE): 0.1069 | Val Loss (MAE): 0.0955
+Epoch 026/100 | Train Loss (MAE): 0.1091 | Val Loss (MAE): 0.1297
+Epoch 027/100 | Train Loss (MAE): 0.1096 | Val Loss (MAE): 0.1200
+Epoch 028/100 | Train Loss (MAE): 0.1114 | Val Loss (MAE): 0.1124
+Epoch 029/100 | Train Loss (MAE): 0.1073 | Val Loss (MAE): 0.0946
+Epoch 030/100 | Train Loss (MAE): 0.1065 | Val Loss (MAE): 0.0943
+Epoch 031/100 | Train Loss (MAE): 0.1075 | Val Loss (MAE): 0.0912
+Epoch 032/100 | Train Loss (MAE): 0.1053 | Val Loss (MAE): 0.1042
+Epoch 033/100 | Train Loss (MAE): 0.1113 | Val Loss (MAE): 0.1107
+Epoch 034/100 | Train Loss (MAE): 0.1067 | Val Loss (MAE): 0.0982
+Epoch 035/100 | Train Loss (MAE): 0.1080 | Val Loss (MAE): 0.1476
+Epoch 036/100 | Train Loss (MAE): 0.1107 | Val Loss (MAE): 0.0947
+Epoch 037/100 | Train Loss (MAE): 0.1058 | Val Loss (MAE): 0.0897
+Epoch 038/100 | Train Loss (MAE): 0.1047 | Val Loss (MAE): 0.0906
+Epoch 039/100 | Train Loss (MAE): 0.1061 | Val Loss (MAE): 0.1012
+Epoch 040/100 | Train Loss (MAE): 0.1037 | Val Loss (MAE): 0.1031
+Epoch 041/100 | Train Loss (MAE): 0.1017 | Val Loss (MAE): 0.0890
+Epoch 042/100 | Train Loss (MAE): 0.1031 | Val Loss (MAE): 0.0981
+Epoch 043/100 | Train Loss (MAE): 0.1045 | Val Loss (MAE): 0.1050
+Epoch 044/100 | Train Loss (MAE): 0.1025 | Val Loss (MAE): 0.1081
+Epoch 045/100 | Train Loss (MAE): 0.1008 | Val Loss (MAE): 0.0988
+Epoch 046/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.0921
+Epoch 047/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0951
+Epoch 048/100 | Train Loss (MAE): 0.1014 | Val Loss (MAE): 0.1195
+Epoch 049/100 | Train Loss (MAE): 0.1010 | Val Loss (MAE): 0.0900
+Epoch 050/100 | Train Loss (MAE): 0.1007 | Val Loss (MAE): 0.1027
+Epoch 051/100 | Train Loss (MAE): 0.0985 | Val Loss (MAE): 0.0837
+Epoch 052/100 | Train Loss (MAE): 0.1014 | Val Loss (MAE): 0.0942
+Epoch 053/100 | Train Loss (MAE): 0.1009 | Val Loss (MAE): 0.0913
+Epoch 054/100 | Train Loss (MAE): 0.1004 | Val Loss (MAE): 0.0905
+Epoch 055/100 | Train Loss (MAE): 0.1021 | Val Loss (MAE): 0.1044
+Epoch 056/100 | Train Loss (MAE): 0.1005 | Val Loss (MAE): 0.0946
+Epoch 057/100 | Train Loss (MAE): 0.0964 | Val Loss (MAE): 0.0876
+Epoch 058/100 | Train Loss (MAE): 0.0974 | Val Loss (MAE): 0.1099
+Epoch 059/100 | Train Loss (MAE): 0.0972 | Val Loss (MAE): 0.0919
+Epoch 060/100 | Train Loss (MAE): 0.0983 | Val Loss (MAE): 0.0974
+Epoch 061/100 | Train Loss (MAE): 0.0984 | Val Loss (MAE): 0.0854
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead PatchTST Metrics (kW) ---
+RMSE: 8.72 | MAE: 3.76 | WAPE: 7.60%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004482 seconds
+Training Latency  : 302.6985 seconds
+Model Disk Size   : 2.1837 MB
+Graph saved successfully to patchtst_15min_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 8.72 | MAE: 3.76 | WAPE: 7.60%
+
+[Trial 5/5] Executing CommFac/15min_patchtst.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead PatchTST Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.6320 | Val Loss (MAE): 0.2214
+Epoch 002/100 | Train Loss (MAE): 0.3302 | Val Loss (MAE): 0.1471
+Epoch 003/100 | Train Loss (MAE): 0.2039 | Val Loss (MAE): 0.1400
+Epoch 004/100 | Train Loss (MAE): 0.1570 | Val Loss (MAE): 0.1107
+Epoch 005/100 | Train Loss (MAE): 0.1438 | Val Loss (MAE): 0.1442
+Epoch 006/100 | Train Loss (MAE): 0.1435 | Val Loss (MAE): 0.1042
+Epoch 007/100 | Train Loss (MAE): 0.1295 | Val Loss (MAE): 0.1575
+Epoch 008/100 | Train Loss (MAE): 0.1374 | Val Loss (MAE): 0.1097
+Epoch 009/100 | Train Loss (MAE): 0.1255 | Val Loss (MAE): 0.1189
+Epoch 010/100 | Train Loss (MAE): 0.1273 | Val Loss (MAE): 0.1044
+Epoch 011/100 | Train Loss (MAE): 0.1224 | Val Loss (MAE): 0.1400
+Epoch 012/100 | Train Loss (MAE): 0.1217 | Val Loss (MAE): 0.1230
+Epoch 013/100 | Train Loss (MAE): 0.1176 | Val Loss (MAE): 0.1169
+Epoch 014/100 | Train Loss (MAE): 0.1180 | Val Loss (MAE): 0.0958
+Epoch 015/100 | Train Loss (MAE): 0.1157 | Val Loss (MAE): 0.1663
+Epoch 016/100 | Train Loss (MAE): 0.1184 | Val Loss (MAE): 0.1070
+Epoch 017/100 | Train Loss (MAE): 0.1137 | Val Loss (MAE): 0.1094
+Epoch 018/100 | Train Loss (MAE): 0.1181 | Val Loss (MAE): 0.1290
+Epoch 019/100 | Train Loss (MAE): 0.1122 | Val Loss (MAE): 0.1150
+Epoch 020/100 | Train Loss (MAE): 0.1138 | Val Loss (MAE): 0.1209
+Epoch 021/100 | Train Loss (MAE): 0.1194 | Val Loss (MAE): 0.1034
+Epoch 022/100 | Train Loss (MAE): 0.1096 | Val Loss (MAE): 0.1307
+Epoch 023/100 | Train Loss (MAE): 0.1129 | Val Loss (MAE): 0.1021
+Epoch 024/100 | Train Loss (MAE): 0.1111 | Val Loss (MAE): 0.0976
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead PatchTST Metrics (kW) ---
+RMSE: 8.92 | MAE: 4.05 | WAPE: 8.19%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004912 seconds
+Training Latency  : 115.2487 seconds
+Model Disk Size   : 2.1837 MB
+Graph saved successfully to patchtst_15min_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 8.92 | MAE: 4.05 | WAPE: 8.19%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_patchtst.py
+==================================================
+RMSE: 8.79 ± 0.11
+MAE:  3.89 ± 0.10
+WAPE: 7.86% ± 0.21%
+Inference Latency: 0.006 ± 0.002 seconds
+Training Latency: 181.818 ± 66.967 seconds
+Model Disk Size: 2.184 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_patchtst.py ---
+
+--- STARTING EVALUATION: CommFac/15min_lstm.py ---
+Timestamp: 2026-12-11 20:47:53
+
+--- Starting 5-Run Evaluation for CommFac/15min_lstm.py ---
+
+[Trial 1/5] Executing CommFac/15min_lstm.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead DirectLSTM Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (MAE): 0.2383 | Val Loss (MAE): 0.1312
+Epoch 002/100 | Train Loss (MAE): 0.1303 | Val Loss (MAE): 0.1092
+Epoch 003/100 | Train Loss (MAE): 0.1213 | Val Loss (MAE): 0.1021
+Epoch 004/100 | Train Loss (MAE): 0.1165 | Val Loss (MAE): 0.1028
+Epoch 005/100 | Train Loss (MAE): 0.1130 | Val Loss (MAE): 0.0985
+Epoch 006/100 | Train Loss (MAE): 0.1108 | Val Loss (MAE): 0.0962
+Epoch 007/100 | Train Loss (MAE): 0.1078 | Val Loss (MAE): 0.0960
+Epoch 008/100 | Train Loss (MAE): 0.1077 | Val Loss (MAE): 0.0969
+Epoch 009/100 | Train Loss (MAE): 0.1064 | Val Loss (MAE): 0.0979
+Epoch 010/100 | Train Loss (MAE): 0.1053 | Val Loss (MAE): 0.0940
+Epoch 011/100 | Train Loss (MAE): 0.1053 | Val Loss (MAE): 0.0932
+Epoch 012/100 | Train Loss (MAE): 0.1049 | Val Loss (MAE): 0.0938
+Epoch 013/100 | Train Loss (MAE): 0.1047 | Val Loss (MAE): 0.0944
+Epoch 014/100 | Train Loss (MAE): 0.1044 | Val Loss (MAE): 0.0954
+Epoch 015/100 | Train Loss (MAE): 0.1034 | Val Loss (MAE): 0.0948
+Epoch 016/100 | Train Loss (MAE): 0.1038 | Val Loss (MAE): 0.0925
+Epoch 017/100 | Train Loss (MAE): 0.1026 | Val Loss (MAE): 0.0949
+Epoch 018/100 | Train Loss (MAE): 0.1026 | Val Loss (MAE): 0.0926
+Epoch 019/100 | Train Loss (MAE): 0.1024 | Val Loss (MAE): 0.0961
+Epoch 020/100 | Train Loss (MAE): 0.1030 | Val Loss (MAE): 0.0923
+Epoch 021/100 | Train Loss (MAE): 0.1018 | Val Loss (MAE): 0.0961
+Epoch 022/100 | Train Loss (MAE): 0.1025 | Val Loss (MAE): 0.0924
+Epoch 023/100 | Train Loss (MAE): 0.1019 | Val Loss (MAE): 0.0919
+Epoch 024/100 | Train Loss (MAE): 0.1017 | Val Loss (MAE): 0.0915
+Epoch 025/100 | Train Loss (MAE): 0.1016 | Val Loss (MAE): 0.0933
+Epoch 026/100 | Train Loss (MAE): 0.1021 | Val Loss (MAE): 0.0914
+Epoch 027/100 | Train Loss (MAE): 0.1017 | Val Loss (MAE): 0.0916

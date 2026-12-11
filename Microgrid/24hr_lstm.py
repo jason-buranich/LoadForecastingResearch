@@ -1,13 +1,12 @@
 from metrics import profile_model_efficiency, TrainingTimer
 import os
 import numpy as np
-import pandas as pd
 import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import components from data pipeline
+# Import components from the unified Microgrid pipeline
 from data import train_df, val_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import DirectLSTM
@@ -63,7 +62,7 @@ def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=1e-3, weig
             outputs = model(batch_x_hist, batch_x_fut)
             
             batch_size = batch_x_hist.size(0)
-            loss = criterion(outputs.view(batch_size, -1), batch_y.view(batch_size, -1))
+            loss = criterion(outputs.reshape(batch_size, -1), batch_y.reshape(batch_size, -1))
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
@@ -77,7 +76,7 @@ def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=1e-3, weig
                 outputs = model(batch_x_hist, batch_x_fut)
                 
                 batch_size = batch_x_hist.size(0)
-                loss = criterion(outputs.view(batch_size, -1), batch_y.view(batch_size, -1))
+                loss = criterion(outputs.reshape(batch_size, -1), batch_y.reshape(batch_size, -1))
                 val_loss += loss.item()
                 
         train_loss /= len(train_loader)
@@ -97,7 +96,7 @@ def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=1e-3, weig
 # ==============================================================================
 def main():
     # 24-Hour (96-Step) Microgrid Configuration
-    HORIZON = 96              
+    HORIZON = 96             
     SEQ_LEN = 96             
     TARGET_IDX = 1           
     COVARIATE_START_IDX = 2  
@@ -115,60 +114,66 @@ def main():
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     
+    print(f"Tensor Shapes | X_train_hist: {tuple(X_train_hist.shape)} | "
+          f"X_train_fut: {tuple(X_train_fut.shape)} | Y_train: {tuple(Y_train.shape)}")
+    
     # DataLoaders (num_workers=0 locked to prevent OpenMP deadlocks)
     train_loader = DataLoader(TensorDataset(X_train_hist, X_train_fut, Y_train), batch_size=64, shuffle=True, num_workers=0)
     val_loader   = DataLoader(TensorDataset(X_val_hist, X_val_fut, Y_val), batch_size=64, shuffle=False, num_workers=0)
     test_loader  = DataLoader(TensorDataset(X_test_hist, X_test_fut, Y_test), batch_size=64, shuffle=False, num_workers=0)
     
-    model_path = 'best_24hr_direct_lstm.pth'
+    model_path = f'best_24hr_direct_lstm_{os.getpid()}.pth'
     hist_features = X_train_hist.shape[-1]
     fut_features = X_train_fut.shape[-1]
     
     # Instantiate Model from models.py
-    model = DirectLSTM( 
-        hist_input_dim=hist_features, 
+    model = DirectLSTM(
+        hist_input_dim=hist_features,
         future_input_dim=fut_features,
-        hidden_dim=32,
+        hidden_dim=64,
         horizon=HORIZON,
-        num_layers=1,   
-        dropout=0.3     
+        num_layers=2,
+        dropout=0.1
     )
     
-    # Train
-    with TrainingTimer(use_cuda=torch.cuda.is_available()) as timer:
-        trained_model = train_direct_lstm(
-            model=model,
-            train_loader=train_loader,
-            val_loader=val_loader,
-            epochs=100,
-            lr=1e-4,
-            weight_decay=2.2e-5,
-            patience=10,
-            model_save_path=model_path
-        )
-
-    # Evaluate on Test Set
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    trained_model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
-    trained_model.to(device)
-    trained_model.eval()
-    hw_metrics = profile_model_efficiency(
-        model=trained_model,
-        test_input=(X_test_hist[0:1].to(device), X_test_fut[0:1].to(device)),
-        training_time_seconds=timer.training_time,
-        model_type="pytorch",
-        save_path="temp_microgrid_24hr_lstm"
-    )
+    try:
+        with TrainingTimer(use_cuda=torch.cuda.is_available()) as timer:
+            trained_model = train_direct_lstm(
+                model=model,
+                train_loader=train_loader,
+                val_loader=val_loader,
+                epochs=100,
+                lr=1e-3,
+                weight_decay=1e-4,
+                patience=10,
+                model_save_path=model_path
+            )
+
+        # Load best checkpoint and profile hardware efficiency
+        trained_model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
+        trained_model.to(device)
+        trained_model.eval()
+        hw_metrics = profile_model_efficiency(
+            model=trained_model,
+            test_input=(X_test_hist[0:1].to(device), X_test_fut[0:1].to(device)),
+            training_time_seconds=timer.training_time,
+            model_type="pytorch",
+            save_path=f"temp_microgrid_24hr_lstm_{os.getpid()}"
+        )
+    finally:
+        if os.path.exists(model_path):
+            os.remove(model_path)
     
     predictions, targets = [], []
     with torch.no_grad():
         for batch_x_hist, batch_x_fut, batch_y in test_loader:
             batch_x_hist, batch_x_fut = batch_x_hist.to(device), batch_x_fut.to(device)
             preds = trained_model(batch_x_hist, batch_x_fut)
-            predictions.append(preds.cpu().numpy())
-            targets.append(batch_y.numpy())
+            batch_size = batch_x_hist.size(0)
+            predictions.append(preds.reshape(batch_size, HORIZON).cpu().numpy())
+            targets.append(batch_y.reshape(batch_size, HORIZON).numpy())
             
-    # Retain the 2D shape (N, 96) for proper metric extraction
     preds_np = np.concatenate(predictions, axis=0)
     targets_np = np.concatenate(targets, axis=0)
     
@@ -178,11 +183,10 @@ def main():
         dummy[:, TARGET_IDX] = data_flat
         return scaler.inverse_transform(dummy)[:, TARGET_IDX]
 
-    # Calculate metrics across the entire 96-step composite block
+    # Composite metrics across the full 96-step block
     preds_kw_flat = inverse_scale(preds_np.ravel())
     targets_kw_flat = inverse_scale(targets_np.ravel())
     
-    # Metrics
     rmse = np.sqrt(mean_squared_error(targets_kw_flat, preds_kw_flat))
     mae = mean_absolute_error(targets_kw_flat, preds_kw_flat)
     wape = np.sum(np.abs(targets_kw_flat - preds_kw_flat)) / np.sum(np.abs(targets_kw_flat)) * 100
@@ -190,14 +194,15 @@ def main():
     print("\n--- 24-Hour-Ahead Direct LSTM Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
     
-    # Visualization: Isolate the t+96 interval (index 95) 
-    t96_preds = inverse_scale(preds_np[:, 95])
-    t96_targets = inverse_scale(targets_np[:, 95])
-    
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
+    
+    # Visualization: Isolate the t+96 interval (index 95)
+    t96_preds = inverse_scale(preds_np[:, 95])
+    t96_targets = inverse_scale(targets_np[:, 95])
+    
     plot_single_model_forecast(
         t96_targets, 
         t96_preds, 

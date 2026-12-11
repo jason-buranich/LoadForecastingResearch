@@ -1,13 +1,11 @@
 import numpy as np
 import torch
-import xgboost as xgb
 from sklearn.metrics import mean_squared_error, mean_absolute_error
-from sklearn.base import clone
-from tqdm import tqdm
 
 # Import components from the configured La Trobe pipeline
-from data import train_df, val_df, test_df, scaler
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
+from models import get_tabular_models
 from visualize import plot_single_model_forecast
 from metrics import profile_model_efficiency, TrainingTimer
 
@@ -41,62 +39,40 @@ def main():
     
     print("--- Starting 24-Hour-Ahead XGBoost Pipeline ---")
     
-    # Slice sequences using the exact same masking constraints as the PyTorch models
+    # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
-    )
-    X_val_hist, X_val_fut, Y_val = create_safe_sequences(
-        val_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     
-    # Combine Train + Val to maximize the data the gradient booster can see during fitting
-    X_train_full_hist = torch.cat([X_train_hist, X_val_hist], dim=0)
-    X_train_full_fut = torch.cat([X_train_fut, X_val_fut], dim=0)
+    # Flatten features into 2D matrices; keep targets 2D (N_samples, 96) for MultiOutputRegressor
+    X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
+    Y_train_np = Y_train.numpy()
     
-    # Keep target as 2D array (N_samples, 96_steps)
-    Y_train_full = torch.cat([Y_train, Y_val], dim=0).numpy()
-    
-    # Flatten the features specifically for the tabular model
-    X_train_flat = flatten_sequences(X_train_full_hist, X_train_full_fut)
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
     Y_test_np = Y_test.numpy()
     
-    # Instantiate the base XGBoost Regressor
-    base_xgb = xgb.XGBRegressor(
-        n_estimators=50,
-        max_depth=6,
-        learning_rate=0.1,
-        random_state=42,
-        n_jobs=4
-    )
+    print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
     
-    # --- TRAINING LOOP WITH PROGRESS BAR ---
-    print("\nFitting XGBoost 24-Hour Predictor...")
-    trained_models = []
+    # Instantiate standardized XGBoost wrapped in MultiOutputRegressor from models.py
+    _, _, _, xgb_model = get_tabular_models(horizon=HORIZON, include_xgb=True)
     
-    timer = TrainingTimer(use_cuda=False)
-    timer.start()
-    for i in tqdm(range(HORIZON), desc="Training 96 Horizon Models", unit="model"):
-        # Clone ensures a fresh model is instantiated for each 15-minute time step
-        step_model = clone(base_xgb)
-        step_model.fit(X_train_flat, Y_train_full[:, i])
-        trained_models.append(step_model)
-    timer.stop()
+    print("Fitting XGBoost 24-Hour Predictor...")
+    with TrainingTimer(use_cuda=False) as timer:
+        xgb_model.fit(X_train_flat, Y_train_np)
+        
     hw_metrics = profile_model_efficiency(
-        model=trained_models,
+        model=xgb_model,
         test_input=X_test_flat[0:1],
         training_time_seconds=timer.training_time,
         model_type="tabular",
         save_path="temp_24hr_xgboost"
     )
     
-    # --- PREDICTION LOOP ---
-    preds_np = np.zeros((X_test_flat.shape[0], HORIZON))
-    for i in range(HORIZON):
-        preds_np[:, i] = trained_models[i].predict(X_test_flat)
+    # Predict on the test set; returns shape (N_samples, 96)
+    preds_np = xgb_model.predict(X_test_flat)
     
     # Inverse Scaling function
     def inverse_scale(data_flat):
@@ -116,7 +92,7 @@ def main():
     print("\n--- 24-Hour-Ahead XGBoost Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
     
-    # Visualization: Isolate the t+96 interval (index 95) 
+    # Visualization: Isolate the t+96 interval (index 95)
     t96_preds = inverse_scale(preds_np[:, 95])
     t96_targets = inverse_scale(Y_test_np[:, 95])
     
@@ -126,11 +102,11 @@ def main():
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
 
     plot_single_model_forecast(
-        t96_targets, 
-        t96_preds, 
-        start_idx=0, 
+        t96_targets,
+        t96_preds,
+        start_idx=0,
         horizon=96,
-        model_name="24-Hour XGBoost (t+96 step)", 
+        model_name="24-Hour XGBoost (t+96 step)",
         save_path='xgboost_24hr_ahead_forecast.png'
     )
 

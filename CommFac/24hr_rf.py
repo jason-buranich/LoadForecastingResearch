@@ -3,7 +3,7 @@ import torch
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 # Import components from the configured La Trobe pipeline
-from data import train_df, val_df, test_df, scaler
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import get_tabular_models
 from visualize import plot_single_model_forecast
@@ -32,48 +32,44 @@ def flatten_sequences(X_hist, X_fut):
 # ==============================================================================
 def main():
     # 24-Hour (96-Step) Configuration
-    HORIZON = 96              
+    HORIZON = 96             
     SEQ_LEN = 96             
     TARGET_IDX = 1           
     COVARIATE_START_IDX = 2  
     
     print("--- Starting 24-Hour-Ahead Random Forest Pipeline ---")
     
-    # Slice sequences using the exact same masking constraints as the PyTorch models
+    # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
-    )
-    X_val_hist, X_val_fut, Y_val = create_safe_sequences(
-        val_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     
-    # Combine Train + Val to maximize the data the tree ensemble can see during fitting
-    X_train_full_hist = torch.cat([X_train_hist, X_val_hist], dim=0)
-    X_train_full_fut = torch.cat([X_train_fut, X_val_fut], dim=0)
+    # Flatten features into 2D matrices; keep targets 2D (N_samples, 96) for MultiOutputRegressor
+    X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
+    Y_train_np = Y_train.numpy()
     
-    # Keep target as 2D array (N_samples, 96_steps) for the MultiOutputRegressor
-    Y_train_full = torch.cat([Y_train, Y_val], dim=0).numpy()
-    
-    # Flatten the features specifically for the tabular model
-    X_train_flat = flatten_sequences(X_train_full_hist, X_train_full_fut)
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
     Y_test_np = Y_test.numpy()
     
-    # Instantiate the Random Forest model (returns mlr, rf, lgbm)
+    print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
+    
+    # Instantiate Random Forest wrapped in MultiOutputRegressor from models.py (returns mlr, rf, lgbm)
     _, rf, _ = get_tabular_models(horizon=HORIZON)
     
-    print("Fitting Random Forest 24-Hour Predictor (This will train 96 distinct tree ensembles)...")
+    print("Fitting Random Forest 24-Hour Predictor...")
     with TrainingTimer(use_cuda=False) as timer:
-        rf.fit(X_train_flat, Y_train_full)
+        rf.fit(X_train_flat, Y_train_np)
+    
+    print("Profiling hardware efficiency...")
     hw_metrics = profile_model_efficiency(
         model=rf,
         test_input=X_test_flat[0:1],
         training_time_seconds=timer.training_time,
         model_type="tabular",
-        save_path="temp_24hr_rf"
+        save_path="temp_rf_24hr"
     )
     
     # Predict on the test set; returns shape (N_samples, 96)
@@ -96,22 +92,22 @@ def main():
     
     print("\n--- 24-Hour-Ahead Random Forest Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
-    
-    # Visualization: Isolate the t+96 interval (index 95) 
-    t96_preds = inverse_scale(preds_np[:, 95])
-    t96_targets = inverse_scale(Y_test_np[:, 95])
-    
+
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
-
+    
+    # Visualization: Isolate the t+96 interval (index 95)
+    t96_preds = inverse_scale(preds_np[:, 95])
+    t96_targets = inverse_scale(Y_test_np[:, 95])
+    
     plot_single_model_forecast(
-        t96_targets, 
-        t96_preds, 
-        start_idx=0, 
+        t96_targets,
+        t96_preds,
+        start_idx=0,
         horizon=96,
-        model_name="24-Hour Random Forest (t+96 step)", 
+        model_name="24-Hour Random Forest (t+96 step)",
         save_path='rf_24hr_ahead_forecast.png'
     )
 

@@ -1,10 +1,9 @@
 from metrics import profile_model_efficiency, TrainingTimer
 import numpy as np
-import pandas as pd
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import components from your updated data pipeline
-from data import train_df, val_df, test_df, scaler
+# Import components from the unified Microgrid pipeline
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import get_tabular_models
 from visualize import plot_single_model_forecast
@@ -30,14 +29,10 @@ def main():
     
     print("--- Starting 15-Minute-Ahead MLR Baseline ---")
     
-    # 2. Slice Sequences
-    # We combine train and val data for the MLR since it doesn't need a validation set for early stopping
-    combined_train_df = pd.concat([train_df, val_df]).sort_index()
-    
+    # 2. Slice Sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
-        combined_train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
+        train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
@@ -46,8 +41,11 @@ def main():
     X_train_flat = flatten_for_tabular(X_train_hist.numpy(), X_train_fut.numpy())
     X_test_flat = flatten_for_tabular(X_test_hist.numpy(), X_test_fut.numpy())
     
+    # Target shape is (N,) for 1-step
     Y_train_np = Y_train.numpy().ravel()
     Y_test_np = Y_test.numpy().ravel()
+    
+    print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
     
     # 4. Instantiate Model
     mlr, _, _ = get_tabular_models(horizon=HORIZON)
@@ -56,6 +54,7 @@ def main():
     print("Training MLR (Ridge Regression)...")
     with TrainingTimer(use_cuda=False) as timer:
         mlr.fit(X_train_flat, Y_train_np)
+        
     hw_metrics = profile_model_efficiency(
         model=mlr,
         test_input=X_test_flat[0:1],
@@ -74,26 +73,26 @@ def main():
         dummy[:, TARGET_IDX] = data_flat
         return scaler.inverse_transform(dummy)[:, TARGET_IDX]
 
-    preds_mw = inverse_scale(preds)
-    targets_mw = inverse_scale(Y_test_np)
+    preds_kw = inverse_scale(preds)
+    targets_kw = inverse_scale(Y_test_np)
     
     # 8. Metrics
-    rmse = np.sqrt(mean_squared_error(targets_mw, preds_mw))
-    mae = mean_absolute_error(targets_mw, preds_mw)
-    wape = np.sum(np.abs(targets_mw - preds_mw)) / np.sum(np.abs(targets_mw)) * 100
+    rmse = np.sqrt(mean_squared_error(targets_kw, preds_kw))
+    mae = mean_absolute_error(targets_kw, preds_kw)
+    wape = np.sum(np.abs(targets_kw - preds_kw)) / np.sum(np.abs(targets_kw)) * 100
     
     print("\n--- 15-Minute-Ahead MLR Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
     
-    # 9. Visualization
-    # Plot a continuous 24-hour block (96 consecutive 15-min predictions)
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
+    
+    # 9. Visualization
     plot_single_model_forecast(
-        targets_mw, 
-        preds_mw, 
+        targets_kw, 
+        preds_kw, 
         start_idx=0, 
         horizon=96, 
         model_name="15-Min MLR", 

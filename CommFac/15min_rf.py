@@ -2,8 +2,7 @@ import numpy as np
 import torch
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import components from the configured La Trobe pipeline
-from data import train_df, val_df, test_df, scaler
+from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import get_tabular_models
 from visualize import plot_single_model_forecast
@@ -39,34 +38,27 @@ def main():
     
     print("--- Starting 15-Minute Random Forest Pipeline ---")
     
-    # Slice sequences using the exact same masking constraints as the PyTorch models
+    # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    X_val_hist, X_val_fut, Y_val = create_safe_sequences(
-        val_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
-    )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
-        test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
+    test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    
-    # Scikit-learn models do not inherently use a validation set for early stopping 
-    # (unless doing grid search). Combine Train + Val to maximize the training data.
-    X_train_full_hist = torch.cat([X_train_hist, X_val_hist], dim=0)
-    X_train_full_fut = torch.cat([X_train_fut, X_val_fut], dim=0)
-    Y_train_full = torch.cat([Y_train, Y_val], dim=0).numpy().flatten()
     
     # Flatten the data specifically for tabular models
-    X_train_flat = flatten_sequences(X_train_full_hist, X_train_full_fut)
+    X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
+    Y_train_np = Y_train.numpy().ravel()
+        
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
-    Y_test_np = Y_test.numpy().flatten()
+    Y_test_np = Y_test.numpy().ravel()
     
-    # Instantiate the Random Forest model from models_2.py (mlr, rf, lgbm)
+    # Instantiate the Random Forest model from models.py
     _, rf, _ = get_tabular_models(horizon=HORIZON)
     
     print("Fitting Random Forest Regressor...")
     with TrainingTimer(use_cuda=False) as timer:
-        rf.fit(X_train_flat, Y_train_full)
+        rf.fit(X_train_flat, Y_train_np)
     hw_metrics = profile_model_efficiency(
         model=rf,
         test_input=X_test_flat[0:1],
