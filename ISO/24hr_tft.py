@@ -126,6 +126,8 @@ def main():
     model = GridTransformer(
         hist_input_dim=X_train_hist.shape[-1], 
         future_input_dim=X_train_fut.shape[-1], 
+        seq_len=SEQ_LEN,
+        horizon=HORIZON,
         hidden_dim=256,   
         nheads=2,        
         num_layers=1,

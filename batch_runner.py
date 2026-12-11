@@ -70,16 +70,36 @@ if __name__ == "__main__":
     # Define scripts as a list of tuples: ("script_name.py", number_of_runs)
     scripts_to_evaluate = [
         
-        ("Microgrid/1hr_xgboost.py", 1),
-        ("Microgrid/24hr_xgboost.py", 1),
         
+        ("Substation/15min_mlr.py", 1),
+        ("Substation/15min_rf.py", 1),
         ("Substation/15min_xgboost.py", 1),
-        
-        ("Substation/1hr_xgboost.py", 1),
-      
-        ("Substation/24hr_xgboost.py", 1),
-        
+        ("Substation/15min_lgbm.py", 1),
 
+        ("Substation/15min_tft.py", 5),
+        ("Substation/15min_seq2seq.py", 5),
+        ("Substation/15min_patchtst.py", 5),
+        ("Substation/15min_lstm.py", 5),
+
+        ("Substation/1hr_mlr.py", 1),
+        ("Substation/1hr_rf.py", 1),
+        ("Substation/1hr_xgboost.py", 1),
+        ("Substation/1hr_lgbm.py", 1),
+
+        ("Substation/1hr_tft.py", 5),
+        ("Substation/1hr_seq2seq.py", 5),
+        ("Substation/1hr_patchtst.py", 5),
+        ("Substation/1hr_lstm.py", 5),
+
+        ("Substation/24hr_mlr.py", 1),
+        ("Substation/24hr_rf.py", 1),
+        ("Substation/24hr_xgboost.py", 1),
+        ("Substation/24hr_lgbm.py", 1),
+
+        ("Substation/24hr_tft.py", 5),
+        ("Substation/24hr_seq2seq.py", 5),
+        ("Substation/24hr_patchtst.py", 5),
+        ("Substation/24hr_lstm.py", 5),
 
     ]
     

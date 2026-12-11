@@ -49,13 +49,28 @@ weather_df = pd.read_csv(weather_file, index_col='Datetime', parse_dates=True)
 # Merge on Datetime index (left join ensures we strictly keep the substation's timeline)
 master_df = substation_df.join(weather_df, how='left')
 
-# Impute using ONLY forward fill on the unbroken timeline (causally safe)
+# Impute weather using ONLY forward fill on the unbroken timeline (causally safe)
 master_df[['Temperature_2m', 'Humidity', 'Solar_Rad']] = master_df[['Temperature_2m', 'Humidity', 'Solar_Rad']].ffill()
 
-# Extract covariates and target
+# Generate strictly causal load lags on the unbroken timeline BEFORE splitting
+# At forecast horizon step t+h (h <= 96):
+#   Load_Lag_24h  references t+h-96  (<= t, current observed load)
+#   Load_Lag_168h references t+h-672 (<= t-576, 6 days prior to forecast origin)
+master_df['Load_Lag_24h'] = master_df['Load_MW'].shift(96)
+master_df['Load_Lag_168h'] = master_df['Load_MW'].shift(672)
+
+# Drop the initial 7-day warm-up (May 1-7, strictly inside the training split)
+master_df = master_df.dropna(subset=['Load_Lag_24h', 'Load_Lag_168h'])
+
+# Extract covariates and target (lags appended at end to preserve TARGET_IDX=1, COVARIATE_START_IDX=2)
 # Index 0: Month, Index 1: Load_MW (Target), Index 2: Hour, Index 3: DayOfWeek
 # Index 4: Temperature_2m, Index 5: Humidity, Index 6: Solar_Rad
-features = master_df[['Month', 'Load_MW', 'Hour', 'DayOfWeek', 'Temperature_2m', 'Humidity', 'Solar_Rad']].copy()
+# Index 7: Load_Lag_24h, Index 8: Load_Lag_168h
+features = master_df[[
+    'Month', 'Load_MW', 'Hour', 'DayOfWeek',
+    'Temperature_2m', 'Humidity', 'Solar_Rad',
+    'Load_Lag_24h', 'Load_Lag_168h'
+]].copy()
 
 # Month-Based Split for specific seasonal evaluation
 test_months = [8, 12]  # August and December
@@ -68,8 +83,13 @@ train_data = features[~test_mask & ~val_mask].copy()
 val_data = features[val_mask].copy()
 test_data = features[test_mask].copy()
 
-# Catch any missing values at the very start of the dataset strictly within the train set
+# Catch any missing weather values at the very start strictly within the train set
 train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']] = train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']].bfill()
+
+# Guard against silent NaNs before scaling
+assert not train_data.isna().any().any(), "NaNs detected in train_data"
+assert not val_data.isna().any().any(), "NaNs detected in val_data"
+assert not test_data.isna().any().any(), "NaNs detected in test_data"
 
 # Fit the Scaler STRICTLY on the training set to prevent data leakage
 scaler = StandardScaler()

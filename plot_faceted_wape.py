@@ -10,9 +10,9 @@ plot_models = MODELS[1:]
 short_labels = ["RF", "XGB", "LGBM", "Grid\nTrans.", "Seq2Seq\nLSTM", "Patch\nTST", "Direct\nLSTM"]
 
 horizon_cfg = [
-    ("15m", "15-Min", "#a6cee3"),
+    ("15m", "15-Min", "#a6e3a6"),
     ("1h",  "1-Hour", "#1f78b4"),
-    ("24h", "24-Hour", "#08306b"),
+    ("24h", "24-Hour", "#92030f"),
 ]
 
 fig, axes = plt.subplots(2, 2, figsize=(7.16, 5.2), sharex=True)
@@ -42,15 +42,23 @@ for idx, tier in enumerate(["T1", "T2", "T3", "T4"]):
             label=h_label if idx == 1 else None,  # collect legend once from T2 (has all 3)
         )
 
-    # 24-hour MLR baseline reference line
-    mlr_24h = WAPE_MEAN[tier]["24h"][0]
-    ax.axhline(
-        mlr_24h,
-        color="#d62728",
-        linestyle="--",
-        linewidth=1.1,
-        label="24-Hr MLR Baseline" if idx == 1 else None,
-    )
+    # MLR baseline reference lines
+    mlr_lines = [
+        ("15m", "15-Min MLR Baseline", "#a6e3a6"),
+        ("1h",  "1-Hr MLR Baseline",  "#1f78b4"),
+        ("24h", "24-Hr MLR Baseline", "#92030f"),       
+    ]
+
+    for h_key, lbl, color in mlr_lines:
+        val = WAPE_MEAN[tier][h_key][0]
+        if val is not None:
+            ax.axhline(
+                val,
+                color=color,
+                linestyle="--",
+                linewidth=1.1,
+                label=lbl if idx == 1 else None,
+            )
 
     # Vertical divider separating Tabular (0..2) and Deep Learning (3..6)
     ax.axvline(2.5, color="gray", linestyle=":", linewidth=1.0)
@@ -63,8 +71,12 @@ for idx, tier in enumerate(["T1", "T2", "T3", "T4"]):
 
 # Shared top legend
 handles, labels = axes[1].get_legend_handles_labels()
-fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.01))
-fig.suptitle("Cross-Scale Predictive Accuracy (WAPE) Across Forecasting Horizons", y=1.05, fontweight="bold", fontsize=10.5)
+order = [0, 3, 1, 4, 2, 5]
+handles = [handles[i] for i in order]
+labels = [labels[i] for i in order]
+
+fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.03))
+fig.suptitle("Cross-Scale Predictive Accuracy (WAPE) Across Forecasting Horizons", y=1.08, fontweight="bold", fontsize=10.5)
 
 plt.tight_layout()
 plt.savefig("fig_faceted_wape.pdf", bbox_inches="tight")
