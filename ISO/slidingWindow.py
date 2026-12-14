@@ -4,19 +4,26 @@ import torch
 def create_safe_sequences(df, seq_len=168, horizon=24, target_idx=4, covariate_start_idx=5):
     """
     Extracts sliding windows ensuring sequences do not cross month boundaries.
-    Dynamically adjusts column indices only if the dropped 'Month' column precedes them.
+    Dynamically adjusts column indices ONLY if 'Month' precedes them in df.columns.
     """
+    if 'Month' not in df.columns:
+        raise ValueError("Expected 'Month' column in DataFrame for boundary-safe slicing.")
+
+    month_idx = df.columns.get_loc('Month')
+    feature_cols = [c for c in df.columns if c != 'Month']
+
+    adj_target_idx = target_idx - 1 if month_idx < target_idx else target_idx
+    adj_cov_idx = covariate_start_idx - 1 if month_idx < covariate_start_idx else covariate_start_idx
+
+    print(
+        f"[slidingWindow] Target: '{feature_cols[adj_target_idx]}' (idx {adj_target_idx}) | "
+        f"Future covariates start at: '{feature_cols[adj_cov_idx]}' "
+        f"(idx {adj_cov_idx}, {len(feature_cols) - adj_cov_idx} cols)"
+    )
+
     X_hist_list, X_future_list, Y_list = [], [], []
 
-    month_pos = df.columns.get_loc('Month')
-    adj_target_idx = target_idx - 1 if month_pos < target_idx else target_idx
-    adj_cov_idx = covariate_start_idx - 1 if month_pos < covariate_start_idx else covariate_start_idx
-
-    remaining_cols = [c for c in df.columns if c != 'Month']
-    print(f"[slidingWindow] Target: '{remaining_cols[adj_target_idx]}' (idx {adj_target_idx}) | "
-          f"Future covariates start at: '{remaining_cols[adj_cov_idx]}' (idx {adj_cov_idx}, {len(remaining_cols) - adj_cov_idx} cols)")
-
-    # Process each month independently to avoid gaps
+    # Process each month independently to avoid crossing split gaps
     for month in df['Month'].unique():
         month_data = df[df['Month'] == month].drop(columns=['Month']).values
 

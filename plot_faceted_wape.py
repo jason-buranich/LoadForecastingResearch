@@ -5,7 +5,7 @@ from benchmark_data import MODELS, TIER_NAMES, WAPE_MEAN, WAPE_STD, set_ieee_sty
 
 set_ieee_style(plt)
 
-# Exclude MLR from bars (show 24h MLR as reference line) or keep all 8; here we plot all 7 ML models
+# Exclude MLR from bars
 plot_models = MODELS[1:]
 short_labels = ["RF", "XGB", "LGBM", "Grid\nTrans.", "Seq2Seq\nLSTM", "Patch\nTST", "Direct\nLSTM"]
 

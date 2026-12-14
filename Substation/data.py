@@ -28,6 +28,7 @@ def process_substation_data(filepath):
     
     # 4. Impute missing MW using 7-day cyclical shift (672 intervals), then linear interpolate
     df_long['Load_MW'] = df_long['Load_MW'].fillna(df_long['Load_MW'].shift(672))
+    df_long['Load_MW'] = df_long['Load_MW'].fillna(df_long['Load_MW'].shift(672))
     df_long['Load_MW'] = df_long['Load_MW'].interpolate(method='linear')
     
     # 5. Generate temporal covariates

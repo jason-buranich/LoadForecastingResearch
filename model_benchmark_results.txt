@@ -17086,3 +17086,3891 @@ Model Disk Size: 0.437 ± 0.000 MB
 BATCH EVALUATION COMPLETED: 2026-12-12 07:30:54
 ======================================================================
 
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-14 18:37:04
+======================================================================
+
+--- STARTING EVALUATION: CommFac/15min_tft.py ---
+Timestamp: 2026-12-14 18:37:04
+
+--- Starting 5-Run Evaluation for CommFac/15min_tft.py ---
+
+[Trial 1/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21792, 96, 7) | X_train_fut: (21792, 1, 6) | Y_train: (21792, 1)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2336 | Val Loss (L1): 0.1599
+Epoch 002/100 | Train Loss (L1): 0.1469 | Val Loss (L1): 0.1441
+Epoch 003/100 | Train Loss (L1): 0.1359 | Val Loss (L1): 0.1103
+Epoch 004/100 | Train Loss (L1): 0.1315 | Val Loss (L1): 0.1119
+Epoch 005/100 | Train Loss (L1): 0.1277 | Val Loss (L1): 0.1012
+Epoch 006/100 | Train Loss (L1): 0.1218 | Val Loss (L1): 0.0999
+Epoch 007/100 | Train Loss (L1): 0.1178 | Val Loss (L1): 0.1138
+Epoch 008/100 | Train Loss (L1): 0.1174 | Val Loss (L1): 0.1234
+Epoch 009/100 | Train Loss (L1): 0.1179 | Val Loss (L1): 0.0956
+Epoch 010/100 | Train Loss (L1): 0.1177 | Val Loss (L1): 0.1028
+Epoch 011/100 | Train Loss (L1): 0.1126 | Val Loss (L1): 0.0995
+Epoch 012/100 | Train Loss (L1): 0.1141 | Val Loss (L1): 0.1004
+Epoch 013/100 | Train Loss (L1): 0.1134 | Val Loss (L1): 0.1071
+Epoch 014/100 | Train Loss (L1): 0.1010 | Val Loss (L1): 0.0861
+Epoch 015/100 | Train Loss (L1): 0.0996 | Val Loss (L1): 0.0969
+Epoch 016/100 | Train Loss (L1): 0.1002 | Val Loss (L1): 0.0946
+Epoch 017/100 | Train Loss (L1): 0.0978 | Val Loss (L1): 0.0958
+Epoch 018/100 | Train Loss (L1): 0.0982 | Val Loss (L1): 0.0852
+Epoch 019/100 | Train Loss (L1): 0.0970 | Val Loss (L1): 0.0974
+Epoch 020/100 | Train Loss (L1): 0.0973 | Val Loss (L1): 0.0840
+Epoch 021/100 | Train Loss (L1): 0.0966 | Val Loss (L1): 0.0898
+Epoch 022/100 | Train Loss (L1): 0.0950 | Val Loss (L1): 0.0821
+Epoch 023/100 | Train Loss (L1): 0.0965 | Val Loss (L1): 0.0881
+Epoch 024/100 | Train Loss (L1): 0.0944 | Val Loss (L1): 0.0883
+Epoch 025/100 | Train Loss (L1): 0.0949 | Val Loss (L1): 0.0818
+Epoch 026/100 | Train Loss (L1): 0.0951 | Val Loss (L1): 0.0858
+Epoch 027/100 | Train Loss (L1): 0.0936 | Val Loss (L1): 0.0852
+Epoch 028/100 | Train Loss (L1): 0.0942 | Val Loss (L1): 0.0908
+Epoch 029/100 | Train Loss (L1): 0.0939 | Val Loss (L1): 0.1029
+Epoch 030/100 | Train Loss (L1): 0.0888 | Val Loss (L1): 0.0855
+Epoch 031/100 | Train Loss (L1): 0.0868 | Val Loss (L1): 0.0869
+Epoch 032/100 | Train Loss (L1): 0.0869 | Val Loss (L1): 0.0831
+Epoch 033/100 | Train Loss (L1): 0.0867 | Val Loss (L1): 0.0867
+Epoch 034/100 | Train Loss (L1): 0.0843 | Val Loss (L1): 0.0875
+Epoch 035/100 | Train Loss (L1): 0.0836 | Val Loss (L1): 0.0856
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.57 | MAE: 3.67 | WAPE: 7.42%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002203 seconds
+Training Latency  : 231.3628 seconds
+Model Disk Size   : 4.8474 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 8.57 | MAE: 3.67 | WAPE: 7.42%
+
+[Trial 2/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21792, 96, 7) | X_train_fut: (21792, 1, 6) | Y_train: (21792, 1)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2320 | Val Loss (L1): 0.2076
+Epoch 002/100 | Train Loss (L1): 0.1431 | Val Loss (L1): 0.1026
+Epoch 003/100 | Train Loss (L1): 0.1283 | Val Loss (L1): 0.1124
+Epoch 004/100 | Train Loss (L1): 0.1247 | Val Loss (L1): 0.0987
+Epoch 005/100 | Train Loss (L1): 0.1250 | Val Loss (L1): 0.0963
+Epoch 006/100 | Train Loss (L1): 0.1180 | Val Loss (L1): 0.0919
+Epoch 007/100 | Train Loss (L1): 0.1193 | Val Loss (L1): 0.1060
+Epoch 008/100 | Train Loss (L1): 0.1149 | Val Loss (L1): 0.0960
+Epoch 009/100 | Train Loss (L1): 0.1146 | Val Loss (L1): 0.0909
+Epoch 010/100 | Train Loss (L1): 0.1136 | Val Loss (L1): 0.1079
+Epoch 011/100 | Train Loss (L1): 0.1124 | Val Loss (L1): 0.1063
+Epoch 012/100 | Train Loss (L1): 0.1140 | Val Loss (L1): 0.1079
+Epoch 013/100 | Train Loss (L1): 0.1143 | Val Loss (L1): 0.0913
+Epoch 014/100 | Train Loss (L1): 0.1003 | Val Loss (L1): 0.0852
+Epoch 015/100 | Train Loss (L1): 0.0982 | Val Loss (L1): 0.1065
+Epoch 016/100 | Train Loss (L1): 0.0969 | Val Loss (L1): 0.0856
+Epoch 017/100 | Train Loss (L1): 0.0958 | Val Loss (L1): 0.0813
+Epoch 018/100 | Train Loss (L1): 0.0961 | Val Loss (L1): 0.0800
+Epoch 019/100 | Train Loss (L1): 0.0947 | Val Loss (L1): 0.0824
+Epoch 020/100 | Train Loss (L1): 0.0946 | Val Loss (L1): 0.1035
+Epoch 021/100 | Train Loss (L1): 0.0949 | Val Loss (L1): 0.0859
+Epoch 022/100 | Train Loss (L1): 0.0938 | Val Loss (L1): 0.0879
+Epoch 023/100 | Train Loss (L1): 0.0886 | Val Loss (L1): 0.0789
+Epoch 024/100 | Train Loss (L1): 0.0875 | Val Loss (L1): 0.0795
+Epoch 025/100 | Train Loss (L1): 0.0872 | Val Loss (L1): 0.0811
+Epoch 026/100 | Train Loss (L1): 0.0868 | Val Loss (L1): 0.0840
+Epoch 027/100 | Train Loss (L1): 0.0858 | Val Loss (L1): 0.0866
+Epoch 028/100 | Train Loss (L1): 0.0843 | Val Loss (L1): 0.0823
+Epoch 029/100 | Train Loss (L1): 0.0837 | Val Loss (L1): 0.0807
+Epoch 030/100 | Train Loss (L1): 0.0830 | Val Loss (L1): 0.0825
+Epoch 031/100 | Train Loss (L1): 0.0832 | Val Loss (L1): 0.0870
+Epoch 032/100 | Train Loss (L1): 0.0822 | Val Loss (L1): 0.0789
+Epoch 033/100 | Train Loss (L1): 0.0816 | Val Loss (L1): 0.0834
+Epoch 034/100 | Train Loss (L1): 0.0816 | Val Loss (L1): 0.0810
+Epoch 035/100 | Train Loss (L1): 0.0813 | Val Loss (L1): 0.0816
+Epoch 036/100 | Train Loss (L1): 0.0813 | Val Loss (L1): 0.0824
+Epoch 037/100 | Train Loss (L1): 0.0804 | Val Loss (L1): 0.0795
+Epoch 038/100 | Train Loss (L1): 0.0800 | Val Loss (L1): 0.0814
+Epoch 039/100 | Train Loss (L1): 0.0798 | Val Loss (L1): 0.0826
+Epoch 040/100 | Train Loss (L1): 0.0801 | Val Loss (L1): 0.0810
+Epoch 041/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0795
+Epoch 042/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0811
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.68 | MAE: 3.49 | WAPE: 7.07%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002194 seconds
+Training Latency  : 295.1753 seconds
+Model Disk Size   : 4.8474 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 8.68 | MAE: 3.49 | WAPE: 7.07%
+
+[Trial 3/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21792, 96, 7) | X_train_fut: (21792, 1, 6) | Y_train: (21792, 1)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2459 | Val Loss (L1): 0.1354
+Epoch 002/100 | Train Loss (L1): 0.1499 | Val Loss (L1): 0.1083
+Epoch 003/100 | Train Loss (L1): 0.1403 | Val Loss (L1): 0.1001
+Epoch 004/100 | Train Loss (L1): 0.1295 | Val Loss (L1): 0.1117
+Epoch 005/100 | Train Loss (L1): 0.1233 | Val Loss (L1): 0.0941
+Epoch 006/100 | Train Loss (L1): 0.1234 | Val Loss (L1): 0.1008
+Epoch 007/100 | Train Loss (L1): 0.1176 | Val Loss (L1): 0.0977
+Epoch 008/100 | Train Loss (L1): 0.1132 | Val Loss (L1): 0.1040
+Epoch 009/100 | Train Loss (L1): 0.1133 | Val Loss (L1): 0.0868
+Epoch 010/100 | Train Loss (L1): 0.1115 | Val Loss (L1): 0.0883
+Epoch 011/100 | Train Loss (L1): 0.1110 | Val Loss (L1): 0.0913
+Epoch 012/100 | Train Loss (L1): 0.1104 | Val Loss (L1): 0.0853
+Epoch 013/100 | Train Loss (L1): 0.1082 | Val Loss (L1): 0.0875
+Epoch 014/100 | Train Loss (L1): 0.1050 | Val Loss (L1): 0.0850
+Epoch 015/100 | Train Loss (L1): 0.1047 | Val Loss (L1): 0.0913
+Epoch 016/100 | Train Loss (L1): 0.1036 | Val Loss (L1): 0.0958
+Epoch 017/100 | Train Loss (L1): 0.1062 | Val Loss (L1): 0.1067
+Epoch 018/100 | Train Loss (L1): 0.1035 | Val Loss (L1): 0.0903
+Epoch 019/100 | Train Loss (L1): 0.0944 | Val Loss (L1): 0.0831
+Epoch 020/100 | Train Loss (L1): 0.0941 | Val Loss (L1): 0.0847
+Epoch 021/100 | Train Loss (L1): 0.0926 | Val Loss (L1): 0.0847
+Epoch 022/100 | Train Loss (L1): 0.0929 | Val Loss (L1): 0.0858
+Epoch 023/100 | Train Loss (L1): 0.0925 | Val Loss (L1): 0.0893
+Epoch 024/100 | Train Loss (L1): 0.0884 | Val Loss (L1): 0.0914
+Epoch 025/100 | Train Loss (L1): 0.0878 | Val Loss (L1): 0.0809
+Epoch 026/100 | Train Loss (L1): 0.0873 | Val Loss (L1): 0.0876
+Epoch 027/100 | Train Loss (L1): 0.0870 | Val Loss (L1): 0.0824
+Epoch 028/100 | Train Loss (L1): 0.0865 | Val Loss (L1): 0.0831
+Epoch 029/100 | Train Loss (L1): 0.0858 | Val Loss (L1): 0.0880
+Epoch 030/100 | Train Loss (L1): 0.0840 | Val Loss (L1): 0.0850
+Epoch 031/100 | Train Loss (L1): 0.0834 | Val Loss (L1): 0.0930
+Epoch 032/100 | Train Loss (L1): 0.0828 | Val Loss (L1): 0.0854
+Epoch 033/100 | Train Loss (L1): 0.0823 | Val Loss (L1): 0.0834
+Epoch 034/100 | Train Loss (L1): 0.0816 | Val Loss (L1): 0.0804
+Epoch 035/100 | Train Loss (L1): 0.0809 | Val Loss (L1): 0.0806
+Epoch 036/100 | Train Loss (L1): 0.0810 | Val Loss (L1): 0.0845
+Epoch 037/100 | Train Loss (L1): 0.0807 | Val Loss (L1): 0.0818
+Epoch 038/100 | Train Loss (L1): 0.0808 | Val Loss (L1): 0.0849
+Epoch 039/100 | Train Loss (L1): 0.0798 | Val Loss (L1): 0.0834
+Epoch 040/100 | Train Loss (L1): 0.0800 | Val Loss (L1): 0.0834
+Epoch 041/100 | Train Loss (L1): 0.0795 | Val Loss (L1): 0.0831
+Epoch 042/100 | Train Loss (L1): 0.0799 | Val Loss (L1): 0.0821
+Epoch 043/100 | Train Loss (L1): 0.0792 | Val Loss (L1): 0.0834
+Epoch 044/100 | Train Loss (L1): 0.0791 | Val Loss (L1): 0.0827
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.67 | MAE: 3.51 | WAPE: 7.11%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002170 seconds
+Training Latency  : 280.2783 seconds
+Model Disk Size   : 4.8474 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 8.67 | MAE: 3.51 | WAPE: 7.11%
+
+[Trial 4/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21792, 96, 7) | X_train_fut: (21792, 1, 6) | Y_train: (21792, 1)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2380 | Val Loss (L1): 0.1304
+Epoch 002/100 | Train Loss (L1): 0.1478 | Val Loss (L1): 0.1209
+Epoch 003/100 | Train Loss (L1): 0.1360 | Val Loss (L1): 0.1283
+Epoch 004/100 | Train Loss (L1): 0.1257 | Val Loss (L1): 0.1530
+Epoch 005/100 | Train Loss (L1): 0.1229 | Val Loss (L1): 0.0889
+Epoch 006/100 | Train Loss (L1): 0.1233 | Val Loss (L1): 0.1401
+Epoch 007/100 | Train Loss (L1): 0.1184 | Val Loss (L1): 0.1026
+Epoch 008/100 | Train Loss (L1): 0.1175 | Val Loss (L1): 0.0993
+Epoch 009/100 | Train Loss (L1): 0.1143 | Val Loss (L1): 0.0988
+Epoch 010/100 | Train Loss (L1): 0.1031 | Val Loss (L1): 0.0980
+Epoch 011/100 | Train Loss (L1): 0.1025 | Val Loss (L1): 0.0875
+Epoch 012/100 | Train Loss (L1): 0.1013 | Val Loss (L1): 0.0842
+Epoch 013/100 | Train Loss (L1): 0.0984 | Val Loss (L1): 0.0911
+Epoch 014/100 | Train Loss (L1): 0.0980 | Val Loss (L1): 0.0820
+Epoch 015/100 | Train Loss (L1): 0.0974 | Val Loss (L1): 0.0826
+Epoch 016/100 | Train Loss (L1): 0.0982 | Val Loss (L1): 0.1009
+Epoch 017/100 | Train Loss (L1): 0.0956 | Val Loss (L1): 0.0848
+Epoch 018/100 | Train Loss (L1): 0.0943 | Val Loss (L1): 0.0822
+Epoch 019/100 | Train Loss (L1): 0.0908 | Val Loss (L1): 0.0875
+Epoch 020/100 | Train Loss (L1): 0.0893 | Val Loss (L1): 0.0809
+Epoch 021/100 | Train Loss (L1): 0.0895 | Val Loss (L1): 0.0810
+Epoch 022/100 | Train Loss (L1): 0.0891 | Val Loss (L1): 0.0814
+Epoch 023/100 | Train Loss (L1): 0.0891 | Val Loss (L1): 0.0871
+Epoch 024/100 | Train Loss (L1): 0.0877 | Val Loss (L1): 0.0826
+Epoch 025/100 | Train Loss (L1): 0.0854 | Val Loss (L1): 0.0793
+Epoch 026/100 | Train Loss (L1): 0.0843 | Val Loss (L1): 0.0817
+Epoch 027/100 | Train Loss (L1): 0.0838 | Val Loss (L1): 0.0799
+Epoch 028/100 | Train Loss (L1): 0.0840 | Val Loss (L1): 0.0800
+Epoch 029/100 | Train Loss (L1): 0.0831 | Val Loss (L1): 0.0795
+Epoch 030/100 | Train Loss (L1): 0.0818 | Val Loss (L1): 0.0821
+Epoch 031/100 | Train Loss (L1): 0.0818 | Val Loss (L1): 0.0835
+Epoch 032/100 | Train Loss (L1): 0.0812 | Val Loss (L1): 0.0807
+Epoch 033/100 | Train Loss (L1): 0.0813 | Val Loss (L1): 0.0822
+Epoch 034/100 | Train Loss (L1): 0.0803 | Val Loss (L1): 0.0813
+Epoch 035/100 | Train Loss (L1): 0.0801 | Val Loss (L1): 0.0818
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.53 | MAE: 3.49 | WAPE: 7.07%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002108 seconds
+Training Latency  : 194.2327 seconds
+Model Disk Size   : 4.8474 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 8.53 | MAE: 3.49 | WAPE: 7.07%
+
+[Trial 5/5] Executing CommFac/15min_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 15-Minute-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21792, 96, 7) | X_train_fut: (21792, 1, 6) | Y_train: (21792, 1)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2353 | Val Loss (L1): 0.1381
+Epoch 002/100 | Train Loss (L1): 0.1489 | Val Loss (L1): 0.1036
+Epoch 003/100 | Train Loss (L1): 0.1373 | Val Loss (L1): 0.0986
+Epoch 004/100 | Train Loss (L1): 0.1263 | Val Loss (L1): 0.0965
+Epoch 005/100 | Train Loss (L1): 0.1285 | Val Loss (L1): 0.0992
+Epoch 006/100 | Train Loss (L1): 0.1216 | Val Loss (L1): 0.1256
+Epoch 007/100 | Train Loss (L1): 0.1185 | Val Loss (L1): 0.0921
+Epoch 008/100 | Train Loss (L1): 0.1141 | Val Loss (L1): 0.0915
+Epoch 009/100 | Train Loss (L1): 0.1152 | Val Loss (L1): 0.1106
+Epoch 010/100 | Train Loss (L1): 0.1126 | Val Loss (L1): 0.0972
+Epoch 011/100 | Train Loss (L1): 0.1141 | Val Loss (L1): 0.0953
+Epoch 012/100 | Train Loss (L1): 0.1141 | Val Loss (L1): 0.0911
+Epoch 013/100 | Train Loss (L1): 0.1097 | Val Loss (L1): 0.0973
+Epoch 014/100 | Train Loss (L1): 0.1086 | Val Loss (L1): 0.1195
+Epoch 015/100 | Train Loss (L1): 0.1080 | Val Loss (L1): 0.1114
+Epoch 016/100 | Train Loss (L1): 0.1057 | Val Loss (L1): 0.0938
+Epoch 017/100 | Train Loss (L1): 0.0990 | Val Loss (L1): 0.0946
+Epoch 018/100 | Train Loss (L1): 0.0965 | Val Loss (L1): 0.0998
+Epoch 019/100 | Train Loss (L1): 0.0967 | Val Loss (L1): 0.0876
+Epoch 020/100 | Train Loss (L1): 0.0967 | Val Loss (L1): 0.0912
+Epoch 021/100 | Train Loss (L1): 0.0976 | Val Loss (L1): 0.0906
+Epoch 022/100 | Train Loss (L1): 0.0966 | Val Loss (L1): 0.0855
+Epoch 023/100 | Train Loss (L1): 0.0954 | Val Loss (L1): 0.0833
+Epoch 024/100 | Train Loss (L1): 0.0970 | Val Loss (L1): 0.0871
+Epoch 025/100 | Train Loss (L1): 0.0939 | Val Loss (L1): 0.0950
+Epoch 026/100 | Train Loss (L1): 0.0942 | Val Loss (L1): 0.0864
+Epoch 027/100 | Train Loss (L1): 0.0950 | Val Loss (L1): 0.0833
+Epoch 028/100 | Train Loss (L1): 0.0894 | Val Loss (L1): 0.0863
+Epoch 029/100 | Train Loss (L1): 0.0887 | Val Loss (L1): 0.0850
+Epoch 030/100 | Train Loss (L1): 0.0871 | Val Loss (L1): 0.0875
+Epoch 031/100 | Train Loss (L1): 0.0872 | Val Loss (L1): 0.0866
+Epoch 032/100 | Train Loss (L1): 0.0843 | Val Loss (L1): 0.0831
+Epoch 033/100 | Train Loss (L1): 0.0838 | Val Loss (L1): 0.0848
+Epoch 034/100 | Train Loss (L1): 0.0833 | Val Loss (L1): 0.0842
+Epoch 035/100 | Train Loss (L1): 0.0834 | Val Loss (L1): 0.0846
+Epoch 036/100 | Train Loss (L1): 0.0830 | Val Loss (L1): 0.0866
+Epoch 037/100 | Train Loss (L1): 0.0816 | Val Loss (L1): 0.0826
+Epoch 038/100 | Train Loss (L1): 0.0810 | Val Loss (L1): 0.0846
+Epoch 039/100 | Train Loss (L1): 0.0809 | Val Loss (L1): 0.0837
+Epoch 040/100 | Train Loss (L1): 0.0806 | Val Loss (L1): 0.0819
+Epoch 041/100 | Train Loss (L1): 0.0803 | Val Loss (L1): 0.0867
+Epoch 042/100 | Train Loss (L1): 0.0802 | Val Loss (L1): 0.0809
+Epoch 043/100 | Train Loss (L1): 0.0802 | Val Loss (L1): 0.0866
+Epoch 044/100 | Train Loss (L1): 0.0796 | Val Loss (L1): 0.0852
+Epoch 045/100 | Train Loss (L1): 0.0802 | Val Loss (L1): 0.0850
+Epoch 046/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0837
+Epoch 047/100 | Train Loss (L1): 0.0791 | Val Loss (L1): 0.0841
+Epoch 048/100 | Train Loss (L1): 0.0789 | Val Loss (L1): 0.0836
+Epoch 049/100 | Train Loss (L1): 0.0792 | Val Loss (L1): 0.0845
+Epoch 050/100 | Train Loss (L1): 0.0789 | Val Loss (L1): 0.0838
+Epoch 051/100 | Train Loss (L1): 0.0780 | Val Loss (L1): 0.0840
+Epoch 052/100 | Train Loss (L1): 0.0781 | Val Loss (L1): 0.0853
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.55 | MAE: 3.50 | WAPE: 7.09%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.002589 seconds
+Training Latency  : 371.6769 seconds
+Model Disk Size   : 4.8474 MB
+Graph saved successfully to transformer_15min_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 8.55 | MAE: 3.50 | WAPE: 7.09%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: CommFac/15min_tft.py
+==================================================
+RMSE: 8.60 ± 0.06
+MAE:  3.53 ± 0.07
+WAPE: 7.15% ± 0.13%
+Inference Latency: 0.002 ± 0.000 seconds
+Training Latency: 274.545 ± 60.345 seconds
+Model Disk Size: 4.847 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/15min_tft.py ---
+
+======================================================================
+BATCH EVALUATION COMPLETED: 2026-12-14 19:01:17
+======================================================================
+
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-14 19:01:37
+======================================================================
+
+--- STARTING EVALUATION: CommFac/1hr_tft.py ---
+Timestamp: 2026-12-14 19:01:37
+
+--- Starting 5-Run Evaluation for CommFac/1hr_tft.py ---
+
+[Trial 1/5] Executing CommFac/1hr_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21768, 96, 7) | X_train_fut: (21768, 4, 6) | Y_train: (21768, 4)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2201 | Val Loss (L1): 0.1279
+Epoch 002/100 | Train Loss (L1): 0.1527 | Val Loss (L1): 0.1319
+Epoch 003/100 | Train Loss (L1): 0.1453 | Val Loss (L1): 0.1369
+Epoch 004/100 | Train Loss (L1): 0.1376 | Val Loss (L1): 0.1129
+Epoch 005/100 | Train Loss (L1): 0.1313 | Val Loss (L1): 0.1070
+Epoch 006/100 | Train Loss (L1): 0.1346 | Val Loss (L1): 0.1292
+Epoch 007/100 | Train Loss (L1): 0.1270 | Val Loss (L1): 0.1275
+Epoch 008/100 | Train Loss (L1): 0.1246 | Val Loss (L1): 0.1176
+Epoch 009/100 | Train Loss (L1): 0.1244 | Val Loss (L1): 0.1036
+Epoch 010/100 | Train Loss (L1): 0.1221 | Val Loss (L1): 0.1047
+Epoch 011/100 | Train Loss (L1): 0.1198 | Val Loss (L1): 0.1091
+Epoch 012/100 | Train Loss (L1): 0.1171 | Val Loss (L1): 0.1037
+Epoch 013/100 | Train Loss (L1): 0.1161 | Val Loss (L1): 0.1072
+Epoch 014/100 | Train Loss (L1): 0.1078 | Val Loss (L1): 0.1013
+Epoch 015/100 | Train Loss (L1): 0.1068 | Val Loss (L1): 0.1071
+Epoch 016/100 | Train Loss (L1): 0.1048 | Val Loss (L1): 0.1037
+Epoch 017/100 | Train Loss (L1): 0.1039 | Val Loss (L1): 0.1089
+Epoch 018/100 | Train Loss (L1): 0.1024 | Val Loss (L1): 0.1059
+Epoch 019/100 | Train Loss (L1): 0.0979 | Val Loss (L1): 0.0994
+Epoch 020/100 | Train Loss (L1): 0.0966 | Val Loss (L1): 0.1030
+Epoch 021/100 | Train Loss (L1): 0.0957 | Val Loss (L1): 0.1019
+Epoch 022/100 | Train Loss (L1): 0.0953 | Val Loss (L1): 0.1062
+Epoch 023/100 | Train Loss (L1): 0.0944 | Val Loss (L1): 0.1121
+Epoch 024/100 | Train Loss (L1): 0.0917 | Val Loss (L1): 0.1035
+Epoch 025/100 | Train Loss (L1): 0.0913 | Val Loss (L1): 0.1013
+Epoch 026/100 | Train Loss (L1): 0.0907 | Val Loss (L1): 0.1041
+Epoch 027/100 | Train Loss (L1): 0.0901 | Val Loss (L1): 0.1017
+Epoch 028/100 | Train Loss (L1): 0.0891 | Val Loss (L1): 0.1046
+Epoch 029/100 | Train Loss (L1): 0.0887 | Val Loss (L1): 0.1049
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 1-Hour-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.98 | MAE: 4.20 | WAPE: 8.49%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004706 seconds
+Training Latency  : 209.7713 seconds
+Model Disk Size   : 4.8487 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 8.98 | MAE: 4.20 | WAPE: 8.49%
+
+[Trial 2/5] Executing CommFac/1hr_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21768, 96, 7) | X_train_fut: (21768, 4, 6) | Y_train: (21768, 4)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2283 | Val Loss (L1): 0.1844
+Epoch 002/100 | Train Loss (L1): 0.1530 | Val Loss (L1): 0.1269
+Epoch 003/100 | Train Loss (L1): 0.1462 | Val Loss (L1): 0.1111
+Epoch 004/100 | Train Loss (L1): 0.1380 | Val Loss (L1): 0.1228
+Epoch 005/100 | Train Loss (L1): 0.1324 | Val Loss (L1): 0.1169
+Epoch 006/100 | Train Loss (L1): 0.1311 | Val Loss (L1): 0.1098
+Epoch 007/100 | Train Loss (L1): 0.1274 | Val Loss (L1): 0.1107
+Epoch 008/100 | Train Loss (L1): 0.1243 | Val Loss (L1): 0.1109
+Epoch 009/100 | Train Loss (L1): 0.1254 | Val Loss (L1): 0.1224
+Epoch 010/100 | Train Loss (L1): 0.1235 | Val Loss (L1): 0.1223
+Epoch 011/100 | Train Loss (L1): 0.1122 | Val Loss (L1): 0.1128
+Epoch 012/100 | Train Loss (L1): 0.1096 | Val Loss (L1): 0.1084
+Epoch 013/100 | Train Loss (L1): 0.1093 | Val Loss (L1): 0.1052
+Epoch 014/100 | Train Loss (L1): 0.1077 | Val Loss (L1): 0.1056
+Epoch 015/100 | Train Loss (L1): 0.1073 | Val Loss (L1): 0.1087
+Epoch 016/100 | Train Loss (L1): 0.1054 | Val Loss (L1): 0.1089
+Epoch 017/100 | Train Loss (L1): 0.1048 | Val Loss (L1): 0.1046
+Epoch 018/100 | Train Loss (L1): 0.1028 | Val Loss (L1): 0.1053
+Epoch 019/100 | Train Loss (L1): 0.1025 | Val Loss (L1): 0.1134
+Epoch 020/100 | Train Loss (L1): 0.1013 | Val Loss (L1): 0.1164
+Epoch 021/100 | Train Loss (L1): 0.1011 | Val Loss (L1): 0.1156
+Epoch 022/100 | Train Loss (L1): 0.0960 | Val Loss (L1): 0.1057
+Epoch 023/100 | Train Loss (L1): 0.0948 | Val Loss (L1): 0.1061
+Epoch 024/100 | Train Loss (L1): 0.0942 | Val Loss (L1): 0.1110
+Epoch 025/100 | Train Loss (L1): 0.0928 | Val Loss (L1): 0.1052
+Epoch 026/100 | Train Loss (L1): 0.0912 | Val Loss (L1): 0.1072
+Epoch 027/100 | Train Loss (L1): 0.0903 | Val Loss (L1): 0.1054
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 1-Hour-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 9.02 | MAE: 4.30 | WAPE: 8.69%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004838 seconds
+Training Latency  : 209.6625 seconds
+Model Disk Size   : 4.8487 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 9.02 | MAE: 4.30 | WAPE: 8.69%
+
+[Trial 3/5] Executing CommFac/1hr_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21768, 96, 7) | X_train_fut: (21768, 4, 6) | Y_train: (21768, 4)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2333 | Val Loss (L1): 0.1354
+Epoch 002/100 | Train Loss (L1): 0.1535 | Val Loss (L1): 0.1196
+Epoch 003/100 | Train Loss (L1): 0.1452 | Val Loss (L1): 0.1572
+Epoch 004/100 | Train Loss (L1): 0.1388 | Val Loss (L1): 0.1241
+Epoch 005/100 | Train Loss (L1): 0.1338 | Val Loss (L1): 0.1141
+Epoch 006/100 | Train Loss (L1): 0.1321 | Val Loss (L1): 0.1068
+Epoch 007/100 | Train Loss (L1): 0.1325 | Val Loss (L1): 0.1123
+Epoch 008/100 | Train Loss (L1): 0.1284 | Val Loss (L1): 0.1352
+Epoch 009/100 | Train Loss (L1): 0.1269 | Val Loss (L1): 0.1265
+Epoch 010/100 | Train Loss (L1): 0.1246 | Val Loss (L1): 0.1091
+Epoch 011/100 | Train Loss (L1): 0.1134 | Val Loss (L1): 0.1094
+Epoch 012/100 | Train Loss (L1): 0.1113 | Val Loss (L1): 0.1101
+Epoch 013/100 | Train Loss (L1): 0.1103 | Val Loss (L1): 0.1036
+Epoch 014/100 | Train Loss (L1): 0.1087 | Val Loss (L1): 0.1174
+Epoch 015/100 | Train Loss (L1): 0.1073 | Val Loss (L1): 0.1023
+Epoch 016/100 | Train Loss (L1): 0.1062 | Val Loss (L1): 0.1150
+Epoch 017/100 | Train Loss (L1): 0.1049 | Val Loss (L1): 0.1128
+Epoch 018/100 | Train Loss (L1): 0.1047 | Val Loss (L1): 0.1055
+Epoch 019/100 | Train Loss (L1): 0.1027 | Val Loss (L1): 0.1026
+Epoch 020/100 | Train Loss (L1): 0.0982 | Val Loss (L1): 0.1025
+Epoch 021/100 | Train Loss (L1): 0.0968 | Val Loss (L1): 0.1030
+Epoch 022/100 | Train Loss (L1): 0.0955 | Val Loss (L1): 0.1026
+Epoch 023/100 | Train Loss (L1): 0.0950 | Val Loss (L1): 0.1029
+Epoch 024/100 | Train Loss (L1): 0.0928 | Val Loss (L1): 0.1093
+Epoch 025/100 | Train Loss (L1): 0.0918 | Val Loss (L1): 0.1075
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 1-Hour-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 9.22 | MAE: 4.43 | WAPE: 8.95%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004747 seconds
+Training Latency  : 168.8967 seconds
+Model Disk Size   : 4.8487 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 9.22 | MAE: 4.43 | WAPE: 8.95%
+
+[Trial 4/5] Executing CommFac/1hr_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21768, 96, 7) | X_train_fut: (21768, 4, 6) | Y_train: (21768, 4)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2442 | Val Loss (L1): 0.1411
+Epoch 002/100 | Train Loss (L1): 0.1532 | Val Loss (L1): 0.1205
+Epoch 003/100 | Train Loss (L1): 0.1449 | Val Loss (L1): 0.1168
+Epoch 004/100 | Train Loss (L1): 0.1378 | Val Loss (L1): 0.1113
+Epoch 005/100 | Train Loss (L1): 0.1331 | Val Loss (L1): 0.1128
+Epoch 006/100 | Train Loss (L1): 0.1319 | Val Loss (L1): 0.1159
+Epoch 007/100 | Train Loss (L1): 0.1266 | Val Loss (L1): 0.1326
+Epoch 008/100 | Train Loss (L1): 0.1264 | Val Loss (L1): 0.1129
+Epoch 009/100 | Train Loss (L1): 0.1144 | Val Loss (L1): 0.1193
+Epoch 010/100 | Train Loss (L1): 0.1126 | Val Loss (L1): 0.1177
+Epoch 011/100 | Train Loss (L1): 0.1116 | Val Loss (L1): 0.1111
+Epoch 012/100 | Train Loss (L1): 0.1097 | Val Loss (L1): 0.1089
+Epoch 013/100 | Train Loss (L1): 0.1090 | Val Loss (L1): 0.1036
+Epoch 014/100 | Train Loss (L1): 0.1073 | Val Loss (L1): 0.1101
+Epoch 015/100 | Train Loss (L1): 0.1053 | Val Loss (L1): 0.1031
+Epoch 016/100 | Train Loss (L1): 0.1049 | Val Loss (L1): 0.1042
+Epoch 017/100 | Train Loss (L1): 0.1035 | Val Loss (L1): 0.1024
+Epoch 018/100 | Train Loss (L1): 0.1031 | Val Loss (L1): 0.1039
+Epoch 019/100 | Train Loss (L1): 0.1010 | Val Loss (L1): 0.1059
+Epoch 020/100 | Train Loss (L1): 0.1006 | Val Loss (L1): 0.1039
+Epoch 021/100 | Train Loss (L1): 0.0994 | Val Loss (L1): 0.1050
+Epoch 022/100 | Train Loss (L1): 0.0940 | Val Loss (L1): 0.1032
+Epoch 023/100 | Train Loss (L1): 0.0929 | Val Loss (L1): 0.1074
+Epoch 024/100 | Train Loss (L1): 0.0922 | Val Loss (L1): 0.1006
+Epoch 025/100 | Train Loss (L1): 0.0913 | Val Loss (L1): 0.1029
+Epoch 026/100 | Train Loss (L1): 0.0906 | Val Loss (L1): 0.1017
+Epoch 027/100 | Train Loss (L1): 0.0899 | Val Loss (L1): 0.1053
+Epoch 028/100 | Train Loss (L1): 0.0898 | Val Loss (L1): 0.1044
+Epoch 029/100 | Train Loss (L1): 0.0871 | Val Loss (L1): 0.1008
+Epoch 030/100 | Train Loss (L1): 0.0861 | Val Loss (L1): 0.1034
+Epoch 031/100 | Train Loss (L1): 0.0859 | Val Loss (L1): 0.1059
+Epoch 032/100 | Train Loss (L1): 0.0856 | Val Loss (L1): 0.1034
+Epoch 033/100 | Train Loss (L1): 0.0838 | Val Loss (L1): 0.1061
+Epoch 034/100 | Train Loss (L1): 0.0834 | Val Loss (L1): 0.1032
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 1-Hour-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 9.39 | MAE: 4.42 | WAPE: 8.94%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.005806 seconds
+Training Latency  : 259.4660 seconds
+Model Disk Size   : 4.8487 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 9.39 | MAE: 4.42 | WAPE: 8.94%
+
+[Trial 5/5] Executing CommFac/1hr_tft.py...
+
+Data Pipeline Initialized. Target Building: CommFac/bldg_59.csv
+Active Date Range (post 7-day lag warm-up): 2021-05-08 00:00:00 to 2022-04-30 23:45:00
+Train shape: (22560, 8) | Val shape: (5856, 8) | Test shape: (5952, 8)
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline on cuda ---
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+[slidingWindow] Target: 'Load_kW' (idx 0) | Future covariates start at: 'Hour' (idx 1, 6 cols)
+Tensor Shapes | X_train_hist: (21768, 96, 7) | X_train_fut: (21768, 4, 6) | Y_train: (21768, 4)
+Training Model for up to 100 Epochs (Patience: 10)...
+Epoch 001/100 | Train Loss (L1): 0.2254 | Val Loss (L1): 0.1358
+Epoch 002/100 | Train Loss (L1): 0.1561 | Val Loss (L1): 0.1145
+Epoch 003/100 | Train Loss (L1): 0.1409 | Val Loss (L1): 0.1125
+Epoch 004/100 | Train Loss (L1): 0.1369 | Val Loss (L1): 0.1140
+Epoch 005/100 | Train Loss (L1): 0.1325 | Val Loss (L1): 0.1179
+Epoch 006/100 | Train Loss (L1): 0.1301 | Val Loss (L1): 0.1198
+Epoch 007/100 | Train Loss (L1): 0.1277 | Val Loss (L1): 0.1233
+Epoch 008/100 | Train Loss (L1): 0.1182 | Val Loss (L1): 0.1111
+Epoch 009/100 | Train Loss (L1): 0.1150 | Val Loss (L1): 0.1085
+Epoch 010/100 | Train Loss (L1): 0.1126 | Val Loss (L1): 0.1113
+Epoch 011/100 | Train Loss (L1): 0.1118 | Val Loss (L1): 0.1053
+Epoch 012/100 | Train Loss (L1): 0.1101 | Val Loss (L1): 0.1092
+Epoch 013/100 | Train Loss (L1): 0.1103 | Val Loss (L1): 0.1151
+Epoch 014/100 | Train Loss (L1): 0.1086 | Val Loss (L1): 0.1111
+Epoch 015/100 | Train Loss (L1): 0.1076 | Val Loss (L1): 0.1024
+Epoch 016/100 | Train Loss (L1): 0.1058 | Val Loss (L1): 0.1036
+Epoch 017/100 | Train Loss (L1): 0.1049 | Val Loss (L1): 0.1002
+Epoch 018/100 | Train Loss (L1): 0.1035 | Val Loss (L1): 0.1040
+Epoch 019/100 | Train Loss (L1): 0.1025 | Val Loss (L1): 0.1059
+Epoch 020/100 | Train Loss (L1): 0.1022 | Val Loss (L1): 0.1050
+Epoch 021/100 | Train Loss (L1): 0.1013 | Val Loss (L1): 0.1143
+Epoch 022/100 | Train Loss (L1): 0.0952 | Val Loss (L1): 0.1017
+Epoch 023/100 | Train Loss (L1): 0.0940 | Val Loss (L1): 0.1048
+Epoch 024/100 | Train Loss (L1): 0.0930 | Val Loss (L1): 0.1032
+Epoch 025/100 | Train Loss (L1): 0.0927 | Val Loss (L1): 0.1020
+Epoch 026/100 | Train Loss (L1): 0.0898 | Val Loss (L1): 0.1006
+Epoch 027/100 | Train Loss (L1): 0.0888 | Val Loss (L1): 0.1015
+
+Early stopping triggered! No improvement in validation loss for 10 epochs.
+
+Loading best model weights and evaluating on Test Set...
+
+--- 1-Hour-Ahead Grid Transformer Metrics (kW) ---
+RMSE: 8.99 | MAE: 4.33 | WAPE: 8.76%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.004784 seconds
+Training Latency  : 202.6347 seconds
+Model Disk Size   : 4.8487 MB
+Graph saved successfully to transformer_1hr_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 8.99 | MAE: 4.33 | WAPE: 8.76%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: CommFac/1hr_tft.py
+==================================================
+RMSE: 9.12 ± 0.16
+MAE:  4.34 ± 0.08
+WAPE: 8.77% ± 0.17%
+Inference Latency: 0.005 ± 0.000 seconds
+Training Latency: 210.086 ± 28.951 seconds
+Model Disk Size: 4.849 ± 0.000 MB
+==================================================
+
+--- SUCCESS: CommFac/1hr_tft.py ---
+
+======================================================================
+BATCH EVALUATION COMPLETED: 2026-12-14 19:20:19
+======================================================================
+
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-14 19:21:26
+======================================================================
+
+--- STARTING EVALUATION: ISO/1hr_mlr.py ---
+Timestamp: 2026-12-14 19:21:26
+
+--- Starting 1-Run Evaluation for ISO/1hr_mlr.py ---
+
+[Trial 1/1] Executing ISO/1hr_mlr.py...
+
+--- Starting 1-Hour-Ahead MLR Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Training MLR on shape: (5616, 420) to predict t+1...
+Optimal Alpha Selected: 10.0
+
+--- Hour-Ahead MLR Evaluation Metrics (MW) ---
+RMSE: 560.55 | MAE: 408.02 | WAPE: 1.45%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000164 seconds
+Training Latency  : 1.2909 seconds
+Model Disk Size   : 0.0022 MB
+
+  [Trial 1 Success] -> RMSE: 560.55 | MAE: 408.02 | WAPE: 1.45%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_mlr.py
+==================================================
+RMSE: 560.55 ± 0.00
+MAE:  408.02 ± 0.00
+WAPE: 1.45% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 1.291 ± 0.000 seconds
+Model Disk Size: 0.002 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_mlr.py ---
+
+--- STARTING EVALUATION: ISO/1hr_rf.py ---
+Timestamp: 2026-12-14 19:21:38
+
+--- Starting 1-Run Evaluation for ISO/1hr_rf.py ---
+
+[Trial 1/1] Executing ISO/1hr_rf.py...
+
+--- Starting 1-Hour-Ahead Random Forest Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Training Random Forest on shape: (5616, 420) to predict t+1...
+
+--- Hour-Ahead Random Forest Evaluation Metrics (MW) ---
+RMSE: 674.98 | MAE: 473.86 | WAPE: 1.69%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.046745 seconds
+Training Latency  : 5.2739 seconds
+Model Disk Size   : 7.2672 MB
+
+  [Trial 1 Success] -> RMSE: 674.98 | MAE: 473.86 | WAPE: 1.69%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_rf.py
+==================================================
+RMSE: 674.98 ± 0.00
+MAE:  473.86 ± 0.00
+WAPE: 1.69% ± 0.00%
+Inference Latency: 0.047 ± 0.000 seconds
+Training Latency: 5.274 ± 0.000 seconds
+Model Disk Size: 7.267 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_rf.py ---
+
+--- STARTING EVALUATION: ISO/1hr_xgboost.py ---
+Timestamp: 2026-12-14 19:21:49
+
+--- Starting 1-Run Evaluation for ISO/1hr_xgboost.py ---
+
+[Trial 1/1] Executing ISO/1hr_xgboost.py...
+
+--- Starting 1-Hour-Ahead XGBoost Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Training XGBoost on shape: (5616, 420) to predict t+1...
+
+--- Hour-Ahead XGBoost Evaluation Metrics (MW) ---
+RMSE: 598.78 | MAE: 417.99 | WAPE: 1.49%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000292 seconds
+Training Latency  : 2.6075 seconds
+Model Disk Size   : 0.4337 MB
+Graph saved successfully to xgboost_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 598.78 | MAE: 417.99 | WAPE: 1.49%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_xgboost.py
+==================================================
+RMSE: 598.78 ± 0.00
+MAE:  417.99 ± 0.00
+WAPE: 1.49% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 2.607 ± 0.000 seconds
+Model Disk Size: 0.434 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_xgboost.py ---
+
+--- STARTING EVALUATION: ISO/1hr_lgbm.py ---
+Timestamp: 2026-12-14 19:21:58
+
+--- Starting 1-Run Evaluation for ISO/1hr_lgbm.py ---
+
+[Trial 1/1] Executing ISO/1hr_lgbm.py...
+
+--- Starting 1-Hour-Ahead LightGBM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Training LightGBM on shape: (5616, 420) to predict t+1...
+
+--- Hour-Ahead LightGBM Evaluation Metrics (MW) ---
+RMSE: 585.01 | MAE: 414.02 | WAPE: 1.47%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000537 seconds
+Training Latency  : 1.3508 seconds
+Model Disk Size   : 0.3083 MB
+Graph saved successfully to lgbm_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 585.01 | MAE: 414.02 | WAPE: 1.47%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_lgbm.py
+==================================================
+RMSE: 585.01 ± 0.00
+MAE:  414.02 ± 0.00
+WAPE: 1.47% ± 0.00%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 1.351 ± 0.000 seconds
+Model Disk Size: 0.308 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_lgbm.py ---
+
+--- STARTING EVALUATION: ISO/1hr_tft.py ---
+Timestamp: 2026-12-14 19:22:05
+
+--- Starting 5-Run Evaluation for ISO/1hr_tft.py ---
+
+[Trial 1/5] Executing ISO/1hr_tft.py...
+
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Epoch 01/100 | Train Loss (L1): 0.2551 | Val Loss (L1): 0.1722
+Epoch 02/100 | Train Loss (L1): 0.1680 | Val Loss (L1): 0.2221
+Epoch 03/100 | Train Loss (L1): 0.1659 | Val Loss (L1): 0.1125
+Epoch 04/100 | Train Loss (L1): 0.1477 | Val Loss (L1): 0.1262
+Epoch 05/100 | Train Loss (L1): 0.1374 | Val Loss (L1): 0.1356
+Epoch 06/100 | Train Loss (L1): 0.1285 | Val Loss (L1): 0.1444
+Epoch 07/100 | Train Loss (L1): 0.1113 | Val Loss (L1): 0.1181
+Epoch 08/100 | Train Loss (L1): 0.1071 | Val Loss (L1): 0.0915
+Epoch 09/100 | Train Loss (L1): 0.1071 | Val Loss (L1): 0.0892
+Epoch 10/100 | Train Loss (L1): 0.1068 | Val Loss (L1): 0.0893
+Epoch 11/100 | Train Loss (L1): 0.1009 | Val Loss (L1): 0.0950
+Epoch 12/100 | Train Loss (L1): 0.1021 | Val Loss (L1): 0.0919
+Epoch 13/100 | Train Loss (L1): 0.0944 | Val Loss (L1): 0.0870
+Epoch 14/100 | Train Loss (L1): 0.0925 | Val Loss (L1): 0.0873
+Epoch 15/100 | Train Loss (L1): 0.0897 | Val Loss (L1): 0.0961
+Epoch 16/100 | Train Loss (L1): 0.0925 | Val Loss (L1): 0.1041
+Epoch 17/100 | Train Loss (L1): 0.0869 | Val Loss (L1): 0.0853
+Epoch 18/100 | Train Loss (L1): 0.0861 | Val Loss (L1): 0.0843
+Epoch 19/100 | Train Loss (L1): 0.0849 | Val Loss (L1): 0.0854
+Epoch 20/100 | Train Loss (L1): 0.0849 | Val Loss (L1): 0.0903
+Epoch 21/100 | Train Loss (L1): 0.0851 | Val Loss (L1): 0.0859
+Epoch 22/100 | Train Loss (L1): 0.0824 | Val Loss (L1): 0.0844
+Epoch 23/100 | Train Loss (L1): 0.0832 | Val Loss (L1): 0.0837
+Epoch 24/100 | Train Loss (L1): 0.0835 | Val Loss (L1): 0.0846
+Epoch 25/100 | Train Loss (L1): 0.0831 | Val Loss (L1): 0.0860
+Epoch 26/100 | Train Loss (L1): 0.0822 | Val Loss (L1): 0.0836
+Epoch 27/100 | Train Loss (L1): 0.0819 | Val Loss (L1): 0.0836
+Epoch 28/100 | Train Loss (L1): 0.0813 | Val Loss (L1): 0.0836
+Epoch 29/100 | Train Loss (L1): 0.0815 | Val Loss (L1): 0.0833
+Epoch 30/100 | Train Loss (L1): 0.0811 | Val Loss (L1): 0.0916
+Epoch 31/100 | Train Loss (L1): 0.0813 | Val Loss (L1): 0.0851
+Epoch 32/100 | Train Loss (L1): 0.0815 | Val Loss (L1): 0.0891
+Epoch 33/100 | Train Loss (L1): 0.0793 | Val Loss (L1): 0.0847
+Epoch 34/100 | Train Loss (L1): 0.0808 | Val Loss (L1): 0.0880
+Epoch 35/100 | Train Loss (L1): 0.0798 | Val Loss (L1): 0.0858
+Epoch 36/100 | Train Loss (L1): 0.0800 | Val Loss (L1): 0.0833
+Epoch 37/100 | Train Loss (L1): 0.0793 | Val Loss (L1): 0.0871
+Epoch 38/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0851
+Epoch 39/100 | Train Loss (L1): 0.0785 | Val Loss (L1): 0.0826
+Epoch 40/100 | Train Loss (L1): 0.0791 | Val Loss (L1): 0.0841
+Epoch 41/100 | Train Loss (L1): 0.0780 | Val Loss (L1): 0.0871
+Epoch 42/100 | Train Loss (L1): 0.0791 | Val Loss (L1): 0.0848
+Epoch 43/100 | Train Loss (L1): 0.0788 | Val Loss (L1): 0.0856
+Epoch 44/100 | Train Loss (L1): 0.0782 | Val Loss (L1): 0.0836
+Epoch 45/100 | Train Loss (L1): 0.0785 | Val Loss (L1): 0.0852
+Epoch 46/100 | Train Loss (L1): 0.0771 | Val Loss (L1): 0.0845
+Epoch 47/100 | Train Loss (L1): 0.0775 | Val Loss (L1): 0.0836
+Epoch 48/100 | Train Loss (L1): 0.0786 | Val Loss (L1): 0.0839
+Epoch 49/100 | Train Loss (L1): 0.0792 | Val Loss (L1): 0.0847
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 536.14 | MAE: 392.86 | WAPE: 1.40%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001256 seconds
+Training Latency  : 219.0655 seconds
+Model Disk Size   : 11.1093 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 536.14 | MAE: 392.86 | WAPE: 1.40%
+
+[Trial 2/5] Executing ISO/1hr_tft.py...
+
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Epoch 01/100 | Train Loss (L1): 0.2908 | Val Loss (L1): 0.1445
+Epoch 02/100 | Train Loss (L1): 0.1583 | Val Loss (L1): 0.1167
+Epoch 03/100 | Train Loss (L1): 0.1445 | Val Loss (L1): 0.1286
+Epoch 04/100 | Train Loss (L1): 0.1388 | Val Loss (L1): 0.0979
+Epoch 05/100 | Train Loss (L1): 0.1315 | Val Loss (L1): 0.1360
+Epoch 06/100 | Train Loss (L1): 0.1373 | Val Loss (L1): 0.1064
+Epoch 07/100 | Train Loss (L1): 0.1257 | Val Loss (L1): 0.1029
+Epoch 08/100 | Train Loss (L1): 0.1126 | Val Loss (L1): 0.0993
+Epoch 09/100 | Train Loss (L1): 0.1064 | Val Loss (L1): 0.0926
+Epoch 10/100 | Train Loss (L1): 0.1047 | Val Loss (L1): 0.0912
+Epoch 11/100 | Train Loss (L1): 0.1015 | Val Loss (L1): 0.0924
+Epoch 12/100 | Train Loss (L1): 0.1014 | Val Loss (L1): 0.0988
+Epoch 13/100 | Train Loss (L1): 0.1003 | Val Loss (L1): 0.0891
+Epoch 14/100 | Train Loss (L1): 0.1033 | Val Loss (L1): 0.0976
+Epoch 15/100 | Train Loss (L1): 0.0973 | Val Loss (L1): 0.0868
+Epoch 16/100 | Train Loss (L1): 0.0973 | Val Loss (L1): 0.1021
+Epoch 17/100 | Train Loss (L1): 0.0985 | Val Loss (L1): 0.0933
+Epoch 18/100 | Train Loss (L1): 0.0923 | Val Loss (L1): 0.0866
+Epoch 19/100 | Train Loss (L1): 0.0981 | Val Loss (L1): 0.0887
+Epoch 20/100 | Train Loss (L1): 0.0948 | Val Loss (L1): 0.0930
+Epoch 21/100 | Train Loss (L1): 0.0965 | Val Loss (L1): 0.1156
+Epoch 22/100 | Train Loss (L1): 0.0898 | Val Loss (L1): 0.1047
+Epoch 23/100 | Train Loss (L1): 0.0863 | Val Loss (L1): 0.0901
+Epoch 24/100 | Train Loss (L1): 0.0865 | Val Loss (L1): 0.0875
+Epoch 25/100 | Train Loss (L1): 0.0812 | Val Loss (L1): 0.0897
+Epoch 26/100 | Train Loss (L1): 0.0821 | Val Loss (L1): 0.0892
+Epoch 27/100 | Train Loss (L1): 0.0817 | Val Loss (L1): 0.0905
+Epoch 28/100 | Train Loss (L1): 0.0793 | Val Loss (L1): 0.0845
+Epoch 29/100 | Train Loss (L1): 0.0789 | Val Loss (L1): 0.0835
+Epoch 30/100 | Train Loss (L1): 0.0789 | Val Loss (L1): 0.0883
+Epoch 31/100 | Train Loss (L1): 0.0787 | Val Loss (L1): 0.0853
+Epoch 32/100 | Train Loss (L1): 0.0785 | Val Loss (L1): 0.0915
+Epoch 33/100 | Train Loss (L1): 0.0770 | Val Loss (L1): 0.0839
+Epoch 34/100 | Train Loss (L1): 0.0772 | Val Loss (L1): 0.0862
+Epoch 35/100 | Train Loss (L1): 0.0773 | Val Loss (L1): 0.0863
+Epoch 36/100 | Train Loss (L1): 0.0764 | Val Loss (L1): 0.0857
+Epoch 37/100 | Train Loss (L1): 0.0776 | Val Loss (L1): 0.0884
+Epoch 38/100 | Train Loss (L1): 0.0771 | Val Loss (L1): 0.0874
+Epoch 39/100 | Train Loss (L1): 0.0771 | Val Loss (L1): 0.0861
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 499.86 | MAE: 370.63 | WAPE: 1.32%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001201 seconds
+Training Latency  : 172.5041 seconds
+Model Disk Size   : 11.1093 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 499.86 | MAE: 370.63 | WAPE: 1.32%
+
+[Trial 3/5] Executing ISO/1hr_tft.py...
+
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Epoch 01/100 | Train Loss (L1): 0.2436 | Val Loss (L1): 0.1935
+Epoch 02/100 | Train Loss (L1): 0.1581 | Val Loss (L1): 0.1208
+Epoch 03/100 | Train Loss (L1): 0.1522 | Val Loss (L1): 0.1220
+Epoch 04/100 | Train Loss (L1): 0.1520 | Val Loss (L1): 0.1380
+Epoch 05/100 | Train Loss (L1): 0.1382 | Val Loss (L1): 0.1051
+Epoch 06/100 | Train Loss (L1): 0.1222 | Val Loss (L1): 0.1060
+Epoch 07/100 | Train Loss (L1): 0.1253 | Val Loss (L1): 0.1133
+Epoch 08/100 | Train Loss (L1): 0.1259 | Val Loss (L1): 0.1151
+Epoch 09/100 | Train Loss (L1): 0.1096 | Val Loss (L1): 0.0923
+Epoch 10/100 | Train Loss (L1): 0.1050 | Val Loss (L1): 0.1291
+Epoch 11/100 | Train Loss (L1): 0.1074 | Val Loss (L1): 0.1051
+Epoch 12/100 | Train Loss (L1): 0.1018 | Val Loss (L1): 0.0977
+Epoch 13/100 | Train Loss (L1): 0.0949 | Val Loss (L1): 0.1087
+Epoch 14/100 | Train Loss (L1): 0.0934 | Val Loss (L1): 0.0923
+Epoch 15/100 | Train Loss (L1): 0.0922 | Val Loss (L1): 0.0889
+Epoch 16/100 | Train Loss (L1): 0.0933 | Val Loss (L1): 0.0964
+Epoch 17/100 | Train Loss (L1): 0.0919 | Val Loss (L1): 0.0904
+Epoch 18/100 | Train Loss (L1): 0.0905 | Val Loss (L1): 0.0893
+Epoch 19/100 | Train Loss (L1): 0.0871 | Val Loss (L1): 0.0946
+Epoch 20/100 | Train Loss (L1): 0.0862 | Val Loss (L1): 0.0930
+Epoch 21/100 | Train Loss (L1): 0.0848 | Val Loss (L1): 0.0871
+Epoch 22/100 | Train Loss (L1): 0.0854 | Val Loss (L1): 0.0863
+Epoch 23/100 | Train Loss (L1): 0.0857 | Val Loss (L1): 0.0871
+Epoch 24/100 | Train Loss (L1): 0.0859 | Val Loss (L1): 0.0864
+Epoch 25/100 | Train Loss (L1): 0.0837 | Val Loss (L1): 0.0928
+Epoch 26/100 | Train Loss (L1): 0.0825 | Val Loss (L1): 0.0912
+Epoch 27/100 | Train Loss (L1): 0.0812 | Val Loss (L1): 0.0863
+Epoch 28/100 | Train Loss (L1): 0.0820 | Val Loss (L1): 0.0888
+Epoch 29/100 | Train Loss (L1): 0.0816 | Val Loss (L1): 0.0861
+Epoch 30/100 | Train Loss (L1): 0.0820 | Val Loss (L1): 0.0905
+Epoch 31/100 | Train Loss (L1): 0.0811 | Val Loss (L1): 0.0860
+Epoch 32/100 | Train Loss (L1): 0.0804 | Val Loss (L1): 0.0913
+Epoch 33/100 | Train Loss (L1): 0.0811 | Val Loss (L1): 0.0893
+Epoch 34/100 | Train Loss (L1): 0.0804 | Val Loss (L1): 0.0906
+Epoch 35/100 | Train Loss (L1): 0.0800 | Val Loss (L1): 0.0911
+Epoch 36/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0852
+Epoch 37/100 | Train Loss (L1): 0.0797 | Val Loss (L1): 0.0892
+Epoch 38/100 | Train Loss (L1): 0.0791 | Val Loss (L1): 0.0878
+Epoch 39/100 | Train Loss (L1): 0.0795 | Val Loss (L1): 0.0859
+Epoch 40/100 | Train Loss (L1): 0.0786 | Val Loss (L1): 0.0877
+Epoch 41/100 | Train Loss (L1): 0.0784 | Val Loss (L1): 0.0881
+Epoch 42/100 | Train Loss (L1): 0.0782 | Val Loss (L1): 0.0869
+Epoch 43/100 | Train Loss (L1): 0.0792 | Val Loss (L1): 0.0865
+Epoch 44/100 | Train Loss (L1): 0.0792 | Val Loss (L1): 0.0864
+Epoch 45/100 | Train Loss (L1): 0.0781 | Val Loss (L1): 0.0876
+Epoch 46/100 | Train Loss (L1): 0.0789 | Val Loss (L1): 0.0864
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 505.31 | MAE: 374.85 | WAPE: 1.34%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001121 seconds
+Training Latency  : 206.1574 seconds
+Model Disk Size   : 11.1093 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 505.31 | MAE: 374.85 | WAPE: 1.34%
+
+[Trial 4/5] Executing ISO/1hr_tft.py...
+
+--- Starting 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Epoch 01/100 | Train Loss (L1): 0.2461 | Val Loss (L1): 0.1671
+Epoch 02/100 | Train Loss (L1): 0.1697 | Val Loss (L1): 0.1211
+Epoch 03/100 | Train Loss (L1): 0.1469 | Val Loss (L1): 0.1038
+Epoch 04/100 | Train Loss (L1): 0.1548 | Val Loss (L1): 0.1177
+Epoch 05/100 | Train Loss (L1): 0.1346 | Val Loss (L1): 0.1197
+Epoch 06/100 | Train Loss (L1): 0.1431 | Val Loss (L1): 0.1028
+Epoch 07/100 | Train Loss (L1): 0.1266 | Val Loss (L1): 0.0966
+Epoch 08/100 | Train Loss (L1): 0.1227 | Val Loss (L1): 0.0983
+Epoch 09/100 | Train Loss (L1): 0.1242 | Val Loss (L1): 0.1269
+Epoch 10/100 | Train Loss (L1): 0.1244 | Val Loss (L1): 0.0907
+Epoch 11/100 | Train Loss (L1): 0.1168 | Val Loss (L1): 0.0954
+Epoch 12/100 | Train Loss (L1): 0.1166 | Val Loss (L1): 0.1120
+======================================================================
+BATCH EVALUATION STARTED: 2026-12-14 19:46:07
+======================================================================
+
+--- STARTING EVALUATION: ISO/1hr_mlr.py ---
+Timestamp: 2026-12-14 19:46:07
+
+--- Starting 1-Run Evaluation for ISO/1hr_mlr.py ---
+
+[Trial 1/1] Executing ISO/1hr_mlr.py...
+
+--- Starting ISO 1-Hour-Ahead MLR Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (5616, 420) -> (5616,) | Test matrix: (1440, 420)
+Training MLR (Ridge Regression)...
+
+--- 1-Hour-Ahead MLR Metrics (MW) ---
+RMSE: 556.98 | MAE: 408.06 | WAPE: 1.45%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000471 seconds
+Training Latency  : 1.0848 seconds
+Model Disk Size   : 0.0022 MB
+Graph saved successfully to mlr_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 556.98 | MAE: 408.06 | WAPE: 1.45%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_mlr.py
+==================================================
+RMSE: 556.98 ± 0.00
+MAE:  408.06 ± 0.00
+WAPE: 1.45% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 1.085 ± 0.000 seconds
+Model Disk Size: 0.002 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_mlr.py ---
+
+--- STARTING EVALUATION: ISO/1hr_rf.py ---
+Timestamp: 2026-12-14 19:46:19
+
+--- Starting 1-Run Evaluation for ISO/1hr_rf.py ---
+
+[Trial 1/1] Executing ISO/1hr_rf.py...
+
+--- Starting ISO 1-Hour-Ahead Random Forest Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (5616, 420) -> (5616,) | Test matrix: (1440, 420)
+Training Random Forest...
+
+--- 1-Hour-Ahead Random Forest Metrics (MW) ---
+RMSE: 690.18 | MAE: 490.78 | WAPE: 1.75%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.027158 seconds
+Training Latency  : 2.4244 seconds
+Model Disk Size   : 3.6427 MB
+Graph saved successfully to rf_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 690.18 | MAE: 490.78 | WAPE: 1.75%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_rf.py
+==================================================
+RMSE: 690.18 ± 0.00
+MAE:  490.78 ± 0.00
+WAPE: 1.75% ± 0.00%
+Inference Latency: 0.027 ± 0.000 seconds
+Training Latency: 2.424 ± 0.000 seconds
+Model Disk Size: 3.643 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_rf.py ---
+
+--- STARTING EVALUATION: ISO/1hr_xgboost.py ---
+Timestamp: 2026-12-14 19:46:28
+
+--- Starting 1-Run Evaluation for ISO/1hr_xgboost.py ---
+
+[Trial 1/1] Executing ISO/1hr_xgboost.py...
+
+--- Starting ISO 1-Hour-Ahead XGBoost Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (5616, 420) -> (5616,) | Test matrix: (1440, 420)
+Training XGBoost...
+
+--- 1-Hour-Ahead XGBoost Metrics (MW) ---
+RMSE: 614.00 | MAE: 430.40 | WAPE: 1.53%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000485 seconds
+Training Latency  : 1.3816 seconds
+Model Disk Size   : 0.2221 MB
+Graph saved successfully to xgboost_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 614.00 | MAE: 430.40 | WAPE: 1.53%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_xgboost.py
+==================================================
+RMSE: 614.00 ± 0.00
+MAE:  430.40 ± 0.00
+WAPE: 1.53% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 1.382 ± 0.000 seconds
+Model Disk Size: 0.222 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_xgboost.py ---
+
+--- STARTING EVALUATION: ISO/1hr_lgbm.py ---
+Timestamp: 2026-12-14 19:46:35
+
+--- Starting 1-Run Evaluation for ISO/1hr_lgbm.py ---
+
+[Trial 1/1] Executing ISO/1hr_lgbm.py...
+
+--- Starting ISO 1-Hour-Ahead LightGBM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (5616, 420) -> (5616,) | Test matrix: (1440, 420)
+Training LightGBM...
+
+--- 1-Hour-Ahead LightGBM Metrics (MW) ---
+RMSE: 587.22 | MAE: 415.39 | WAPE: 1.48%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000481 seconds
+Training Latency  : 0.8231 seconds
+Model Disk Size   : 0.1663 MB
+Graph saved successfully to lgbm_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 587.22 | MAE: 415.39 | WAPE: 1.48%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_lgbm.py
+==================================================
+RMSE: 587.22 ± 0.00
+MAE:  415.39 ± 0.00
+WAPE: 1.48% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 0.823 ± 0.000 seconds
+Model Disk Size: 0.166 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_lgbm.py ---
+
+--- STARTING EVALUATION: ISO/1hr_tft.py ---
+Timestamp: 2026-12-14 19:46:41
+
+--- Starting 5-Run Evaluation for ISO/1hr_tft.py ---
+
+[Trial 1/5] Executing ISO/1hr_tft.py...
+
+--- Starting ISO 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3185 | Val (L1): 0.4892
+Epoch 02/100 | Train (L1): 0.2105 | Val (L1): 0.1194
+Epoch 03/100 | Train (L1): 0.1681 | Val (L1): 0.1130
+Epoch 04/100 | Train (L1): 0.1624 | Val (L1): 0.1201
+Epoch 05/100 | Train (L1): 0.1423 | Val (L1): 0.1300
+Epoch 06/100 | Train (L1): 0.1581 | Val (L1): 0.0915
+Epoch 07/100 | Train (L1): 0.1268 | Val (L1): 0.1154
+Epoch 08/100 | Train (L1): 0.1349 | Val (L1): 0.0960
+Epoch 09/100 | Train (L1): 0.1290 | Val (L1): 0.1078
+Epoch 10/100 | Train (L1): 0.1446 | Val (L1): 0.1417
+Epoch 11/100 | Train (L1): 0.1042 | Val (L1): 0.0990
+Epoch 12/100 | Train (L1): 0.1066 | Val (L1): 0.0992
+Epoch 13/100 | Train (L1): 0.1045 | Val (L1): 0.1546
+Epoch 14/100 | Train (L1): 0.1021 | Val (L1): 0.0891
+Epoch 15/100 | Train (L1): 0.1017 | Val (L1): 0.0942
+Epoch 16/100 | Train (L1): 0.1016 | Val (L1): 0.0910
+Epoch 17/100 | Train (L1): 0.1045 | Val (L1): 0.0896
+Epoch 18/100 | Train (L1): 0.0999 | Val (L1): 0.0854
+Epoch 19/100 | Train (L1): 0.0986 | Val (L1): 0.0990
+Epoch 20/100 | Train (L1): 0.0982 | Val (L1): 0.0944
+Epoch 21/100 | Train (L1): 0.0942 | Val (L1): 0.1051
+Epoch 22/100 | Train (L1): 0.0986 | Val (L1): 0.0951
+Epoch 23/100 | Train (L1): 0.0893 | Val (L1): 0.0900
+Epoch 24/100 | Train (L1): 0.0853 | Val (L1): 0.0881
+Epoch 25/100 | Train (L1): 0.0841 | Val (L1): 0.1082
+Epoch 26/100 | Train (L1): 0.0865 | Val (L1): 0.0871
+Epoch 27/100 | Train (L1): 0.0811 | Val (L1): 0.0861
+Epoch 28/100 | Train (L1): 0.0806 | Val (L1): 0.0854
+Epoch 29/100 | Train (L1): 0.0800 | Val (L1): 0.0861
+Epoch 30/100 | Train (L1): 0.0798 | Val (L1): 0.0871
+Epoch 31/100 | Train (L1): 0.0800 | Val (L1): 0.0910
+Epoch 32/100 | Train (L1): 0.0802 | Val (L1): 0.0865
+Epoch 33/100 | Train (L1): 0.0767 | Val (L1): 0.0863
+Epoch 34/100 | Train (L1): 0.0759 | Val (L1): 0.0838
+Epoch 35/100 | Train (L1): 0.0767 | Val (L1): 0.0839
+Epoch 36/100 | Train (L1): 0.0765 | Val (L1): 0.0831
+Epoch 37/100 | Train (L1): 0.0757 | Val (L1): 0.0829
+Epoch 38/100 | Train (L1): 0.0757 | Val (L1): 0.0842
+Epoch 39/100 | Train (L1): 0.0759 | Val (L1): 0.0867
+Epoch 40/100 | Train (L1): 0.0753 | Val (L1): 0.0833
+Epoch 41/100 | Train (L1): 0.0752 | Val (L1): 0.0875
+Epoch 42/100 | Train (L1): 0.0744 | Val (L1): 0.0839
+Epoch 43/100 | Train (L1): 0.0748 | Val (L1): 0.0883
+Epoch 44/100 | Train (L1): 0.0741 | Val (L1): 0.0870
+Epoch 45/100 | Train (L1): 0.0742 | Val (L1): 0.0827
+Epoch 46/100 | Train (L1): 0.0743 | Val (L1): 0.0830
+Epoch 47/100 | Train (L1): 0.0745 | Val (L1): 0.0841
+Epoch 48/100 | Train (L1): 0.0730 | Val (L1): 0.0837
+Epoch 49/100 | Train (L1): 0.0735 | Val (L1): 0.0827
+Epoch 50/100 | Train (L1): 0.0725 | Val (L1): 0.0835
+Epoch 51/100 | Train (L1): 0.0723 | Val (L1): 0.0827
+Epoch 52/100 | Train (L1): 0.0730 | Val (L1): 0.0848
+Epoch 53/100 | Train (L1): 0.0732 | Val (L1): 0.0838
+Epoch 54/100 | Train (L1): 0.0725 | Val (L1): 0.0843
+Epoch 55/100 | Train (L1): 0.0725 | Val (L1): 0.0842
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 480.86 | MAE: 354.17 | WAPE: 1.26%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000944 seconds
+Training Latency  : 91.0695 seconds
+Model Disk Size   : 11.1097 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 480.86 | MAE: 354.17 | WAPE: 1.26%
+
+[Trial 2/5] Executing ISO/1hr_tft.py...
+
+--- Starting ISO 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2812 | Val (L1): 0.1558
+Epoch 02/100 | Train (L1): 0.1864 | Val (L1): 0.1167
+Epoch 03/100 | Train (L1): 0.1730 | Val (L1): 0.1303
+Epoch 04/100 | Train (L1): 0.1636 | Val (L1): 0.2315
+Epoch 05/100 | Train (L1): 0.1420 | Val (L1): 0.1424
+Epoch 06/100 | Train (L1): 0.1436 | Val (L1): 0.0957
+Epoch 07/100 | Train (L1): 0.1280 | Val (L1): 0.1002
+Epoch 08/100 | Train (L1): 0.1310 | Val (L1): 0.1161
+Epoch 09/100 | Train (L1): 0.1245 | Val (L1): 0.1195
+Epoch 10/100 | Train (L1): 0.1224 | Val (L1): 0.0949
+Epoch 11/100 | Train (L1): 0.1313 | Val (L1): 0.0991
+Epoch 12/100 | Train (L1): 0.1164 | Val (L1): 0.0934
+Epoch 13/100 | Train (L1): 0.1342 | Val (L1): 0.0927
+Epoch 14/100 | Train (L1): 0.1115 | Val (L1): 0.1275
+Epoch 15/100 | Train (L1): 0.1147 | Val (L1): 0.1083
+Epoch 16/100 | Train (L1): 0.1234 | Val (L1): 0.1145
+Epoch 17/100 | Train (L1): 0.1154 | Val (L1): 0.0911
+Epoch 18/100 | Train (L1): 0.1170 | Val (L1): 0.1051
+Epoch 19/100 | Train (L1): 0.1128 | Val (L1): 0.0970
+Epoch 20/100 | Train (L1): 0.1000 | Val (L1): 0.1035
+Epoch 21/100 | Train (L1): 0.1153 | Val (L1): 0.1035
+Epoch 22/100 | Train (L1): 0.0916 | Val (L1): 0.0900
+Epoch 23/100 | Train (L1): 0.0925 | Val (L1): 0.1091
+Epoch 24/100 | Train (L1): 0.0914 | Val (L1): 0.1032
+Epoch 25/100 | Train (L1): 0.0913 | Val (L1): 0.0920
+Epoch 26/100 | Train (L1): 0.0858 | Val (L1): 0.0874
+Epoch 27/100 | Train (L1): 0.0871 | Val (L1): 0.0859
+Epoch 28/100 | Train (L1): 0.0865 | Val (L1): 0.0916
+Epoch 29/100 | Train (L1): 0.0852 | Val (L1): 0.0925
+Epoch 30/100 | Train (L1): 0.0851 | Val (L1): 0.0849
+Epoch 31/100 | Train (L1): 0.0813 | Val (L1): 0.0850
+Epoch 32/100 | Train (L1): 0.0885 | Val (L1): 0.0894
+Epoch 33/100 | Train (L1): 0.0825 | Val (L1): 0.0874
+Epoch 34/100 | Train (L1): 0.0820 | Val (L1): 0.0872
+Epoch 35/100 | Train (L1): 0.0761 | Val (L1): 0.0965
+Epoch 36/100 | Train (L1): 0.0759 | Val (L1): 0.0910
+Epoch 37/100 | Train (L1): 0.0785 | Val (L1): 0.0852
+Epoch 38/100 | Train (L1): 0.0771 | Val (L1): 0.0889
+Epoch 39/100 | Train (L1): 0.0733 | Val (L1): 0.0881
+Epoch 40/100 | Train (L1): 0.0724 | Val (L1): 0.0839
+Epoch 41/100 | Train (L1): 0.0715 | Val (L1): 0.0837
+Epoch 42/100 | Train (L1): 0.0722 | Val (L1): 0.0852
+Epoch 43/100 | Train (L1): 0.0711 | Val (L1): 0.0818
+Epoch 44/100 | Train (L1): 0.0720 | Val (L1): 0.0905
+Epoch 45/100 | Train (L1): 0.0719 | Val (L1): 0.0842
+Epoch 46/100 | Train (L1): 0.0711 | Val (L1): 0.0880
+Epoch 47/100 | Train (L1): 0.0705 | Val (L1): 0.0891
+Epoch 48/100 | Train (L1): 0.0694 | Val (L1): 0.0824
+Epoch 49/100 | Train (L1): 0.0691 | Val (L1): 0.0867
+Epoch 50/100 | Train (L1): 0.0683 | Val (L1): 0.0833
+Epoch 51/100 | Train (L1): 0.0685 | Val (L1): 0.0844
+Epoch 52/100 | Train (L1): 0.0676 | Val (L1): 0.0834
+Epoch 53/100 | Train (L1): 0.0675 | Val (L1): 0.0845
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 471.10 | MAE: 347.44 | WAPE: 1.24%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000937 seconds
+Training Latency  : 99.7317 seconds
+Model Disk Size   : 11.1097 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 471.10 | MAE: 347.44 | WAPE: 1.24%
+
+[Trial 3/5] Executing ISO/1hr_tft.py...
+
+--- Starting ISO 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2863 | Val (L1): 0.1499
+Epoch 02/100 | Train (L1): 0.1623 | Val (L1): 0.1178
+Epoch 03/100 | Train (L1): 0.1472 | Val (L1): 0.1721
+Epoch 04/100 | Train (L1): 0.1519 | Val (L1): 0.1619
+Epoch 05/100 | Train (L1): 0.1469 | Val (L1): 0.1134
+Epoch 06/100 | Train (L1): 0.1343 | Val (L1): 0.1482
+Epoch 07/100 | Train (L1): 0.1431 | Val (L1): 0.1070
+Epoch 08/100 | Train (L1): 0.1211 | Val (L1): 0.1439
+Epoch 09/100 | Train (L1): 0.1217 | Val (L1): 0.1365
+Epoch 10/100 | Train (L1): 0.1197 | Val (L1): 0.1209
+Epoch 11/100 | Train (L1): 0.1242 | Val (L1): 0.1013
+Epoch 12/100 | Train (L1): 0.1253 | Val (L1): 0.0928
+Epoch 13/100 | Train (L1): 0.1334 | Val (L1): 0.0916
+Epoch 14/100 | Train (L1): 0.1151 | Val (L1): 0.0951
+Epoch 15/100 | Train (L1): 0.1107 | Val (L1): 0.1535
+Epoch 16/100 | Train (L1): 0.1107 | Val (L1): 0.1451
+Epoch 17/100 | Train (L1): 0.1118 | Val (L1): 0.1200
+Epoch 18/100 | Train (L1): 0.1006 | Val (L1): 0.0904
+Epoch 19/100 | Train (L1): 0.0954 | Val (L1): 0.1056
+Epoch 20/100 | Train (L1): 0.0952 | Val (L1): 0.1066
+Epoch 21/100 | Train (L1): 0.0941 | Val (L1): 0.1127
+Epoch 22/100 | Train (L1): 0.0941 | Val (L1): 0.0992
+Epoch 23/100 | Train (L1): 0.0838 | Val (L1): 0.0862
+Epoch 24/100 | Train (L1): 0.0845 | Val (L1): 0.0945
+Epoch 25/100 | Train (L1): 0.0837 | Val (L1): 0.1072
+Epoch 26/100 | Train (L1): 0.0814 | Val (L1): 0.0912
+Epoch 27/100 | Train (L1): 0.0820 | Val (L1): 0.0864
+Epoch 28/100 | Train (L1): 0.0773 | Val (L1): 0.0851
+Epoch 29/100 | Train (L1): 0.0773 | Val (L1): 0.0834
+Epoch 30/100 | Train (L1): 0.0765 | Val (L1): 0.0825
+Epoch 31/100 | Train (L1): 0.0778 | Val (L1): 0.0857
+Epoch 32/100 | Train (L1): 0.0764 | Val (L1): 0.0885
+Epoch 33/100 | Train (L1): 0.0757 | Val (L1): 0.0897
+Epoch 34/100 | Train (L1): 0.0754 | Val (L1): 0.0879
+Epoch 35/100 | Train (L1): 0.0734 | Val (L1): 0.0832
+Epoch 36/100 | Train (L1): 0.0737 | Val (L1): 0.0880
+Epoch 37/100 | Train (L1): 0.0729 | Val (L1): 0.0835
+Epoch 38/100 | Train (L1): 0.0739 | Val (L1): 0.0855
+Epoch 39/100 | Train (L1): 0.0737 | Val (L1): 0.0863
+Epoch 40/100 | Train (L1): 0.0720 | Val (L1): 0.0867
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 533.35 | MAE: 395.99 | WAPE: 1.41%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000955 seconds
+Training Latency  : 77.8265 seconds
+Model Disk Size   : 11.1097 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 533.35 | MAE: 395.99 | WAPE: 1.41%
+
+[Trial 4/5] Executing ISO/1hr_tft.py...
+
+--- Starting ISO 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3382 | Val (L1): 0.1902
+Epoch 02/100 | Train (L1): 0.1935 | Val (L1): 0.1612
+Epoch 03/100 | Train (L1): 0.1574 | Val (L1): 0.1136
+Epoch 04/100 | Train (L1): 0.1469 | Val (L1): 0.1214
+Epoch 05/100 | Train (L1): 0.1388 | Val (L1): 0.1119
+Epoch 06/100 | Train (L1): 0.1353 | Val (L1): 0.1553
+Epoch 07/100 | Train (L1): 0.1452 | Val (L1): 0.1422
+Epoch 08/100 | Train (L1): 0.1355 | Val (L1): 0.1258
+Epoch 09/100 | Train (L1): 0.1267 | Val (L1): 0.1005
+Epoch 10/100 | Train (L1): 0.1234 | Val (L1): 0.1220
+Epoch 11/100 | Train (L1): 0.1178 | Val (L1): 0.0975
+Epoch 12/100 | Train (L1): 0.1282 | Val (L1): 0.0937
+Epoch 13/100 | Train (L1): 0.1101 | Val (L1): 0.1004
+Epoch 14/100 | Train (L1): 0.1125 | Val (L1): 0.1392
+Epoch 15/100 | Train (L1): 0.1100 | Val (L1): 0.1011
+Epoch 16/100 | Train (L1): 0.1091 | Val (L1): 0.0946
+Epoch 17/100 | Train (L1): 0.0966 | Val (L1): 0.0962
+Epoch 18/100 | Train (L1): 0.0911 | Val (L1): 0.0910
+Epoch 19/100 | Train (L1): 0.0905 | Val (L1): 0.0874
+Epoch 20/100 | Train (L1): 0.0924 | Val (L1): 0.1167
+Epoch 21/100 | Train (L1): 0.0912 | Val (L1): 0.0852
+Epoch 22/100 | Train (L1): 0.0916 | Val (L1): 0.0928
+Epoch 23/100 | Train (L1): 0.0908 | Val (L1): 0.0868
+Epoch 24/100 | Train (L1): 0.0914 | Val (L1): 0.0875
+Epoch 25/100 | Train (L1): 0.0869 | Val (L1): 0.0914
+Epoch 26/100 | Train (L1): 0.0832 | Val (L1): 0.0824
+Epoch 27/100 | Train (L1): 0.0796 | Val (L1): 0.0916
+Epoch 28/100 | Train (L1): 0.0792 | Val (L1): 0.0952
+Epoch 29/100 | Train (L1): 0.0799 | Val (L1): 0.1010
+Epoch 30/100 | Train (L1): 0.0799 | Val (L1): 0.1030
+Epoch 31/100 | Train (L1): 0.0764 | Val (L1): 0.0852
+Epoch 32/100 | Train (L1): 0.0751 | Val (L1): 0.0859
+Epoch 33/100 | Train (L1): 0.0758 | Val (L1): 0.0833
+Epoch 34/100 | Train (L1): 0.0741 | Val (L1): 0.0867
+Epoch 35/100 | Train (L1): 0.0725 | Val (L1): 0.0819
+Epoch 36/100 | Train (L1): 0.0729 | Val (L1): 0.0832
+Epoch 37/100 | Train (L1): 0.0721 | Val (L1): 0.0819
+Epoch 38/100 | Train (L1): 0.0724 | Val (L1): 0.0809
+Epoch 39/100 | Train (L1): 0.0718 | Val (L1): 0.0833
+Epoch 40/100 | Train (L1): 0.0718 | Val (L1): 0.0850
+Epoch 41/100 | Train (L1): 0.0720 | Val (L1): 0.0830
+Epoch 42/100 | Train (L1): 0.0725 | Val (L1): 0.0815
+Epoch 43/100 | Train (L1): 0.0706 | Val (L1): 0.0822
+Epoch 44/100 | Train (L1): 0.0712 | Val (L1): 0.0832
+Epoch 45/100 | Train (L1): 0.0707 | Val (L1): 0.0835
+Epoch 46/100 | Train (L1): 0.0716 | Val (L1): 0.0851
+Epoch 47/100 | Train (L1): 0.0703 | Val (L1): 0.0813
+Epoch 48/100 | Train (L1): 0.0701 | Val (L1): 0.0836
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 486.43 | MAE: 359.78 | WAPE: 1.28%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001051 seconds
+Training Latency  : 85.1056 seconds
+Model Disk Size   : 11.1097 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 486.43 | MAE: 359.78 | WAPE: 1.28%
+
+[Trial 5/5] Executing ISO/1hr_tft.py...
+
+--- Starting ISO 1-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2816 | Val (L1): 0.1601
+Epoch 02/100 | Train (L1): 0.1674 | Val (L1): 0.1624
+Epoch 03/100 | Train (L1): 0.1618 | Val (L1): 0.1602
+Epoch 04/100 | Train (L1): 0.1499 | Val (L1): 0.1192
+Epoch 05/100 | Train (L1): 0.1585 | Val (L1): 0.1183
+Epoch 06/100 | Train (L1): 0.1270 | Val (L1): 0.1182
+Epoch 07/100 | Train (L1): 0.1343 | Val (L1): 0.1550
+Epoch 08/100 | Train (L1): 0.1189 | Val (L1): 0.1489
+Epoch 09/100 | Train (L1): 0.1237 | Val (L1): 0.1313
+Epoch 10/100 | Train (L1): 0.1310 | Val (L1): 0.2248
+Epoch 11/100 | Train (L1): 0.1083 | Val (L1): 0.0900
+Epoch 12/100 | Train (L1): 0.1082 | Val (L1): 0.0925
+Epoch 13/100 | Train (L1): 0.1078 | Val (L1): 0.0928
+Epoch 14/100 | Train (L1): 0.1018 | Val (L1): 0.1071
+Epoch 15/100 | Train (L1): 0.0991 | Val (L1): 0.0931
+Epoch 16/100 | Train (L1): 0.0934 | Val (L1): 0.0911
+Epoch 17/100 | Train (L1): 0.0891 | Val (L1): 0.0864
+Epoch 18/100 | Train (L1): 0.0872 | Val (L1): 0.0982
+Epoch 19/100 | Train (L1): 0.0886 | Val (L1): 0.0945
+Epoch 20/100 | Train (L1): 0.0879 | Val (L1): 0.0943
+Epoch 21/100 | Train (L1): 0.0868 | Val (L1): 0.0931
+Epoch 22/100 | Train (L1): 0.0824 | Val (L1): 0.0893
+Epoch 23/100 | Train (L1): 0.0810 | Val (L1): 0.0859
+Epoch 24/100 | Train (L1): 0.0810 | Val (L1): 0.0921
+Epoch 25/100 | Train (L1): 0.0820 | Val (L1): 0.0826
+Epoch 26/100 | Train (L1): 0.0797 | Val (L1): 0.0919
+Epoch 27/100 | Train (L1): 0.0799 | Val (L1): 0.0924
+Epoch 28/100 | Train (L1): 0.0809 | Val (L1): 0.0823
+Epoch 29/100 | Train (L1): 0.0797 | Val (L1): 0.0826
+Epoch 30/100 | Train (L1): 0.0791 | Val (L1): 0.0816
+Epoch 31/100 | Train (L1): 0.0796 | Val (L1): 0.0807
+Epoch 32/100 | Train (L1): 0.0785 | Val (L1): 0.0907
+Epoch 33/100 | Train (L1): 0.0797 | Val (L1): 0.0845
+Epoch 34/100 | Train (L1): 0.0773 | Val (L1): 0.0849
+Epoch 35/100 | Train (L1): 0.0772 | Val (L1): 0.0895
+Epoch 36/100 | Train (L1): 0.0767 | Val (L1): 0.0827
+Epoch 37/100 | Train (L1): 0.0752 | Val (L1): 0.0819
+Epoch 38/100 | Train (L1): 0.0745 | Val (L1): 0.0833
+Epoch 39/100 | Train (L1): 0.0756 | Val (L1): 0.0825
+Epoch 40/100 | Train (L1): 0.0741 | Val (L1): 0.0822
+Epoch 41/100 | Train (L1): 0.0732 | Val (L1): 0.0803
+Epoch 42/100 | Train (L1): 0.0731 | Val (L1): 0.0829
+Epoch 43/100 | Train (L1): 0.0740 | Val (L1): 0.0839
+Epoch 44/100 | Train (L1): 0.0742 | Val (L1): 0.0852
+Epoch 45/100 | Train (L1): 0.0735 | Val (L1): 0.0830
+Epoch 46/100 | Train (L1): 0.0732 | Val (L1): 0.0828
+Epoch 47/100 | Train (L1): 0.0731 | Val (L1): 0.0813
+Epoch 48/100 | Train (L1): 0.0723 | Val (L1): 0.0815
+Epoch 49/100 | Train (L1): 0.0722 | Val (L1): 0.0844
+Epoch 50/100 | Train (L1): 0.0724 | Val (L1): 0.0814
+Epoch 51/100 | Train (L1): 0.0715 | Val (L1): 0.0842
+Early stopping triggered.
+
+--- 1-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 479.21 | MAE: 351.06 | WAPE: 1.25%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001485 seconds
+Training Latency  : 85.4196 seconds
+Model Disk Size   : 11.1097 MB
+Graph saved successfully to tft_hour_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 479.21 | MAE: 351.06 | WAPE: 1.25%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_tft.py
+==================================================
+RMSE: 490.19 ± 22.13
+MAE:  361.69 ± 17.62
+WAPE: 1.29% ± 0.06%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 87.831 ± 7.286 seconds
+Model Disk Size: 11.110 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_tft.py ---
+
+--- STARTING EVALUATION: ISO/1hr_seq2seq.py ---
+Timestamp: 2026-12-14 19:54:51
+
+--- Starting 5-Run Evaluation for ISO/1hr_seq2seq.py ---
+
+[Trial 1/5] Executing ISO/1hr_seq2seq.py...
+
+--- Starting ISO 1-Hour-Ahead Seq2Seq LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3792 | Val (L1): 0.1392
+Epoch 02/100 | Train (L1): 0.1366 | Val (L1): 0.1164
+Epoch 03/100 | Train (L1): 0.1202 | Val (L1): 0.1082
+Epoch 04/100 | Train (L1): 0.1127 | Val (L1): 0.1071
+Epoch 05/100 | Train (L1): 0.1060 | Val (L1): 0.1015
+Epoch 06/100 | Train (L1): 0.1026 | Val (L1): 0.1053
+Epoch 07/100 | Train (L1): 0.1021 | Val (L1): 0.1005
+Epoch 08/100 | Train (L1): 0.1007 | Val (L1): 0.0981
+Epoch 09/100 | Train (L1): 0.0987 | Val (L1): 0.0973
+Epoch 10/100 | Train (L1): 0.0963 | Val (L1): 0.0982
+Epoch 11/100 | Train (L1): 0.0957 | Val (L1): 0.1010
+Epoch 12/100 | Train (L1): 0.0972 | Val (L1): 0.1043
+Epoch 13/100 | Train (L1): 0.0945 | Val (L1): 0.0996
+Epoch 14/100 | Train (L1): 0.0906 | Val (L1): 0.0939
+Epoch 15/100 | Train (L1): 0.0913 | Val (L1): 0.0932
+Epoch 16/100 | Train (L1): 0.0892 | Val (L1): 0.0957
+Epoch 17/100 | Train (L1): 0.0893 | Val (L1): 0.0979
+Epoch 18/100 | Train (L1): 0.0887 | Val (L1): 0.0946
+Epoch 19/100 | Train (L1): 0.0877 | Val (L1): 0.0953
+Epoch 20/100 | Train (L1): 0.0861 | Val (L1): 0.0930
+Epoch 21/100 | Train (L1): 0.0860 | Val (L1): 0.0928
+Epoch 22/100 | Train (L1): 0.0862 | Val (L1): 0.0952
+Epoch 23/100 | Train (L1): 0.0843 | Val (L1): 0.0949
+Epoch 24/100 | Train (L1): 0.0850 | Val (L1): 0.0959
+Epoch 25/100 | Train (L1): 0.0848 | Val (L1): 0.0937
+Epoch 26/100 | Train (L1): 0.0846 | Val (L1): 0.0930
+Epoch 27/100 | Train (L1): 0.0842 | Val (L1): 0.0928
+Epoch 28/100 | Train (L1): 0.0839 | Val (L1): 0.0939
+Epoch 29/100 | Train (L1): 0.0833 | Val (L1): 0.0927
+Epoch 30/100 | Train (L1): 0.0832 | Val (L1): 0.0937
+Epoch 31/100 | Train (L1): 0.0833 | Val (L1): 0.0935
+Epoch 32/100 | Train (L1): 0.0830 | Val (L1): 0.0929
+Epoch 33/100 | Train (L1): 0.0832 | Val (L1): 0.0930
+Epoch 34/100 | Train (L1): 0.0824 | Val (L1): 0.0934
+Epoch 35/100 | Train (L1): 0.0819 | Val (L1): 0.0923
+Epoch 36/100 | Train (L1): 0.0823 | Val (L1): 0.0919
+Epoch 37/100 | Train (L1): 0.0818 | Val (L1): 0.0929
+Epoch 38/100 | Train (L1): 0.0816 | Val (L1): 0.0923
+Epoch 39/100 | Train (L1): 0.0823 | Val (L1): 0.0927
+Epoch 40/100 | Train (L1): 0.0817 | Val (L1): 0.0924
+Epoch 41/100 | Train (L1): 0.0815 | Val (L1): 0.0928
+Epoch 42/100 | Train (L1): 0.0818 | Val (L1): 0.0924
+Epoch 43/100 | Train (L1): 0.0817 | Val (L1): 0.0922
+Epoch 44/100 | Train (L1): 0.0819 | Val (L1): 0.0928
+Epoch 45/100 | Train (L1): 0.0810 | Val (L1): 0.0924
+Epoch 46/100 | Train (L1): 0.0817 | Val (L1): 0.0925
+Early stopping triggered.
+
+--- 1-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 559.99 | MAE: 415.58 | WAPE: 1.48%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000454 seconds
+Training Latency  : 50.2382 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 559.99 | MAE: 415.58 | WAPE: 1.48%
+
+[Trial 2/5] Executing ISO/1hr_seq2seq.py...
+
+--- Starting ISO 1-Hour-Ahead Seq2Seq LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3734 | Val (L1): 0.1315
+Epoch 02/100 | Train (L1): 0.1358 | Val (L1): 0.1143
+Epoch 03/100 | Train (L1): 0.1246 | Val (L1): 0.0993
+Epoch 04/100 | Train (L1): 0.1118 | Val (L1): 0.1000
+Epoch 05/100 | Train (L1): 0.1055 | Val (L1): 0.1018
+Epoch 06/100 | Train (L1): 0.1042 | Val (L1): 0.0983
+Epoch 07/100 | Train (L1): 0.1018 | Val (L1): 0.1007
+Epoch 08/100 | Train (L1): 0.1003 | Val (L1): 0.1095
+Epoch 09/100 | Train (L1): 0.0997 | Val (L1): 0.1017
+Epoch 10/100 | Train (L1): 0.0978 | Val (L1): 0.0940
+Epoch 11/100 | Train (L1): 0.0960 | Val (L1): 0.0987
+Epoch 12/100 | Train (L1): 0.0948 | Val (L1): 0.0968
+Epoch 13/100 | Train (L1): 0.0950 | Val (L1): 0.0969
+Epoch 14/100 | Train (L1): 0.0933 | Val (L1): 0.0986
+Epoch 15/100 | Train (L1): 0.0902 | Val (L1): 0.0952
+Epoch 16/100 | Train (L1): 0.0897 | Val (L1): 0.0938
+Epoch 17/100 | Train (L1): 0.0876 | Val (L1): 0.0949
+Epoch 18/100 | Train (L1): 0.0881 | Val (L1): 0.0964
+Epoch 19/100 | Train (L1): 0.0882 | Val (L1): 0.0945
+Epoch 20/100 | Train (L1): 0.0881 | Val (L1): 0.0941
+Epoch 21/100 | Train (L1): 0.0862 | Val (L1): 0.0936
+Epoch 22/100 | Train (L1): 0.0852 | Val (L1): 0.0926
+Epoch 23/100 | Train (L1): 0.0856 | Val (L1): 0.0930
+Epoch 24/100 | Train (L1): 0.0844 | Val (L1): 0.0930
+Epoch 25/100 | Train (L1): 0.0842 | Val (L1): 0.0933
+Epoch 26/100 | Train (L1): 0.0837 | Val (L1): 0.0930
+Epoch 27/100 | Train (L1): 0.0830 | Val (L1): 0.0923
+Epoch 28/100 | Train (L1): 0.0826 | Val (L1): 0.0929
+Epoch 29/100 | Train (L1): 0.0828 | Val (L1): 0.0922
+Epoch 30/100 | Train (L1): 0.0823 | Val (L1): 0.0920
+Epoch 31/100 | Train (L1): 0.0822 | Val (L1): 0.0920
+Epoch 32/100 | Train (L1): 0.0825 | Val (L1): 0.0917
+Epoch 33/100 | Train (L1): 0.0826 | Val (L1): 0.0921
+Epoch 34/100 | Train (L1): 0.0819 | Val (L1): 0.0919
+Epoch 35/100 | Train (L1): 0.0815 | Val (L1): 0.0927
+Epoch 36/100 | Train (L1): 0.0823 | Val (L1): 0.0930
+Epoch 37/100 | Train (L1): 0.0813 | Val (L1): 0.0924
+Epoch 38/100 | Train (L1): 0.0810 | Val (L1): 0.0917
+Epoch 39/100 | Train (L1): 0.0812 | Val (L1): 0.0916
+Epoch 40/100 | Train (L1): 0.0809 | Val (L1): 0.0920
+Epoch 41/100 | Train (L1): 0.0808 | Val (L1): 0.0915
+Epoch 42/100 | Train (L1): 0.0806 | Val (L1): 0.0916
+Epoch 43/100 | Train (L1): 0.0804 | Val (L1): 0.0916
+Epoch 44/100 | Train (L1): 0.0812 | Val (L1): 0.0918
+Epoch 45/100 | Train (L1): 0.0804 | Val (L1): 0.0924
+Epoch 46/100 | Train (L1): 0.0807 | Val (L1): 0.0913
+Epoch 47/100 | Train (L1): 0.0799 | Val (L1): 0.0914
+Epoch 48/100 | Train (L1): 0.0801 | Val (L1): 0.0914
+Epoch 49/100 | Train (L1): 0.0804 | Val (L1): 0.0917
+Epoch 50/100 | Train (L1): 0.0799 | Val (L1): 0.0923
+Epoch 51/100 | Train (L1): 0.0806 | Val (L1): 0.0914
+Epoch 52/100 | Train (L1): 0.0795 | Val (L1): 0.0913
+Epoch 53/100 | Train (L1): 0.0799 | Val (L1): 0.0913
+Epoch 54/100 | Train (L1): 0.0804 | Val (L1): 0.0914
+Epoch 55/100 | Train (L1): 0.0802 | Val (L1): 0.0913
+Epoch 56/100 | Train (L1): 0.0795 | Val (L1): 0.0915
+Epoch 57/100 | Train (L1): 0.0798 | Val (L1): 0.0914
+Epoch 58/100 | Train (L1): 0.0797 | Val (L1): 0.0914
+Epoch 59/100 | Train (L1): 0.0802 | Val (L1): 0.0914
+Epoch 60/100 | Train (L1): 0.0798 | Val (L1): 0.0914
+Epoch 61/100 | Train (L1): 0.0793 | Val (L1): 0.0913
+Epoch 62/100 | Train (L1): 0.0797 | Val (L1): 0.0913
+Epoch 63/100 | Train (L1): 0.0799 | Val (L1): 0.0913
+Early stopping triggered.
+
+--- 1-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 552.53 | MAE: 404.70 | WAPE: 1.44%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000431 seconds
+Training Latency  : 59.3586 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_hour_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 552.53 | MAE: 404.70 | WAPE: 1.44%
+
+[Trial 3/5] Executing ISO/1hr_seq2seq.py...
+
+--- Starting ISO 1-Hour-Ahead Seq2Seq LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3898 | Val (L1): 0.1373
+Epoch 02/100 | Train (L1): 0.1381 | Val (L1): 0.1151
+Epoch 03/100 | Train (L1): 0.1214 | Val (L1): 0.1049
+Epoch 04/100 | Train (L1): 0.1113 | Val (L1): 0.1043
+Epoch 05/100 | Train (L1): 0.1073 | Val (L1): 0.1013
+Epoch 06/100 | Train (L1): 0.1033 | Val (L1): 0.1011
+Epoch 07/100 | Train (L1): 0.1012 | Val (L1): 0.0977
+Epoch 08/100 | Train (L1): 0.0996 | Val (L1): 0.1001
+Epoch 09/100 | Train (L1): 0.0979 | Val (L1): 0.0939
+Epoch 10/100 | Train (L1): 0.0972 | Val (L1): 0.0966
+Epoch 11/100 | Train (L1): 0.0965 | Val (L1): 0.0947
+Epoch 12/100 | Train (L1): 0.0955 | Val (L1): 0.0943
+Epoch 13/100 | Train (L1): 0.0936 | Val (L1): 0.1015
+Epoch 14/100 | Train (L1): 0.0902 | Val (L1): 0.0926
+Epoch 15/100 | Train (L1): 0.0896 | Val (L1): 0.0943
+Epoch 16/100 | Train (L1): 0.0895 | Val (L1): 0.0913
+Epoch 17/100 | Train (L1): 0.0898 | Val (L1): 0.0927
+Epoch 18/100 | Train (L1): 0.0888 | Val (L1): 0.0984
+Epoch 19/100 | Train (L1): 0.0885 | Val (L1): 0.0915
+Epoch 20/100 | Train (L1): 0.0869 | Val (L1): 0.0920
+Epoch 21/100 | Train (L1): 0.0854 | Val (L1): 0.0937
+Epoch 22/100 | Train (L1): 0.0843 | Val (L1): 0.0920
+Epoch 23/100 | Train (L1): 0.0848 | Val (L1): 0.0916
+Epoch 24/100 | Train (L1): 0.0846 | Val (L1): 0.0937
+Epoch 25/100 | Train (L1): 0.0842 | Val (L1): 0.0923
+Epoch 26/100 | Train (L1): 0.0834 | Val (L1): 0.0923
+Early stopping triggered.
+
+--- 1-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 606.63 | MAE: 452.01 | WAPE: 1.61%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000435 seconds
+Training Latency  : 28.5774 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_hour_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 606.63 | MAE: 452.01 | WAPE: 1.61%
+
+[Trial 4/5] Executing ISO/1hr_seq2seq.py...
+
+--- Starting ISO 1-Hour-Ahead Seq2Seq LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3647 | Val (L1): 0.1237
+Epoch 02/100 | Train (L1): 0.1310 | Val (L1): 0.1112
+Epoch 03/100 | Train (L1): 0.1167 | Val (L1): 0.1089
+Epoch 04/100 | Train (L1): 0.1093 | Val (L1): 0.0996
+Epoch 05/100 | Train (L1): 0.1077 | Val (L1): 0.0993
+Epoch 06/100 | Train (L1): 0.1034 | Val (L1): 0.0964
+Epoch 07/100 | Train (L1): 0.1021 | Val (L1): 0.1040
+Epoch 08/100 | Train (L1): 0.0979 | Val (L1): 0.0972
+Epoch 09/100 | Train (L1): 0.0974 | Val (L1): 0.1006
+Epoch 10/100 | Train (L1): 0.0983 | Val (L1): 0.1033
+Epoch 11/100 | Train (L1): 0.0945 | Val (L1): 0.0963
+Epoch 12/100 | Train (L1): 0.0928 | Val (L1): 0.0967
+Epoch 13/100 | Train (L1): 0.0929 | Val (L1): 0.0949
+Epoch 14/100 | Train (L1): 0.0916 | Val (L1): 0.0945
+Epoch 15/100 | Train (L1): 0.0931 | Val (L1): 0.0938
+Epoch 16/100 | Train (L1): 0.0910 | Val (L1): 0.0963
+Epoch 17/100 | Train (L1): 0.0898 | Val (L1): 0.0958
+Epoch 18/100 | Train (L1): 0.0895 | Val (L1): 0.0915
+Epoch 19/100 | Train (L1): 0.0893 | Val (L1): 0.1049
+Epoch 20/100 | Train (L1): 0.0890 | Val (L1): 0.0944
+Epoch 21/100 | Train (L1): 0.0896 | Val (L1): 0.0954
+Epoch 22/100 | Train (L1): 0.0876 | Val (L1): 0.0950
+Epoch 23/100 | Train (L1): 0.0865 | Val (L1): 0.0922
+Epoch 24/100 | Train (L1): 0.0857 | Val (L1): 0.0928
+Epoch 25/100 | Train (L1): 0.0858 | Val (L1): 0.0937
+Epoch 26/100 | Train (L1): 0.0851 | Val (L1): 0.0941
+Epoch 27/100 | Train (L1): 0.0847 | Val (L1): 0.0938
+Epoch 28/100 | Train (L1): 0.0847 | Val (L1): 0.0923
+Early stopping triggered.
+
+--- 1-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 624.17 | MAE: 465.80 | WAPE: 1.66%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000544 seconds
+Training Latency  : 32.6146 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_hour_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 624.17 | MAE: 465.80 | WAPE: 1.66%
+
+[Trial 5/5] Executing ISO/1hr_seq2seq.py...
+
+--- Starting ISO 1-Hour-Ahead Seq2Seq LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3669 | Val (L1): 0.1317
+Epoch 02/100 | Train (L1): 0.1353 | Val (L1): 0.1083
+Epoch 03/100 | Train (L1): 0.1187 | Val (L1): 0.1090
+Epoch 04/100 | Train (L1): 0.1128 | Val (L1): 0.1013
+Epoch 05/100 | Train (L1): 0.1089 | Val (L1): 0.1039
+Epoch 06/100 | Train (L1): 0.1047 | Val (L1): 0.1037
+Epoch 07/100 | Train (L1): 0.1028 | Val (L1): 0.0984
+Epoch 08/100 | Train (L1): 0.1010 | Val (L1): 0.0976
+Epoch 09/100 | Train (L1): 0.0991 | Val (L1): 0.0970
+Epoch 10/100 | Train (L1): 0.0976 | Val (L1): 0.0964
+Epoch 11/100 | Train (L1): 0.0973 | Val (L1): 0.0975
+Epoch 12/100 | Train (L1): 0.0950 | Val (L1): 0.0941
+Epoch 13/100 | Train (L1): 0.0950 | Val (L1): 0.0975
+Epoch 14/100 | Train (L1): 0.0947 | Val (L1): 0.0952
+Epoch 15/100 | Train (L1): 0.0929 | Val (L1): 0.0957
+Epoch 16/100 | Train (L1): 0.0941 | Val (L1): 0.0989
+Epoch 17/100 | Train (L1): 0.0885 | Val (L1): 0.0935
+Epoch 18/100 | Train (L1): 0.0890 | Val (L1): 0.0921
+Epoch 19/100 | Train (L1): 0.0866 | Val (L1): 0.0955
+Epoch 20/100 | Train (L1): 0.0872 | Val (L1): 0.0940
+Epoch 21/100 | Train (L1): 0.0862 | Val (L1): 0.0941
+Epoch 22/100 | Train (L1): 0.0863 | Val (L1): 0.0921
+Epoch 23/100 | Train (L1): 0.0866 | Val (L1): 0.0930
+Epoch 24/100 | Train (L1): 0.0858 | Val (L1): 0.0935
+Epoch 25/100 | Train (L1): 0.0850 | Val (L1): 0.0911
+Epoch 26/100 | Train (L1): 0.0853 | Val (L1): 0.0929
+Epoch 27/100 | Train (L1): 0.0842 | Val (L1): 0.0940
+Epoch 28/100 | Train (L1): 0.0837 | Val (L1): 0.0911
+Epoch 29/100 | Train (L1): 0.0844 | Val (L1): 0.0928
+Epoch 30/100 | Train (L1): 0.0820 | Val (L1): 0.0920
+Epoch 31/100 | Train (L1): 0.0816 | Val (L1): 0.0914
+Epoch 32/100 | Train (L1): 0.0823 | Val (L1): 0.0906
+Epoch 33/100 | Train (L1): 0.0819 | Val (L1): 0.0942
+Epoch 34/100 | Train (L1): 0.0806 | Val (L1): 0.0910
+Epoch 35/100 | Train (L1): 0.0813 | Val (L1): 0.0924
+Epoch 36/100 | Train (L1): 0.0801 | Val (L1): 0.0906
+Epoch 37/100 | Train (L1): 0.0801 | Val (L1): 0.0912
+Epoch 38/100 | Train (L1): 0.0802 | Val (L1): 0.0895
+Epoch 39/100 | Train (L1): 0.0805 | Val (L1): 0.0900
+Epoch 40/100 | Train (L1): 0.0795 | Val (L1): 0.0904
+Epoch 41/100 | Train (L1): 0.0794 | Val (L1): 0.0903
+Epoch 42/100 | Train (L1): 0.0793 | Val (L1): 0.0917
+Epoch 43/100 | Train (L1): 0.0787 | Val (L1): 0.0906
+Epoch 44/100 | Train (L1): 0.0781 | Val (L1): 0.0916
+Epoch 45/100 | Train (L1): 0.0786 | Val (L1): 0.0901
+Epoch 46/100 | Train (L1): 0.0784 | Val (L1): 0.0901
+Epoch 47/100 | Train (L1): 0.0779 | Val (L1): 0.0903
+Epoch 48/100 | Train (L1): 0.0774 | Val (L1): 0.0902
+Early stopping triggered.
+
+--- 1-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 538.53 | MAE: 395.81 | WAPE: 1.41%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000481 seconds
+Training Latency  : 49.2682 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_hour_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 538.53 | MAE: 395.81 | WAPE: 1.41%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_seq2seq.py
+==================================================
+RMSE: 576.37 ± 33.07
+MAE:  426.78 ± 27.32
+WAPE: 1.52% ± 0.10%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 44.011 ± 11.576 seconds
+Model Disk Size: 1.579 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_seq2seq.py ---
+
+--- STARTING EVALUATION: ISO/1hr_patchtst.py ---
+Timestamp: 2026-12-14 19:59:10
+
+--- Starting 5-Run Evaluation for ISO/1hr_patchtst.py ---
+
+[Trial 1/5] Executing ISO/1hr_patchtst.py...
+
+--- Starting ISO 1-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2883 | Val (L1): 0.1334
+Epoch 02/100 | Train (L1): 0.2051 | Val (L1): 0.1920
+Epoch 03/100 | Train (L1): 0.1691 | Val (L1): 0.1448
+Epoch 04/100 | Train (L1): 0.1688 | Val (L1): 0.1452
+Epoch 05/100 | Train (L1): 0.1489 | Val (L1): 0.1375
+Epoch 06/100 | Train (L1): 0.1217 | Val (L1): 0.1025
+Epoch 07/100 | Train (L1): 0.1191 | Val (L1): 0.1101
+Epoch 08/100 | Train (L1): 0.1119 | Val (L1): 0.1131
+Epoch 09/100 | Train (L1): 0.1106 | Val (L1): 0.1116
+Epoch 10/100 | Train (L1): 0.1122 | Val (L1): 0.0947
+Epoch 11/100 | Train (L1): 0.1117 | Val (L1): 0.1276
+Epoch 12/100 | Train (L1): 0.1058 | Val (L1): 0.1082
+Epoch 13/100 | Train (L1): 0.1058 | Val (L1): 0.1173
+Epoch 14/100 | Train (L1): 0.1074 | Val (L1): 0.1002
+Epoch 15/100 | Train (L1): 0.0924 | Val (L1): 0.0969
+Epoch 16/100 | Train (L1): 0.0923 | Val (L1): 0.0914
+Epoch 17/100 | Train (L1): 0.0885 | Val (L1): 0.0899
+Epoch 18/100 | Train (L1): 0.0889 | Val (L1): 0.0933
+Epoch 19/100 | Train (L1): 0.0892 | Val (L1): 0.0913
+Epoch 20/100 | Train (L1): 0.0888 | Val (L1): 0.0974
+Epoch 21/100 | Train (L1): 0.0859 | Val (L1): 0.1005
+Epoch 22/100 | Train (L1): 0.0824 | Val (L1): 0.0922
+Epoch 23/100 | Train (L1): 0.0824 | Val (L1): 0.1131
+Epoch 24/100 | Train (L1): 0.0812 | Val (L1): 0.0891
+Epoch 25/100 | Train (L1): 0.0794 | Val (L1): 0.0873
+Epoch 26/100 | Train (L1): 0.0777 | Val (L1): 0.0894
+Epoch 27/100 | Train (L1): 0.0803 | Val (L1): 0.1071
+Epoch 28/100 | Train (L1): 0.0790 | Val (L1): 0.0874
+Epoch 29/100 | Train (L1): 0.0790 | Val (L1): 0.0914
+Epoch 30/100 | Train (L1): 0.0761 | Val (L1): 0.0965
+Epoch 31/100 | Train (L1): 0.0751 | Val (L1): 0.0877
+Epoch 32/100 | Train (L1): 0.0749 | Val (L1): 0.0965
+Epoch 33/100 | Train (L1): 0.0758 | Val (L1): 0.0932
+Epoch 34/100 | Train (L1): 0.0740 | Val (L1): 0.0897
+Epoch 35/100 | Train (L1): 0.0736 | Val (L1): 0.0878
+Early stopping triggered.
+
+--- 1-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 512.88 | MAE: 376.61 | WAPE: 1.34%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000445 seconds
+Training Latency  : 31.9528 seconds
+Model Disk Size   : 2.3311 MB
+Graph saved successfully to patchtst_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 512.88 | MAE: 376.61 | WAPE: 1.34%
+
+[Trial 2/5] Executing ISO/1hr_patchtst.py...
+
+--- Starting ISO 1-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3415 | Val (L1): 0.1699
+Epoch 02/100 | Train (L1): 0.1884 | Val (L1): 0.2314
+Epoch 03/100 | Train (L1): 0.1739 | Val (L1): 0.1763
+Epoch 04/100 | Train (L1): 0.1553 | Val (L1): 0.1266
+Epoch 05/100 | Train (L1): 0.1410 | Val (L1): 0.1140
+Epoch 06/100 | Train (L1): 0.1433 | Val (L1): 0.1147
+Epoch 07/100 | Train (L1): 0.1253 | Val (L1): 0.1076
+Epoch 08/100 | Train (L1): 0.1265 | Val (L1): 0.1069
+Epoch 09/100 | Train (L1): 0.1252 | Val (L1): 0.1357
+Epoch 10/100 | Train (L1): 0.1186 | Val (L1): 0.1205
+Epoch 11/100 | Train (L1): 0.1194 | Val (L1): 0.1066
+Epoch 12/100 | Train (L1): 0.1096 | Val (L1): 0.0975
+Epoch 13/100 | Train (L1): 0.1110 | Val (L1): 0.1021
+Epoch 14/100 | Train (L1): 0.1095 | Val (L1): 0.0958
+Epoch 15/100 | Train (L1): 0.1106 | Val (L1): 0.1170
+Epoch 16/100 | Train (L1): 0.1046 | Val (L1): 0.1015
+Epoch 17/100 | Train (L1): 0.1051 | Val (L1): 0.1041
+Epoch 18/100 | Train (L1): 0.1042 | Val (L1): 0.1104
+Epoch 19/100 | Train (L1): 0.0921 | Val (L1): 0.0934
+Epoch 20/100 | Train (L1): 0.0896 | Val (L1): 0.0949
+Epoch 21/100 | Train (L1): 0.0882 | Val (L1): 0.0992
+Epoch 22/100 | Train (L1): 0.0875 | Val (L1): 0.0909
+Epoch 23/100 | Train (L1): 0.0876 | Val (L1): 0.0893
+Epoch 24/100 | Train (L1): 0.0870 | Val (L1): 0.1194
+Epoch 25/100 | Train (L1): 0.0885 | Val (L1): 0.0897
+Epoch 26/100 | Train (L1): 0.0847 | Val (L1): 0.0917
+Epoch 27/100 | Train (L1): 0.0840 | Val (L1): 0.1018
+Epoch 28/100 | Train (L1): 0.0797 | Val (L1): 0.0932
+Epoch 29/100 | Train (L1): 0.0772 | Val (L1): 0.0900
+Epoch 30/100 | Train (L1): 0.0753 | Val (L1): 0.0912
+Epoch 31/100 | Train (L1): 0.0768 | Val (L1): 0.0885
+Epoch 32/100 | Train (L1): 0.0761 | Val (L1): 0.0970
+Epoch 33/100 | Train (L1): 0.0749 | Val (L1): 0.0880
+Epoch 34/100 | Train (L1): 0.0748 | Val (L1): 0.0864
+Epoch 35/100 | Train (L1): 0.0733 | Val (L1): 0.0862
+Epoch 36/100 | Train (L1): 0.0736 | Val (L1): 0.0863
+Epoch 37/100 | Train (L1): 0.0742 | Val (L1): 0.0924
+Epoch 38/100 | Train (L1): 0.0733 | Val (L1): 0.0866
+Epoch 39/100 | Train (L1): 0.0717 | Val (L1): 0.0888
+Epoch 40/100 | Train (L1): 0.0700 | Val (L1): 0.0885
+Epoch 41/100 | Train (L1): 0.0690 | Val (L1): 0.0854
+Epoch 42/100 | Train (L1): 0.0682 | Val (L1): 0.0852
+Epoch 43/100 | Train (L1): 0.0673 | Val (L1): 0.0850
+Epoch 44/100 | Train (L1): 0.0674 | Val (L1): 0.0870
+Epoch 45/100 | Train (L1): 0.0669 | Val (L1): 0.0841
+Epoch 46/100 | Train (L1): 0.0666 | Val (L1): 0.0860
+Epoch 47/100 | Train (L1): 0.0653 | Val (L1): 0.0840
+Epoch 48/100 | Train (L1): 0.0664 | Val (L1): 0.0875
+Epoch 49/100 | Train (L1): 0.0655 | Val (L1): 0.0868
+Epoch 50/100 | Train (L1): 0.0657 | Val (L1): 0.0919
+Epoch 51/100 | Train (L1): 0.0648 | Val (L1): 0.0851
+Epoch 52/100 | Train (L1): 0.0640 | Val (L1): 0.0847
+Epoch 53/100 | Train (L1): 0.0631 | Val (L1): 0.0861
+Epoch 54/100 | Train (L1): 0.0633 | Val (L1): 0.0849
+Epoch 55/100 | Train (L1): 0.0626 | Val (L1): 0.0835
+Epoch 56/100 | Train (L1): 0.0626 | Val (L1): 0.0845
+Epoch 57/100 | Train (L1): 0.0629 | Val (L1): 0.0845
+Epoch 58/100 | Train (L1): 0.0617 | Val (L1): 0.0838
+Epoch 59/100 | Train (L1): 0.0615 | Val (L1): 0.0853
+Epoch 60/100 | Train (L1): 0.0612 | Val (L1): 0.0836
+Epoch 61/100 | Train (L1): 0.0610 | Val (L1): 0.0847
+Epoch 62/100 | Train (L1): 0.0604 | Val (L1): 0.0832
+Epoch 63/100 | Train (L1): 0.0606 | Val (L1): 0.0842
+Epoch 64/100 | Train (L1): 0.0607 | Val (L1): 0.0847
+Epoch 65/100 | Train (L1): 0.0607 | Val (L1): 0.0837
+Epoch 66/100 | Train (L1): 0.0610 | Val (L1): 0.0834
+Epoch 67/100 | Train (L1): 0.0598 | Val (L1): 0.0842
+Epoch 68/100 | Train (L1): 0.0598 | Val (L1): 0.0846
+Epoch 69/100 | Train (L1): 0.0593 | Val (L1): 0.0840
+Epoch 70/100 | Train (L1): 0.0593 | Val (L1): 0.0840
+Epoch 71/100 | Train (L1): 0.0588 | Val (L1): 0.0841
+Epoch 72/100 | Train (L1): 0.0590 | Val (L1): 0.0841
+Early stopping triggered.
+
+--- 1-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 482.59 | MAE: 348.23 | WAPE: 1.24%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000568 seconds
+Training Latency  : 64.5358 seconds
+Model Disk Size   : 2.3311 MB
+Graph saved successfully to patchtst_hour_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 482.59 | MAE: 348.23 | WAPE: 1.24%
+
+[Trial 3/5] Executing ISO/1hr_patchtst.py...
+
+--- Starting ISO 1-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3356 | Val (L1): 0.1552
+Epoch 02/100 | Train (L1): 0.1697 | Val (L1): 0.1595
+Epoch 03/100 | Train (L1): 0.1609 | Val (L1): 0.1218
+Epoch 04/100 | Train (L1): 0.1475 | Val (L1): 0.1697
+Epoch 05/100 | Train (L1): 0.1461 | Val (L1): 0.1188
+Epoch 06/100 | Train (L1): 0.1387 | Val (L1): 0.1046
+Epoch 07/100 | Train (L1): 0.1282 | Val (L1): 0.1119
+Epoch 08/100 | Train (L1): 0.1257 | Val (L1): 0.1264
+Epoch 09/100 | Train (L1): 0.1221 | Val (L1): 0.1050
+Epoch 10/100 | Train (L1): 0.1182 | Val (L1): 0.1018
+Epoch 11/100 | Train (L1): 0.1175 | Val (L1): 0.1165
+Epoch 12/100 | Train (L1): 0.1174 | Val (L1): 0.0998
+Epoch 13/100 | Train (L1): 0.1100 | Val (L1): 0.1306
+Epoch 14/100 | Train (L1): 0.1051 | Val (L1): 0.1022
+Epoch 15/100 | Train (L1): 0.1079 | Val (L1): 0.0964
+Epoch 16/100 | Train (L1): 0.1056 | Val (L1): 0.1082
+Epoch 17/100 | Train (L1): 0.1027 | Val (L1): 0.1041
+Epoch 18/100 | Train (L1): 0.1051 | Val (L1): 0.1025
+Epoch 19/100 | Train (L1): 0.1032 | Val (L1): 0.1156
+Epoch 20/100 | Train (L1): 0.0930 | Val (L1): 0.0938
+Epoch 21/100 | Train (L1): 0.0919 | Val (L1): 0.0891
+Epoch 22/100 | Train (L1): 0.0869 | Val (L1): 0.0961
+Epoch 23/100 | Train (L1): 0.0866 | Val (L1): 0.1016
+Epoch 24/100 | Train (L1): 0.0910 | Val (L1): 0.0996
+Epoch 25/100 | Train (L1): 0.0852 | Val (L1): 0.1166
+Epoch 26/100 | Train (L1): 0.0812 | Val (L1): 0.0915
+Epoch 27/100 | Train (L1): 0.0782 | Val (L1): 0.0967
+Epoch 28/100 | Train (L1): 0.0783 | Val (L1): 0.0904
+Epoch 29/100 | Train (L1): 0.0774 | Val (L1): 0.0931
+Epoch 30/100 | Train (L1): 0.0746 | Val (L1): 0.0859
+Epoch 31/100 | Train (L1): 0.0732 | Val (L1): 0.0906
+Epoch 32/100 | Train (L1): 0.0731 | Val (L1): 0.0854
+Epoch 33/100 | Train (L1): 0.0728 | Val (L1): 0.0841
+Epoch 34/100 | Train (L1): 0.0714 | Val (L1): 0.0875
+Epoch 35/100 | Train (L1): 0.0709 | Val (L1): 0.0859
+Epoch 36/100 | Train (L1): 0.0712 | Val (L1): 0.0885
+Epoch 37/100 | Train (L1): 0.0701 | Val (L1): 0.0859
+Epoch 38/100 | Train (L1): 0.0683 | Val (L1): 0.0887
+Epoch 39/100 | Train (L1): 0.0686 | Val (L1): 0.0853
+Epoch 40/100 | Train (L1): 0.0678 | Val (L1): 0.0881
+Epoch 41/100 | Train (L1): 0.0675 | Val (L1): 0.0882
+Epoch 42/100 | Train (L1): 0.0663 | Val (L1): 0.0853
+Epoch 43/100 | Train (L1): 0.0669 | Val (L1): 0.0853
+Early stopping triggered.
+
+--- 1-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 519.60 | MAE: 374.36 | WAPE: 1.33%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000462 seconds
+Training Latency  : 36.7835 seconds
+Model Disk Size   : 2.3311 MB
+Graph saved successfully to patchtst_hour_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 519.60 | MAE: 374.36 | WAPE: 1.33%
+
+[Trial 4/5] Executing ISO/1hr_patchtst.py...
+
+--- Starting ISO 1-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2905 | Val (L1): 0.1967
+Epoch 02/100 | Train (L1): 0.1849 | Val (L1): 0.1326
+Epoch 03/100 | Train (L1): 0.1579 | Val (L1): 0.1844
+Epoch 04/100 | Train (L1): 0.2117 | Val (L1): 0.1067
+Epoch 05/100 | Train (L1): 0.1481 | Val (L1): 0.1195
+Epoch 06/100 | Train (L1): 0.1390 | Val (L1): 0.1273
+Epoch 07/100 | Train (L1): 0.1232 | Val (L1): 0.1123
+Epoch 08/100 | Train (L1): 0.1327 | Val (L1): 0.1022
+Epoch 09/100 | Train (L1): 0.1278 | Val (L1): 0.1034
+Epoch 10/100 | Train (L1): 0.1224 | Val (L1): 0.1095
+Epoch 11/100 | Train (L1): 0.1172 | Val (L1): 0.1479
+Epoch 12/100 | Train (L1): 0.1195 | Val (L1): 0.1048
+Epoch 13/100 | Train (L1): 0.1060 | Val (L1): 0.1089
+Epoch 14/100 | Train (L1): 0.1016 | Val (L1): 0.0962
+Epoch 15/100 | Train (L1): 0.1029 | Val (L1): 0.0895
+Epoch 16/100 | Train (L1): 0.0993 | Val (L1): 0.1195
+Epoch 17/100 | Train (L1): 0.0966 | Val (L1): 0.0922
+Epoch 18/100 | Train (L1): 0.0980 | Val (L1): 0.0991
+Epoch 19/100 | Train (L1): 0.0934 | Val (L1): 0.0883
+Epoch 20/100 | Train (L1): 0.0993 | Val (L1): 0.0961
+Epoch 21/100 | Train (L1): 0.0944 | Val (L1): 0.0977
+Epoch 22/100 | Train (L1): 0.0950 | Val (L1): 0.0931
+Epoch 23/100 | Train (L1): 0.0946 | Val (L1): 0.0908
+Epoch 24/100 | Train (L1): 0.0856 | Val (L1): 0.0946
+Epoch 25/100 | Train (L1): 0.0818 | Val (L1): 0.0889
+Epoch 26/100 | Train (L1): 0.0859 | Val (L1): 0.1108
+Epoch 27/100 | Train (L1): 0.0829 | Val (L1): 0.0958
+Epoch 28/100 | Train (L1): 0.0772 | Val (L1): 0.0882
+Epoch 29/100 | Train (L1): 0.0792 | Val (L1): 0.0879
+Epoch 30/100 | Train (L1): 0.0767 | Val (L1): 0.0897
+Epoch 31/100 | Train (L1): 0.0756 | Val (L1): 0.0870
+Epoch 32/100 | Train (L1): 0.0755 | Val (L1): 0.0904
+Epoch 33/100 | Train (L1): 0.0752 | Val (L1): 0.0871
+Epoch 34/100 | Train (L1): 0.0744 | Val (L1): 0.0895
+Epoch 35/100 | Train (L1): 0.0749 | Val (L1): 0.0875
+Epoch 36/100 | Train (L1): 0.0716 | Val (L1): 0.0865
+Epoch 37/100 | Train (L1): 0.0717 | Val (L1): 0.0886
+Epoch 38/100 | Train (L1): 0.0717 | Val (L1): 0.0857
+Epoch 39/100 | Train (L1): 0.0709 | Val (L1): 0.0906
+Epoch 40/100 | Train (L1): 0.0705 | Val (L1): 0.0862
+Epoch 41/100 | Train (L1): 0.0698 | Val (L1): 0.0882
+Epoch 42/100 | Train (L1): 0.0698 | Val (L1): 0.0863
+Epoch 43/100 | Train (L1): 0.0686 | Val (L1): 0.0852
+Epoch 44/100 | Train (L1): 0.0695 | Val (L1): 0.0865
+Epoch 45/100 | Train (L1): 0.0688 | Val (L1): 0.0844
+Epoch 46/100 | Train (L1): 0.0690 | Val (L1): 0.0848
+Epoch 47/100 | Train (L1): 0.0681 | Val (L1): 0.0857
+Epoch 48/100 | Train (L1): 0.0683 | Val (L1): 0.0860
+Epoch 49/100 | Train (L1): 0.0685 | Val (L1): 0.0851
+Epoch 50/100 | Train (L1): 0.0678 | Val (L1): 0.0879
+Epoch 51/100 | Train (L1): 0.0673 | Val (L1): 0.0856
+Epoch 52/100 | Train (L1): 0.0676 | Val (L1): 0.0852
+Epoch 53/100 | Train (L1): 0.0672 | Val (L1): 0.0867
+Epoch 54/100 | Train (L1): 0.0675 | Val (L1): 0.0855
+Epoch 55/100 | Train (L1): 0.0673 | Val (L1): 0.0868
+Early stopping triggered.
+
+--- 1-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 495.98 | MAE: 361.51 | WAPE: 1.29%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000465 seconds
+Training Latency  : 48.5340 seconds
+Model Disk Size   : 2.3311 MB
+Graph saved successfully to patchtst_hour_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 495.98 | MAE: 361.51 | WAPE: 1.29%
+
+[Trial 5/5] Executing ISO/1hr_patchtst.py...
+
+--- Starting ISO 1-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3395 | Val (L1): 0.1844
+Epoch 02/100 | Train (L1): 0.1842 | Val (L1): 0.1318
+Epoch 03/100 | Train (L1): 0.1728 | Val (L1): 0.2356
+Epoch 04/100 | Train (L1): 0.1636 | Val (L1): 0.1604
+Epoch 05/100 | Train (L1): 0.1555 | Val (L1): 0.1244
+Epoch 06/100 | Train (L1): 0.1441 | Val (L1): 0.1583
+Epoch 07/100 | Train (L1): 0.1282 | Val (L1): 0.1146
+Epoch 08/100 | Train (L1): 0.1225 | Val (L1): 0.1325
+Epoch 09/100 | Train (L1): 0.1232 | Val (L1): 0.1417
+Epoch 10/100 | Train (L1): 0.1138 | Val (L1): 0.1549
+Epoch 11/100 | Train (L1): 0.1261 | Val (L1): 0.1001
+Epoch 12/100 | Train (L1): 0.1251 | Val (L1): 0.1109
+Epoch 13/100 | Train (L1): 0.1309 | Val (L1): 0.1020
+Epoch 14/100 | Train (L1): 0.1084 | Val (L1): 0.1186
+Epoch 15/100 | Train (L1): 0.1096 | Val (L1): 0.0990
+Epoch 16/100 | Train (L1): 0.1035 | Val (L1): 0.1306
+Epoch 17/100 | Train (L1): 0.1091 | Val (L1): 0.0948
+Epoch 18/100 | Train (L1): 0.1153 | Val (L1): 0.0978
+Epoch 19/100 | Train (L1): 0.1051 | Val (L1): 0.1214
+Epoch 20/100 | Train (L1): 0.1095 | Val (L1): 0.1120
+Epoch 21/100 | Train (L1): 0.1025 | Val (L1): 0.0956
+Epoch 22/100 | Train (L1): 0.0902 | Val (L1): 0.1056
+Epoch 23/100 | Train (L1): 0.0904 | Val (L1): 0.1116
+Epoch 24/100 | Train (L1): 0.0852 | Val (L1): 0.1033
+Epoch 25/100 | Train (L1): 0.0861 | Val (L1): 0.0911
+Epoch 26/100 | Train (L1): 0.0895 | Val (L1): 0.0966
+Epoch 27/100 | Train (L1): 0.0829 | Val (L1): 0.0889
+Epoch 28/100 | Train (L1): 0.0857 | Val (L1): 0.0975
+Epoch 29/100 | Train (L1): 0.0818 | Val (L1): 0.0938
+Epoch 30/100 | Train (L1): 0.0825 | Val (L1): 0.0896
+Epoch 31/100 | Train (L1): 0.0840 | Val (L1): 0.0920
+Epoch 32/100 | Train (L1): 0.0754 | Val (L1): 0.0886
+Epoch 33/100 | Train (L1): 0.0764 | Val (L1): 0.0925
+Epoch 34/100 | Train (L1): 0.0752 | Val (L1): 0.0917
+Epoch 35/100 | Train (L1): 0.0736 | Val (L1): 0.0916
+Epoch 36/100 | Train (L1): 0.0743 | Val (L1): 0.0877
+Epoch 37/100 | Train (L1): 0.0731 | Val (L1): 0.0874
+Epoch 38/100 | Train (L1): 0.0745 | Val (L1): 0.0899
+Epoch 39/100 | Train (L1): 0.0723 | Val (L1): 0.0878
+Epoch 40/100 | Train (L1): 0.0733 | Val (L1): 0.0872
+Epoch 41/100 | Train (L1): 0.0712 | Val (L1): 0.0878
+Epoch 42/100 | Train (L1): 0.0721 | Val (L1): 0.0882
+Epoch 43/100 | Train (L1): 0.0710 | Val (L1): 0.0879
+Epoch 44/100 | Train (L1): 0.0696 | Val (L1): 0.0868
+Epoch 45/100 | Train (L1): 0.0694 | Val (L1): 0.0875
+Epoch 46/100 | Train (L1): 0.0690 | Val (L1): 0.0900
+Epoch 47/100 | Train (L1): 0.0696 | Val (L1): 0.0872
+Epoch 48/100 | Train (L1): 0.0687 | Val (L1): 0.0877
+Epoch 49/100 | Train (L1): 0.0655 | Val (L1): 0.0882
+Epoch 50/100 | Train (L1): 0.0651 | Val (L1): 0.0871
+Epoch 51/100 | Train (L1): 0.0656 | Val (L1): 0.0851
+Epoch 52/100 | Train (L1): 0.0655 | Val (L1): 0.0861
+Epoch 53/100 | Train (L1): 0.0636 | Val (L1): 0.0874
+Epoch 54/100 | Train (L1): 0.0631 | Val (L1): 0.0866
+Epoch 55/100 | Train (L1): 0.0639 | Val (L1): 0.0873
+Epoch 56/100 | Train (L1): 0.0612 | Val (L1): 0.0868
+Epoch 57/100 | Train (L1): 0.0623 | Val (L1): 0.0860
+Epoch 58/100 | Train (L1): 0.0612 | Val (L1): 0.0871
+Epoch 59/100 | Train (L1): 0.0616 | Val (L1): 0.0857
+Epoch 60/100 | Train (L1): 0.0606 | Val (L1): 0.0863
+Epoch 61/100 | Train (L1): 0.0596 | Val (L1): 0.0858
+Early stopping triggered.
+
+--- 1-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 519.86 | MAE: 377.78 | WAPE: 1.35%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000589 seconds
+Training Latency  : 53.4215 seconds
+Model Disk Size   : 2.3311 MB
+Graph saved successfully to patchtst_hour_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 519.86 | MAE: 377.78 | WAPE: 1.35%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_patchtst.py
+==================================================
+RMSE: 506.18 ± 14.65
+MAE:  367.70 ± 11.34
+WAPE: 1.31% ± 0.04%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 47.046 ± 11.678 seconds
+Model Disk Size: 2.331 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_patchtst.py ---
+
+--- STARTING EVALUATION: ISO/1hr_lstm.py ---
+Timestamp: 2026-12-14 20:03:43
+
+--- Starting 5-Run Evaluation for ISO/1hr_lstm.py ---
+
+[Trial 1/5] Executing ISO/1hr_lstm.py...
+
+--- Starting ISO 1-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.2970 | Val (L1): 0.1401
+Epoch 02/100 | Train (L1): 0.1310 | Val (L1): 0.1122
+Epoch 03/100 | Train (L1): 0.1188 | Val (L1): 0.1094
+Epoch 04/100 | Train (L1): 0.1120 | Val (L1): 0.0988
+Epoch 05/100 | Train (L1): 0.1072 | Val (L1): 0.0994
+Epoch 06/100 | Train (L1): 0.1044 | Val (L1): 0.0999
+Epoch 07/100 | Train (L1): 0.0997 | Val (L1): 0.0989
+Epoch 08/100 | Train (L1): 0.1005 | Val (L1): 0.0958
+Epoch 09/100 | Train (L1): 0.0982 | Val (L1): 0.1072
+Epoch 10/100 | Train (L1): 0.1004 | Val (L1): 0.0961
+Epoch 11/100 | Train (L1): 0.0971 | Val (L1): 0.0921
+Epoch 12/100 | Train (L1): 0.0954 | Val (L1): 0.0932
+Epoch 13/100 | Train (L1): 0.0942 | Val (L1): 0.1030
+Epoch 14/100 | Train (L1): 0.0946 | Val (L1): 0.0932
+Epoch 15/100 | Train (L1): 0.0925 | Val (L1): 0.0984
+Epoch 16/100 | Train (L1): 0.0877 | Val (L1): 0.0941
+Epoch 17/100 | Train (L1): 0.0873 | Val (L1): 0.0924
+Epoch 18/100 | Train (L1): 0.0867 | Val (L1): 0.0921
+Epoch 19/100 | Train (L1): 0.0862 | Val (L1): 0.0933
+Epoch 20/100 | Train (L1): 0.0844 | Val (L1): 0.0924
+Epoch 21/100 | Train (L1): 0.0841 | Val (L1): 0.0937
+Epoch 22/100 | Train (L1): 0.0833 | Val (L1): 0.0921
+Epoch 23/100 | Train (L1): 0.0822 | Val (L1): 0.0924
+Epoch 24/100 | Train (L1): 0.0841 | Val (L1): 0.0895
+Epoch 25/100 | Train (L1): 0.0822 | Val (L1): 0.0957
+Epoch 26/100 | Train (L1): 0.0815 | Val (L1): 0.0909
+Epoch 27/100 | Train (L1): 0.0823 | Val (L1): 0.0925
+Epoch 28/100 | Train (L1): 0.0826 | Val (L1): 0.0905
+Epoch 29/100 | Train (L1): 0.0785 | Val (L1): 0.0899
+Epoch 30/100 | Train (L1): 0.0773 | Val (L1): 0.0907
+Epoch 31/100 | Train (L1): 0.0762 | Val (L1): 0.0932
+Epoch 32/100 | Train (L1): 0.0764 | Val (L1): 0.0907
+Epoch 33/100 | Train (L1): 0.0750 | Val (L1): 0.0906
+Epoch 34/100 | Train (L1): 0.0740 | Val (L1): 0.0898
+Early stopping triggered.
+
+--- 1-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 527.61 | MAE: 389.47 | WAPE: 1.39%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000285 seconds
+Training Latency  : 25.9031 seconds
+Model Disk Size   : 0.7946 MB
+Graph saved successfully to direct_lstm_hour_ahead_forecast.png
+
+  [Trial 1 Success] -> RMSE: 527.61 | MAE: 389.47 | WAPE: 1.39%
+
+[Trial 2/5] Executing ISO/1hr_lstm.py...
+
+--- Starting ISO 1-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3102 | Val (L1): 0.1243
+Epoch 02/100 | Train (L1): 0.1310 | Val (L1): 0.1247
+Epoch 03/100 | Train (L1): 0.1172 | Val (L1): 0.0990
+Epoch 04/100 | Train (L1): 0.1109 | Val (L1): 0.0963
+Epoch 05/100 | Train (L1): 0.1058 | Val (L1): 0.0976
+Epoch 06/100 | Train (L1): 0.1053 | Val (L1): 0.0959
+Epoch 07/100 | Train (L1): 0.1024 | Val (L1): 0.0951
+Epoch 08/100 | Train (L1): 0.1042 | Val (L1): 0.1047
+Epoch 09/100 | Train (L1): 0.1015 | Val (L1): 0.1007
+Epoch 10/100 | Train (L1): 0.0996 | Val (L1): 0.1023
+Epoch 11/100 | Train (L1): 0.0960 | Val (L1): 0.0947
+Epoch 12/100 | Train (L1): 0.0954 | Val (L1): 0.1045
+Epoch 13/100 | Train (L1): 0.0980 | Val (L1): 0.0968
+Epoch 14/100 | Train (L1): 0.0946 | Val (L1): 0.0955
+Epoch 15/100 | Train (L1): 0.0928 | Val (L1): 0.0977
+Epoch 16/100 | Train (L1): 0.0895 | Val (L1): 0.0962
+Epoch 17/100 | Train (L1): 0.0876 | Val (L1): 0.0982
+Epoch 18/100 | Train (L1): 0.0869 | Val (L1): 0.0922
+Epoch 19/100 | Train (L1): 0.0865 | Val (L1): 0.0949
+Epoch 20/100 | Train (L1): 0.0870 | Val (L1): 0.0908
+Epoch 21/100 | Train (L1): 0.0861 | Val (L1): 0.0910
+Epoch 22/100 | Train (L1): 0.0848 | Val (L1): 0.0898
+Epoch 23/100 | Train (L1): 0.0843 | Val (L1): 0.0906
+Epoch 24/100 | Train (L1): 0.0834 | Val (L1): 0.0974
+Epoch 25/100 | Train (L1): 0.0854 | Val (L1): 0.0936
+Epoch 26/100 | Train (L1): 0.0850 | Val (L1): 0.0888
+Epoch 27/100 | Train (L1): 0.0847 | Val (L1): 0.0933
+Epoch 28/100 | Train (L1): 0.0827 | Val (L1): 0.0913
+Epoch 29/100 | Train (L1): 0.0821 | Val (L1): 0.0905
+Epoch 30/100 | Train (L1): 0.0825 | Val (L1): 0.0901
+Epoch 31/100 | Train (L1): 0.0782 | Val (L1): 0.0912
+Epoch 32/100 | Train (L1): 0.0785 | Val (L1): 0.0906
+Epoch 33/100 | Train (L1): 0.0783 | Val (L1): 0.0915
+Epoch 34/100 | Train (L1): 0.0781 | Val (L1): 0.0904
+Epoch 35/100 | Train (L1): 0.0767 | Val (L1): 0.0902
+Epoch 36/100 | Train (L1): 0.0760 | Val (L1): 0.0910
+Early stopping triggered.
+
+--- 1-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 540.90 | MAE: 392.76 | WAPE: 1.40%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000295 seconds
+Training Latency  : 23.9981 seconds
+Model Disk Size   : 0.7946 MB
+Graph saved successfully to direct_lstm_hour_ahead_forecast.png
+
+  [Trial 2 Success] -> RMSE: 540.90 | MAE: 392.76 | WAPE: 1.40%
+
+[Trial 3/5] Executing ISO/1hr_lstm.py...
+
+--- Starting ISO 1-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3123 | Val (L1): 0.1363
+Epoch 02/100 | Train (L1): 0.1305 | Val (L1): 0.1220
+Epoch 03/100 | Train (L1): 0.1184 | Val (L1): 0.1060
+Epoch 04/100 | Train (L1): 0.1121 | Val (L1): 0.1043
+Epoch 05/100 | Train (L1): 0.1068 | Val (L1): 0.0986
+Epoch 06/100 | Train (L1): 0.1045 | Val (L1): 0.0950
+Epoch 07/100 | Train (L1): 0.1008 | Val (L1): 0.0932
+Epoch 08/100 | Train (L1): 0.0996 | Val (L1): 0.0993
+Epoch 09/100 | Train (L1): 0.1003 | Val (L1): 0.0933
+Epoch 10/100 | Train (L1): 0.0981 | Val (L1): 0.0921
+Epoch 11/100 | Train (L1): 0.0976 | Val (L1): 0.0956
+Epoch 12/100 | Train (L1): 0.0965 | Val (L1): 0.0955
+Epoch 13/100 | Train (L1): 0.0956 | Val (L1): 0.0953
+Epoch 14/100 | Train (L1): 0.0943 | Val (L1): 0.0923
+Epoch 15/100 | Train (L1): 0.0888 | Val (L1): 0.0925
+Epoch 16/100 | Train (L1): 0.0866 | Val (L1): 0.0910
+Epoch 17/100 | Train (L1): 0.0874 | Val (L1): 0.0947
+Epoch 18/100 | Train (L1): 0.0881 | Val (L1): 0.0937
+Epoch 19/100 | Train (L1): 0.0871 | Val (L1): 0.0914
+Epoch 20/100 | Train (L1): 0.0860 | Val (L1): 0.0940
+Epoch 21/100 | Train (L1): 0.0837 | Val (L1): 0.0917
+Epoch 22/100 | Train (L1): 0.0838 | Val (L1): 0.0890
+Epoch 23/100 | Train (L1): 0.0827 | Val (L1): 0.0901
+Epoch 24/100 | Train (L1): 0.0827 | Val (L1): 0.0906
+Epoch 25/100 | Train (L1): 0.0818 | Val (L1): 0.0926
+Epoch 26/100 | Train (L1): 0.0810 | Val (L1): 0.0938
+Epoch 27/100 | Train (L1): 0.0802 | Val (L1): 0.0901
+Epoch 28/100 | Train (L1): 0.0791 | Val (L1): 0.0902
+Epoch 29/100 | Train (L1): 0.0787 | Val (L1): 0.0915
+Epoch 30/100 | Train (L1): 0.0787 | Val (L1): 0.0908
+Epoch 31/100 | Train (L1): 0.0777 | Val (L1): 0.0902
+Epoch 32/100 | Train (L1): 0.0781 | Val (L1): 0.0905
+Early stopping triggered.
+
+--- 1-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 535.63 | MAE: 399.93 | WAPE: 1.42%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000282 seconds
+Training Latency  : 19.3483 seconds
+Model Disk Size   : 0.7946 MB
+Graph saved successfully to direct_lstm_hour_ahead_forecast.png
+
+  [Trial 3 Success] -> RMSE: 535.63 | MAE: 399.93 | WAPE: 1.42%
+
+[Trial 4/5] Executing ISO/1hr_lstm.py...
+
+--- Starting ISO 1-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3242 | Val (L1): 0.1347
+Epoch 02/100 | Train (L1): 0.1396 | Val (L1): 0.1173
+Epoch 03/100 | Train (L1): 0.1198 | Val (L1): 0.1023
+Epoch 04/100 | Train (L1): 0.1112 | Val (L1): 0.1028
+Epoch 05/100 | Train (L1): 0.1067 | Val (L1): 0.1045
+Epoch 06/100 | Train (L1): 0.1055 | Val (L1): 0.0984
+Epoch 07/100 | Train (L1): 0.1021 | Val (L1): 0.1025
+Epoch 08/100 | Train (L1): 0.1003 | Val (L1): 0.0976
+Epoch 09/100 | Train (L1): 0.0986 | Val (L1): 0.1005
+Epoch 10/100 | Train (L1): 0.0979 | Val (L1): 0.0953
+Epoch 11/100 | Train (L1): 0.0989 | Val (L1): 0.0968
+Epoch 12/100 | Train (L1): 0.0954 | Val (L1): 0.0950
+Epoch 13/100 | Train (L1): 0.0925 | Val (L1): 0.0957
+Epoch 14/100 | Train (L1): 0.0927 | Val (L1): 0.0934
+Epoch 15/100 | Train (L1): 0.0925 | Val (L1): 0.0918
+Epoch 16/100 | Train (L1): 0.0924 | Val (L1): 0.0967
+Epoch 17/100 | Train (L1): 0.0923 | Val (L1): 0.0970
+Epoch 18/100 | Train (L1): 0.0917 | Val (L1): 0.0991
+Epoch 19/100 | Train (L1): 0.0886 | Val (L1): 0.0945
+Epoch 20/100 | Train (L1): 0.0850 | Val (L1): 0.0944
+Epoch 21/100 | Train (L1): 0.0849 | Val (L1): 0.0971
+Epoch 22/100 | Train (L1): 0.0835 | Val (L1): 0.0937
+Epoch 23/100 | Train (L1): 0.0829 | Val (L1): 0.0935
+Epoch 24/100 | Train (L1): 0.0802 | Val (L1): 0.0960
+Epoch 25/100 | Train (L1): 0.0815 | Val (L1): 0.0954
+Early stopping triggered.
+
+--- 1-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 582.98 | MAE: 429.86 | WAPE: 1.53%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000284 seconds
+Training Latency  : 18.8942 seconds
+Model Disk Size   : 0.7946 MB
+Graph saved successfully to direct_lstm_hour_ahead_forecast.png
+
+  [Trial 4 Success] -> RMSE: 582.98 | MAE: 429.86 | WAPE: 1.53%
+
+[Trial 5/5] Executing ISO/1hr_lstm.py...
+
+--- Starting ISO 1-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (5616, 24, 17) | X_train_fut: (5616, 1, 12) | Y_train: (5616, 1)
+Epoch 01/100 | Train (L1): 0.3093 | Val (L1): 0.1379
+Epoch 02/100 | Train (L1): 0.1315 | Val (L1): 0.1104
+Epoch 03/100 | Train (L1): 0.1140 | Val (L1): 0.1076
+Epoch 04/100 | Train (L1): 0.1136 | Val (L1): 0.1042
+Epoch 05/100 | Train (L1): 0.1084 | Val (L1): 0.1008
+Epoch 06/100 | Train (L1): 0.1053 | Val (L1): 0.0981
+Epoch 07/100 | Train (L1): 0.1040 | Val (L1): 0.1051
+Epoch 08/100 | Train (L1): 0.1018 | Val (L1): 0.0975
+Epoch 09/100 | Train (L1): 0.1009 | Val (L1): 0.0952
+Epoch 10/100 | Train (L1): 0.0998 | Val (L1): 0.1005
+Epoch 11/100 | Train (L1): 0.0961 | Val (L1): 0.0973
+Epoch 12/100 | Train (L1): 0.0962 | Val (L1): 0.0983
+Epoch 13/100 | Train (L1): 0.0956 | Val (L1): 0.1052
+Epoch 14/100 | Train (L1): 0.0911 | Val (L1): 0.0946
+Epoch 15/100 | Train (L1): 0.0892 | Val (L1): 0.0947
+Epoch 16/100 | Train (L1): 0.0903 | Val (L1): 0.0944
+Epoch 17/100 | Train (L1): 0.0893 | Val (L1): 0.0942
+Epoch 18/100 | Train (L1): 0.0884 | Val (L1): 0.0929
+Epoch 19/100 | Train (L1): 0.0876 | Val (L1): 0.0927
+Epoch 20/100 | Train (L1): 0.0870 | Val (L1): 0.0913
+Epoch 21/100 | Train (L1): 0.0863 | Val (L1): 0.0936
+Epoch 22/100 | Train (L1): 0.0871 | Val (L1): 0.0935
+Epoch 23/100 | Train (L1): 0.0852 | Val (L1): 0.0911
+Epoch 24/100 | Train (L1): 0.0847 | Val (L1): 0.0918
+Epoch 25/100 | Train (L1): 0.0853 | Val (L1): 0.0928
+Epoch 26/100 | Train (L1): 0.0858 | Val (L1): 0.0944
+Epoch 27/100 | Train (L1): 0.0842 | Val (L1): 0.0968
+Epoch 28/100 | Train (L1): 0.0814 | Val (L1): 0.0933
+Epoch 29/100 | Train (L1): 0.0803 | Val (L1): 0.0925
+Epoch 30/100 | Train (L1): 0.0801 | Val (L1): 0.0906
+Epoch 31/100 | Train (L1): 0.0801 | Val (L1): 0.0921
+Epoch 32/100 | Train (L1): 0.0796 | Val (L1): 0.0935
+Epoch 33/100 | Train (L1): 0.0795 | Val (L1): 0.0915
+Epoch 34/100 | Train (L1): 0.0788 | Val (L1): 0.0923
+Epoch 35/100 | Train (L1): 0.0767 | Val (L1): 0.0911
+Epoch 36/100 | Train (L1): 0.0777 | Val (L1): 0.0916
+Epoch 37/100 | Train (L1): 0.0775 | Val (L1): 0.0918
+Epoch 38/100 | Train (L1): 0.0774 | Val (L1): 0.0923
+Epoch 39/100 | Train (L1): 0.0762 | Val (L1): 0.0922
+Epoch 40/100 | Train (L1): 0.0763 | Val (L1): 0.0912
+Early stopping triggered.
+
+--- 1-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 538.74 | MAE: 395.80 | WAPE: 1.41%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000286 seconds
+Training Latency  : 27.8247 seconds
+Model Disk Size   : 0.7946 MB
+Graph saved successfully to direct_lstm_hour_ahead_forecast.png
+
+  [Trial 5 Success] -> RMSE: 538.74 | MAE: 395.80 | WAPE: 1.41%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/1hr_lstm.py
+==================================================
+RMSE: 545.17 ± 19.43
+MAE:  401.56 ± 14.56
+WAPE: 1.43% ± 0.05%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 23.194 ± 3.541 seconds
+Model Disk Size: 0.795 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/1hr_lstm.py ---
+
+--- STARTING EVALUATION: ISO/24hr_mlr.py ---
+Timestamp: 2026-12-14 20:06:14
+
+--- Starting 1-Run Evaluation for ISO/24hr_mlr.py ---
+
+[Trial 1/1] Executing ISO/24hr_mlr.py...
+
+--- Starting ISO 24-Hour-Ahead MLR Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (4280, 3144) -> (4280, 24) | Test matrix: (1106, 3144)
+Training 24-Hour MLR (Ridge Regression)...
+
+--- 24-Hour-Ahead MLR Metrics (MW) ---
+RMSE: 1310.85 | MAE: 988.24 | WAPE: 3.51%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000485 seconds
+Training Latency  : 82.6669 seconds
+Model Disk Size   : 0.2886 MB
+Graph saved successfully to mlr_24hr_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1310.85 | MAE: 988.24 | WAPE: 3.51%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_mlr.py
+==================================================
+RMSE: 1310.85 ± 0.00
+MAE:  988.24 ± 0.00
+WAPE: 3.51% ± 0.00%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 82.667 ± 0.000 seconds
+Model Disk Size: 0.289 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_mlr.py ---
+
+--- STARTING EVALUATION: ISO/24hr_rf.py ---
+Timestamp: 2026-12-14 20:07:45
+
+--- Starting 1-Run Evaluation for ISO/24hr_rf.py ---
+
+[Trial 1/1] Executing ISO/24hr_rf.py...
+
+--- Starting ISO 24-Hour-Ahead Random Forest Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (4280, 3144) -> (4280, 24) | Test matrix: (1106, 3144)
+Training 24-Hour Random Forest...
+
+--- 24-Hour-Ahead Random Forest Metrics (MW) ---
+RMSE: 1308.38 | MAE: 938.18 | WAPE: 3.33%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.638210 seconds
+Training Latency  : 379.5360 seconds
+Model Disk Size   : 90.6502 MB
+Graph saved successfully to rf_specialized_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1308.38 | MAE: 938.18 | WAPE: 3.33%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_rf.py
+==================================================
+RMSE: 1308.38 ± 0.00
+MAE:  938.18 ± 0.00
+WAPE: 3.33% ± 0.00%
+Inference Latency: 0.638 ± 0.000 seconds
+Training Latency: 379.536 ± 0.000 seconds
+Model Disk Size: 90.650 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_rf.py ---
+
+--- STARTING EVALUATION: ISO/24hr_xgboost.py ---
+Timestamp: 2026-12-14 20:14:21
+
+--- Starting 1-Run Evaluation for ISO/24hr_xgboost.py ---
+
+[Trial 1/1] Executing ISO/24hr_xgboost.py...
+
+--- Starting ISO 24-Hour-Ahead XGBoost Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (4280, 3144) -> (4280, 24) | Test matrix: (1106, 3144)
+Training 24-Hour XGBoost...
+
+--- 24-Hour-Ahead XGBoost Metrics (MW) ---
+RMSE: 1246.98 | MAE: 890.75 | WAPE: 3.16%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.007816 seconds
+Training Latency  : 269.8729 seconds
+Model Disk Size   : 5.3418 MB
+Graph saved successfully to xgboost_specialized_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1246.98 | MAE: 890.75 | WAPE: 3.16%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_xgboost.py
+==================================================
+RMSE: 1246.98 ± 0.00
+MAE:  890.75 ± 0.00
+WAPE: 3.16% ± 0.00%
+Inference Latency: 0.008 ± 0.000 seconds
+Training Latency: 269.873 ± 0.000 seconds
+Model Disk Size: 5.342 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_xgboost.py ---
+
+--- STARTING EVALUATION: ISO/24hr_lgbm.py ---
+Timestamp: 2026-12-14 20:19:02
+
+--- Starting 1-Run Evaluation for ISO/24hr_lgbm.py ---
+
+[Trial 1/1] Executing ISO/24hr_lgbm.py...
+
+--- Starting ISO 24-Hour-Ahead LightGBM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Train matrix: (4280, 3144) -> (4280, 24) | Test matrix: (1106, 3144)
+Training 24-Hour LightGBM...
+
+--- 24-Hour-Ahead LightGBM Metrics (MW) ---
+RMSE: 1168.20 | MAE: 840.64 | WAPE: 2.98%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.015249 seconds
+Training Latency  : 158.4355 seconds
+Model Disk Size   : 7.1003 MB
+Graph saved successfully to lgbm_specialized_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1168.20 | MAE: 840.64 | WAPE: 2.98%
+
+==================================================
+FINAL STATISTICAL SUMMARY (1 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_lgbm.py
+==================================================
+RMSE: 1168.20 ± 0.00
+MAE:  840.64 ± 0.00
+WAPE: 2.98% ± 0.00%
+Inference Latency: 0.015 ± 0.000 seconds
+Training Latency: 158.435 ± 0.000 seconds
+Model Disk Size: 7.100 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_lgbm.py ---
+
+--- STARTING EVALUATION: ISO/24hr_tft.py ---
+Timestamp: 2026-12-14 20:21:52
+
+--- Starting 5-Run Evaluation for ISO/24hr_tft.py ---
+
+[Trial 1/5] Executing ISO/24hr_tft.py...
+
+--- Starting ISO 24-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.3661 | Val (L1): 0.2681
+Epoch 02/100 | Train (L1): 0.2466 | Val (L1): 0.2630
+Epoch 03/100 | Train (L1): 0.2139 | Val (L1): 0.1919
+Epoch 04/100 | Train (L1): 0.1863 | Val (L1): 0.2108
+Epoch 05/100 | Train (L1): 0.1724 | Val (L1): 0.1568
+Epoch 06/100 | Train (L1): 0.1597 | Val (L1): 0.1736
+Epoch 07/100 | Train (L1): 0.1574 | Val (L1): 0.1507
+Epoch 08/100 | Train (L1): 0.1460 | Val (L1): 0.1603
+Epoch 09/100 | Train (L1): 0.1477 | Val (L1): 0.1453
+Epoch 10/100 | Train (L1): 0.1374 | Val (L1): 0.1453
+Epoch 11/100 | Train (L1): 0.1283 | Val (L1): 0.1416
+Epoch 12/100 | Train (L1): 0.1279 | Val (L1): 0.1450
+Epoch 13/100 | Train (L1): 0.1310 | Val (L1): 0.1564
+Epoch 14/100 | Train (L1): 0.1213 | Val (L1): 0.1488
+Epoch 15/100 | Train (L1): 0.1378 | Val (L1): 0.1509
+Epoch 16/100 | Train (L1): 0.1126 | Val (L1): 0.1381
+Epoch 17/100 | Train (L1): 0.1069 | Val (L1): 0.1414
+Epoch 18/100 | Train (L1): 0.1066 | Val (L1): 0.1394
+Epoch 19/100 | Train (L1): 0.1047 | Val (L1): 0.1402
+Epoch 20/100 | Train (L1): 0.1012 | Val (L1): 0.1362
+Epoch 21/100 | Train (L1): 0.1006 | Val (L1): 0.1407
+Epoch 22/100 | Train (L1): 0.1002 | Val (L1): 0.1432
+Epoch 23/100 | Train (L1): 0.0985 | Val (L1): 0.1453
+Epoch 24/100 | Train (L1): 0.0971 | Val (L1): 0.1368
+Epoch 25/100 | Train (L1): 0.0931 | Val (L1): 0.1426
+Epoch 26/100 | Train (L1): 0.0912 | Val (L1): 0.1457
+Epoch 27/100 | Train (L1): 0.0905 | Val (L1): 0.1424
+Epoch 28/100 | Train (L1): 0.0903 | Val (L1): 0.1418
+Epoch 29/100 | Train (L1): 0.0878 | Val (L1): 0.1403
+Epoch 30/100 | Train (L1): 0.0870 | Val (L1): 0.1417
+Early stopping triggered.
+
+--- 24-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1062.19 | MAE: 793.33 | WAPE: 2.82%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001051 seconds
+Training Latency  : 49.5441 seconds
+Model Disk Size   : 11.2728 MB
+Graph saved successfully to tft_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1062.19 | MAE: 793.33 | WAPE: 2.82%
+
+[Trial 2/5] Executing ISO/24hr_tft.py...
+
+--- Starting ISO 24-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.3571 | Val (L1): 0.2578
+Epoch 02/100 | Train (L1): 0.2291 | Val (L1): 0.2955
+Epoch 03/100 | Train (L1): 0.2074 | Val (L1): 0.2149
+Epoch 04/100 | Train (L1): 0.1847 | Val (L1): 0.1858
+Epoch 05/100 | Train (L1): 0.1824 | Val (L1): 0.2131
+Epoch 06/100 | Train (L1): 0.1687 | Val (L1): 0.1596
+Epoch 07/100 | Train (L1): 0.1525 | Val (L1): 0.1820
+Epoch 08/100 | Train (L1): 0.1500 | Val (L1): 0.1558
+Epoch 09/100 | Train (L1): 0.1460 | Val (L1): 0.1538
+Epoch 10/100 | Train (L1): 0.1319 | Val (L1): 0.1479
+Epoch 11/100 | Train (L1): 0.1349 | Val (L1): 0.1524
+Epoch 12/100 | Train (L1): 0.1260 | Val (L1): 0.1468
+Epoch 13/100 | Train (L1): 0.1219 | Val (L1): 0.1408
+Epoch 14/100 | Train (L1): 0.1217 | Val (L1): 0.1552
+Epoch 15/100 | Train (L1): 0.1175 | Val (L1): 0.1442
+Epoch 16/100 | Train (L1): 0.1113 | Val (L1): 0.1401
+Epoch 17/100 | Train (L1): 0.1077 | Val (L1): 0.1471
+Epoch 18/100 | Train (L1): 0.1116 | Val (L1): 0.1719
+Epoch 19/100 | Train (L1): 0.1071 | Val (L1): 0.1392
+Epoch 20/100 | Train (L1): 0.1036 | Val (L1): 0.1450
+Epoch 21/100 | Train (L1): 0.0999 | Val (L1): 0.1432
+Epoch 22/100 | Train (L1): 0.1017 | Val (L1): 0.1371
+Epoch 23/100 | Train (L1): 0.0959 | Val (L1): 0.1436
+Epoch 24/100 | Train (L1): 0.0956 | Val (L1): 0.1429
+Epoch 25/100 | Train (L1): 0.0988 | Val (L1): 0.1526
+Epoch 26/100 | Train (L1): 0.0943 | Val (L1): 0.1503
+Epoch 27/100 | Train (L1): 0.0869 | Val (L1): 0.1439
+Epoch 28/100 | Train (L1): 0.0842 | Val (L1): 0.1437
+Epoch 29/100 | Train (L1): 0.0833 | Val (L1): 0.1461
+Epoch 30/100 | Train (L1): 0.0821 | Val (L1): 0.1447
+Epoch 31/100 | Train (L1): 0.0789 | Val (L1): 0.1433
+Epoch 32/100 | Train (L1): 0.0777 | Val (L1): 0.1460
+Early stopping triggered.
+
+--- 24-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1050.78 | MAE: 809.16 | WAPE: 2.87%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001233 seconds
+Training Latency  : 51.7721 seconds
+Model Disk Size   : 11.2728 MB
+Graph saved successfully to tft_forecast.png
+
+  [Trial 2 Success] -> RMSE: 1050.78 | MAE: 809.16 | WAPE: 2.87%
+
+[Trial 3/5] Executing ISO/24hr_tft.py...
+
+--- Starting ISO 24-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.3693 | Val (L1): 0.2342
+Epoch 02/100 | Train (L1): 0.2360 | Val (L1): 0.2046
+Epoch 03/100 | Train (L1): 0.2215 | Val (L1): 0.2192
+Epoch 04/100 | Train (L1): 0.1853 | Val (L1): 0.1919
+Epoch 05/100 | Train (L1): 0.1752 | Val (L1): 0.1799
+Epoch 06/100 | Train (L1): 0.1586 | Val (L1): 0.1683
+Epoch 07/100 | Train (L1): 0.1524 | Val (L1): 0.1535
+Epoch 08/100 | Train (L1): 0.1451 | Val (L1): 0.1730
+Epoch 09/100 | Train (L1): 0.1425 | Val (L1): 0.1577
+Epoch 10/100 | Train (L1): 0.1385 | Val (L1): 0.1413
+Epoch 11/100 | Train (L1): 0.1287 | Val (L1): 0.1386
+Epoch 12/100 | Train (L1): 0.1277 | Val (L1): 0.1435
+Epoch 13/100 | Train (L1): 0.1216 | Val (L1): 0.1413
+Epoch 14/100 | Train (L1): 0.1255 | Val (L1): 0.1798
+Epoch 15/100 | Train (L1): 0.1216 | Val (L1): 0.1333
+Epoch 16/100 | Train (L1): 0.1163 | Val (L1): 0.1464
+Epoch 17/100 | Train (L1): 0.1179 | Val (L1): 0.1388
+Epoch 18/100 | Train (L1): 0.1115 | Val (L1): 0.1496
+Epoch 19/100 | Train (L1): 0.1078 | Val (L1): 0.1445
+Epoch 20/100 | Train (L1): 0.0975 | Val (L1): 0.1476
+Epoch 21/100 | Train (L1): 0.0959 | Val (L1): 0.1392
+Epoch 22/100 | Train (L1): 0.0939 | Val (L1): 0.1390
+Epoch 23/100 | Train (L1): 0.0941 | Val (L1): 0.1527
+Epoch 24/100 | Train (L1): 0.0887 | Val (L1): 0.1376
+Epoch 25/100 | Train (L1): 0.0876 | Val (L1): 0.1419
+Early stopping triggered.
+
+--- 24-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1103.44 | MAE: 847.03 | WAPE: 3.01%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001063 seconds
+Training Latency  : 41.8110 seconds
+Model Disk Size   : 11.2728 MB
+Graph saved successfully to tft_forecast.png
+
+  [Trial 3 Success] -> RMSE: 1103.44 | MAE: 847.03 | WAPE: 3.01%
+
+[Trial 4/5] Executing ISO/24hr_tft.py...
+
+--- Starting ISO 24-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.3635 | Val (L1): 0.2444
+Epoch 02/100 | Train (L1): 0.2328 | Val (L1): 0.2138
+Epoch 03/100 | Train (L1): 0.2042 | Val (L1): 0.2373
+Epoch 04/100 | Train (L1): 0.1873 | Val (L1): 0.2221
+Epoch 05/100 | Train (L1): 0.1795 | Val (L1): 0.1869
+Epoch 06/100 | Train (L1): 0.1654 | Val (L1): 0.2414
+Epoch 07/100 | Train (L1): 0.1591 | Val (L1): 0.1808
+Epoch 08/100 | Train (L1): 0.1518 | Val (L1): 0.2223
+Epoch 09/100 | Train (L1): 0.1496 | Val (L1): 0.1777
+Epoch 10/100 | Train (L1): 0.1424 | Val (L1): 0.1742
+Epoch 11/100 | Train (L1): 0.1364 | Val (L1): 0.1825
+Epoch 12/100 | Train (L1): 0.1343 | Val (L1): 0.1770
+Epoch 13/100 | Train (L1): 0.1277 | Val (L1): 0.1485
+Epoch 14/100 | Train (L1): 0.1292 | Val (L1): 0.1432
+Epoch 15/100 | Train (L1): 0.1232 | Val (L1): 0.1458
+Epoch 16/100 | Train (L1): 0.1184 | Val (L1): 0.1399
+Epoch 17/100 | Train (L1): 0.1270 | Val (L1): 0.1484
+Epoch 18/100 | Train (L1): 0.1150 | Val (L1): 0.1567
+Epoch 19/100 | Train (L1): 0.1079 | Val (L1): 0.1461
+Epoch 20/100 | Train (L1): 0.1078 | Val (L1): 0.1555
+Epoch 21/100 | Train (L1): 0.1005 | Val (L1): 0.1546
+Epoch 22/100 | Train (L1): 0.0963 | Val (L1): 0.1472
+Epoch 23/100 | Train (L1): 0.0939 | Val (L1): 0.1442
+Epoch 24/100 | Train (L1): 0.0930 | Val (L1): 0.1479
+Epoch 25/100 | Train (L1): 0.0896 | Val (L1): 0.1427
+Epoch 26/100 | Train (L1): 0.0888 | Val (L1): 0.1450
+Early stopping triggered.
+
+--- 24-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1194.51 | MAE: 910.74 | WAPE: 3.23%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001010 seconds
+Training Latency  : 43.5531 seconds
+Model Disk Size   : 11.2728 MB
+Graph saved successfully to tft_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1194.51 | MAE: 910.74 | WAPE: 3.23%
+
+[Trial 5/5] Executing ISO/24hr_tft.py...
+
+--- Starting ISO 24-Hour-Ahead Grid Transformer Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.3561 | Val (L1): 0.2297
+Epoch 02/100 | Train (L1): 0.2388 | Val (L1): 0.2195
+Epoch 03/100 | Train (L1): 0.2086 | Val (L1): 0.2055
+Epoch 04/100 | Train (L1): 0.1862 | Val (L1): 0.1844
+Epoch 05/100 | Train (L1): 0.1697 | Val (L1): 0.2268
+Epoch 06/100 | Train (L1): 0.1638 | Val (L1): 0.1860
+Epoch 07/100 | Train (L1): 0.1627 | Val (L1): 0.1692
+Epoch 08/100 | Train (L1): 0.1498 | Val (L1): 0.1542
+Epoch 09/100 | Train (L1): 0.1420 | Val (L1): 0.1596
+Epoch 10/100 | Train (L1): 0.1389 | Val (L1): 0.1506
+Epoch 11/100 | Train (L1): 0.1398 | Val (L1): 0.1556
+Epoch 12/100 | Train (L1): 0.1272 | Val (L1): 0.1459
+Epoch 13/100 | Train (L1): 0.1283 | Val (L1): 0.1516
+Epoch 14/100 | Train (L1): 0.1237 | Val (L1): 0.1397
+Epoch 15/100 | Train (L1): 0.1195 | Val (L1): 0.1474
+Epoch 16/100 | Train (L1): 0.1158 | Val (L1): 0.1564
+Epoch 17/100 | Train (L1): 0.1109 | Val (L1): 0.1421
+Epoch 18/100 | Train (L1): 0.1084 | Val (L1): 0.1438
+Epoch 19/100 | Train (L1): 0.1010 | Val (L1): 0.1431
+Epoch 20/100 | Train (L1): 0.0981 | Val (L1): 0.1451
+Epoch 21/100 | Train (L1): 0.0980 | Val (L1): 0.1439
+Epoch 22/100 | Train (L1): 0.0943 | Val (L1): 0.1463
+Epoch 23/100 | Train (L1): 0.0910 | Val (L1): 0.1451
+Epoch 24/100 | Train (L1): 0.0902 | Val (L1): 0.1433
+Early stopping triggered.
+
+--- 24-Hour-Ahead Grid Transformer Metrics (MW) ---
+RMSE: 1045.69 | MAE: 791.38 | WAPE: 2.81%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.001138 seconds
+Training Latency  : 36.6760 seconds
+Model Disk Size   : 11.2728 MB
+Graph saved successfully to tft_forecast.png
+
+  [Trial 5 Success] -> RMSE: 1045.69 | MAE: 791.38 | WAPE: 2.81%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_tft.py
+==================================================
+RMSE: 1091.32 ± 55.44
+MAE:  830.33 ± 44.90
+WAPE: 2.95% ± 0.16%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 44.671 ± 5.432 seconds
+Model Disk Size: 11.273 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_tft.py ---
+
+--- STARTING EVALUATION: ISO/24hr_seq2seq.py ---
+Timestamp: 2026-12-14 20:26:20
+
+--- Starting 5-Run Evaluation for ISO/24hr_seq2seq.py ---
+
+[Trial 1/5] Executing ISO/24hr_seq2seq.py...
+
+--- Starting ISO 24-Hour-Ahead Seq2Seq Pipeline (24h Horizon, 168h Lookback) ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.5053 | Val (L1): 0.3184
+Epoch 02/100 | Train (L1): 0.2337 | Val (L1): 0.2159
+Epoch 03/100 | Train (L1): 0.1700 | Val (L1): 0.2096
+Epoch 04/100 | Train (L1): 0.1522 | Val (L1): 0.1853
+Epoch 05/100 | Train (L1): 0.1429 | Val (L1): 0.1792
+Epoch 06/100 | Train (L1): 0.1337 | Val (L1): 0.1936
+Epoch 07/100 | Train (L1): 0.1273 | Val (L1): 0.1978
+Epoch 08/100 | Train (L1): 0.1240 | Val (L1): 0.1794
+Epoch 09/100 | Train (L1): 0.1205 | Val (L1): 0.1774
+Epoch 10/100 | Train (L1): 0.1188 | Val (L1): 0.1789
+Epoch 11/100 | Train (L1): 0.1147 | Val (L1): 0.1947
+Epoch 12/100 | Train (L1): 0.1127 | Val (L1): 0.1688
+Epoch 13/100 | Train (L1): 0.1102 | Val (L1): 0.1747
+Epoch 14/100 | Train (L1): 0.1071 | Val (L1): 0.1696
+Epoch 15/100 | Train (L1): 0.1046 | Val (L1): 0.1787
+Epoch 16/100 | Train (L1): 0.1038 | Val (L1): 0.1757
+Epoch 17/100 | Train (L1): 0.0986 | Val (L1): 0.1783
+Epoch 18/100 | Train (L1): 0.0976 | Val (L1): 0.1715
+Epoch 19/100 | Train (L1): 0.0963 | Val (L1): 0.1643
+Epoch 20/100 | Train (L1): 0.0953 | Val (L1): 0.1701
+Epoch 21/100 | Train (L1): 0.0944 | Val (L1): 0.1677
+Epoch 22/100 | Train (L1): 0.0939 | Val (L1): 0.1745
+Epoch 23/100 | Train (L1): 0.0922 | Val (L1): 0.1676
+Epoch 24/100 | Train (L1): 0.0893 | Val (L1): 0.1733
+Epoch 25/100 | Train (L1): 0.0881 | Val (L1): 0.1742
+Epoch 26/100 | Train (L1): 0.0877 | Val (L1): 0.1734
+Epoch 27/100 | Train (L1): 0.0869 | Val (L1): 0.1729
+Epoch 28/100 | Train (L1): 0.0859 | Val (L1): 0.1718
+Epoch 29/100 | Train (L1): 0.0856 | Val (L1): 0.1750
+Early stopping triggered.
+
+--- 24-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 1245.40 | MAE: 920.46 | WAPE: 3.27%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.005749 seconds
+Training Latency  : 97.4922 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1245.40 | MAE: 920.46 | WAPE: 3.27%
+
+[Trial 2/5] Executing ISO/24hr_seq2seq.py...
+
+--- Starting ISO 24-Hour-Ahead Seq2Seq Pipeline (24h Horizon, 168h Lookback) ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.5015 | Val (L1): 0.3193
+Epoch 02/100 | Train (L1): 0.2300 | Val (L1): 0.2161
+Epoch 03/100 | Train (L1): 0.1718 | Val (L1): 0.2061
+Epoch 04/100 | Train (L1): 0.1528 | Val (L1): 0.1833
+Epoch 05/100 | Train (L1): 0.1435 | Val (L1): 0.1877
+Epoch 06/100 | Train (L1): 0.1358 | Val (L1): 0.1848
+Epoch 07/100 | Train (L1): 0.1306 | Val (L1): 0.1866
+Epoch 08/100 | Train (L1): 0.1296 | Val (L1): 0.1928
+Epoch 09/100 | Train (L1): 0.1225 | Val (L1): 0.1735
+Epoch 10/100 | Train (L1): 0.1195 | Val (L1): 0.1850
+Epoch 11/100 | Train (L1): 0.1187 | Val (L1): 0.1772
+Epoch 12/100 | Train (L1): 0.1157 | Val (L1): 0.1787
+Epoch 13/100 | Train (L1): 0.1146 | Val (L1): 0.1704
+Epoch 14/100 | Train (L1): 0.1143 | Val (L1): 0.1812
+Epoch 15/100 | Train (L1): 0.1131 | Val (L1): 0.1758
+Epoch 16/100 | Train (L1): 0.1105 | Val (L1): 0.1740
+Epoch 17/100 | Train (L1): 0.1090 | Val (L1): 0.1703
+Epoch 18/100 | Train (L1): 0.1080 | Val (L1): 0.1754
+Epoch 19/100 | Train (L1): 0.1073 | Val (L1): 0.1853
+Epoch 20/100 | Train (L1): 0.1051 | Val (L1): 0.1806
+Epoch 21/100 | Train (L1): 0.1041 | Val (L1): 0.1701
+Epoch 22/100 | Train (L1): 0.1027 | Val (L1): 0.1726
+Epoch 23/100 | Train (L1): 0.1017 | Val (L1): 0.1756
+Epoch 24/100 | Train (L1): 0.0995 | Val (L1): 0.1666
+Epoch 25/100 | Train (L1): 0.1005 | Val (L1): 0.1807
+Epoch 26/100 | Train (L1): 0.0977 | Val (L1): 0.1755
+Epoch 27/100 | Train (L1): 0.0963 | Val (L1): 0.1848
+Epoch 28/100 | Train (L1): 0.0951 | Val (L1): 0.1819
+Epoch 29/100 | Train (L1): 0.0923 | Val (L1): 0.1788
+Epoch 30/100 | Train (L1): 0.0917 | Val (L1): 0.1767
+Epoch 31/100 | Train (L1): 0.0905 | Val (L1): 0.1809
+Epoch 32/100 | Train (L1): 0.0905 | Val (L1): 0.1755
+Epoch 33/100 | Train (L1): 0.0887 | Val (L1): 0.1787
+Epoch 34/100 | Train (L1): 0.0882 | Val (L1): 0.1798
+Early stopping triggered.
+
+--- 24-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 1339.09 | MAE: 1034.64 | WAPE: 3.67%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.006149 seconds
+Training Latency  : 132.5073 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_forecast.png
+
+  [Trial 2 Success] -> RMSE: 1339.09 | MAE: 1034.64 | WAPE: 3.67%
+
+[Trial 3/5] Executing ISO/24hr_seq2seq.py...
+
+--- Starting ISO 24-Hour-Ahead Seq2Seq Pipeline (24h Horizon, 168h Lookback) ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.5136 | Val (L1): 0.3411
+Epoch 02/100 | Train (L1): 0.2482 | Val (L1): 0.2141
+Epoch 03/100 | Train (L1): 0.1713 | Val (L1): 0.2083
+Epoch 04/100 | Train (L1): 0.1530 | Val (L1): 0.1994
+Epoch 05/100 | Train (L1): 0.1445 | Val (L1): 0.1828
+Epoch 06/100 | Train (L1): 0.1366 | Val (L1): 0.1807
+Epoch 07/100 | Train (L1): 0.1325 | Val (L1): 0.1810
+Epoch 08/100 | Train (L1): 0.1272 | Val (L1): 0.1905
+Epoch 09/100 | Train (L1): 0.1233 | Val (L1): 0.1939
+Epoch 10/100 | Train (L1): 0.1219 | Val (L1): 0.1687
+Epoch 11/100 | Train (L1): 0.1197 | Val (L1): 0.1649
+Epoch 12/100 | Train (L1): 0.1161 | Val (L1): 0.1740
+Epoch 13/100 | Train (L1): 0.1129 | Val (L1): 0.1643
+Epoch 14/100 | Train (L1): 0.1113 | Val (L1): 0.1668
+Epoch 15/100 | Train (L1): 0.1082 | Val (L1): 0.1915
+Epoch 16/100 | Train (L1): 0.1062 | Val (L1): 0.1650
+Epoch 17/100 | Train (L1): 0.1040 | Val (L1): 0.1834
+Epoch 18/100 | Train (L1): 0.1006 | Val (L1): 0.1730
+Epoch 19/100 | Train (L1): 0.0993 | Val (L1): 0.1766
+Epoch 20/100 | Train (L1): 0.0977 | Val (L1): 0.1878
+Epoch 21/100 | Train (L1): 0.0962 | Val (L1): 0.1719
+Epoch 22/100 | Train (L1): 0.0945 | Val (L1): 0.1750
+Epoch 23/100 | Train (L1): 0.0932 | Val (L1): 0.1698
+Early stopping triggered.
+
+--- 24-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 1399.10 | MAE: 1057.56 | WAPE: 3.76%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.006167 seconds
+Training Latency  : 85.6189 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_forecast.png
+
+  [Trial 3 Success] -> RMSE: 1399.10 | MAE: 1057.56 | WAPE: 3.76%
+
+[Trial 4/5] Executing ISO/24hr_seq2seq.py...
+
+--- Starting ISO 24-Hour-Ahead Seq2Seq Pipeline (24h Horizon, 168h Lookback) ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.5185 | Val (L1): 0.3294
+Epoch 02/100 | Train (L1): 0.2481 | Val (L1): 0.2137
+Epoch 03/100 | Train (L1): 0.1748 | Val (L1): 0.2111
+Epoch 04/100 | Train (L1): 0.1547 | Val (L1): 0.1813
+Epoch 05/100 | Train (L1): 0.1422 | Val (L1): 0.2046
+Epoch 06/100 | Train (L1): 0.1350 | Val (L1): 0.1764
+Epoch 07/100 | Train (L1): 0.1320 | Val (L1): 0.1838
+Epoch 08/100 | Train (L1): 0.1249 | Val (L1): 0.1716
+Epoch 09/100 | Train (L1): 0.1216 | Val (L1): 0.1782
+Epoch 10/100 | Train (L1): 0.1185 | Val (L1): 0.1709
+Epoch 11/100 | Train (L1): 0.1158 | Val (L1): 0.1667
+Epoch 12/100 | Train (L1): 0.1135 | Val (L1): 0.1641
+Epoch 13/100 | Train (L1): 0.1122 | Val (L1): 0.1747
+Epoch 14/100 | Train (L1): 0.1109 | Val (L1): 0.1675
+Epoch 15/100 | Train (L1): 0.1065 | Val (L1): 0.1764
+Epoch 16/100 | Train (L1): 0.1048 | Val (L1): 0.1600
+Epoch 17/100 | Train (L1): 0.1057 | Val (L1): 0.1554
+Epoch 18/100 | Train (L1): 0.1038 | Val (L1): 0.1908
+Epoch 19/100 | Train (L1): 0.1000 | Val (L1): 0.1631
+Epoch 20/100 | Train (L1): 0.0976 | Val (L1): 0.1601
+Epoch 21/100 | Train (L1): 0.0976 | Val (L1): 0.1692
+Epoch 22/100 | Train (L1): 0.0933 | Val (L1): 0.1675
+Epoch 23/100 | Train (L1): 0.0927 | Val (L1): 0.1611
+Epoch 24/100 | Train (L1): 0.0912 | Val (L1): 0.1574
+Epoch 25/100 | Train (L1): 0.0906 | Val (L1): 0.1634
+Epoch 26/100 | Train (L1): 0.0885 | Val (L1): 0.1641
+Epoch 27/100 | Train (L1): 0.0885 | Val (L1): 0.1606
+Early stopping triggered.
+
+--- 24-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 1361.08 | MAE: 1031.98 | WAPE: 3.66%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.005928 seconds
+Training Latency  : 101.9925 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1361.08 | MAE: 1031.98 | WAPE: 3.66%
+
+[Trial 5/5] Executing ISO/24hr_seq2seq.py...
+
+--- Starting ISO 24-Hour-Ahead Seq2Seq Pipeline (24h Horizon, 168h Lookback) ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.5179 | Val (L1): 0.3421
+Epoch 02/100 | Train (L1): 0.2454 | Val (L1): 0.2201
+Epoch 03/100 | Train (L1): 0.1720 | Val (L1): 0.2221
+Epoch 04/100 | Train (L1): 0.1571 | Val (L1): 0.1818
+Epoch 05/100 | Train (L1): 0.1439 | Val (L1): 0.2039
+Epoch 06/100 | Train (L1): 0.1356 | Val (L1): 0.1792
+Epoch 07/100 | Train (L1): 0.1298 | Val (L1): 0.1785
+Epoch 08/100 | Train (L1): 0.1276 | Val (L1): 0.1928
+Epoch 09/100 | Train (L1): 0.1231 | Val (L1): 0.1819
+Epoch 10/100 | Train (L1): 0.1194 | Val (L1): 0.1916
+Epoch 11/100 | Train (L1): 0.1161 | Val (L1): 0.1722
+Epoch 12/100 | Train (L1): 0.1139 | Val (L1): 0.1669
+Epoch 13/100 | Train (L1): 0.1121 | Val (L1): 0.1928
+Epoch 14/100 | Train (L1): 0.1106 | Val (L1): 0.1829
+Epoch 15/100 | Train (L1): 0.1082 | Val (L1): 0.1770
+Epoch 16/100 | Train (L1): 0.1048 | Val (L1): 0.1557
+Epoch 17/100 | Train (L1): 0.1032 | Val (L1): 0.1620
+Epoch 18/100 | Train (L1): 0.1017 | Val (L1): 0.1855
+Epoch 19/100 | Train (L1): 0.0998 | Val (L1): 0.1630
+Epoch 20/100 | Train (L1): 0.0986 | Val (L1): 0.1855
+Epoch 21/100 | Train (L1): 0.0939 | Val (L1): 0.1712
+Epoch 22/100 | Train (L1): 0.0925 | Val (L1): 0.1716
+Epoch 23/100 | Train (L1): 0.0911 | Val (L1): 0.1755
+Epoch 24/100 | Train (L1): 0.0906 | Val (L1): 0.1705
+Epoch 25/100 | Train (L1): 0.0886 | Val (L1): 0.1693
+Epoch 26/100 | Train (L1): 0.0879 | Val (L1): 0.1815
+Early stopping triggered.
+
+--- 24-Hour-Ahead Seq2Seq LSTM Metrics (MW) ---
+RMSE: 1249.22 | MAE: 924.02 | WAPE: 3.28%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.005947 seconds
+Training Latency  : 95.8361 seconds
+Model Disk Size   : 1.5786 MB
+Graph saved successfully to seq2seq_forecast.png
+
+  [Trial 5 Success] -> RMSE: 1249.22 | MAE: 924.02 | WAPE: 3.28%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_seq2seq.py
+==================================================
+RMSE: 1318.78 ± 61.44
+MAE:  993.73 ± 59.06
+WAPE: 3.53% ± 0.21%
+Inference Latency: 0.006 ± 0.000 seconds
+Training Latency: 102.689 ± 15.843 seconds
+Model Disk Size: 1.579 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_seq2seq.py ---
+
+--- STARTING EVALUATION: ISO/24hr_patchtst.py ---
+Timestamp: 2026-12-14 20:35:49
+
+--- Starting 5-Run Evaluation for ISO/24hr_patchtst.py ---
+
+[Trial 1/5] Executing ISO/24hr_patchtst.py...
+
+--- Starting ISO 24-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4098 | Val (L1): 0.2562
+Epoch 02/100 | Train (L1): 0.2660 | Val (L1): 0.2401
+Epoch 03/100 | Train (L1): 0.2457 | Val (L1): 0.2161
+Epoch 04/100 | Train (L1): 0.2294 | Val (L1): 0.2332
+Epoch 05/100 | Train (L1): 0.2143 | Val (L1): 0.2215
+Epoch 06/100 | Train (L1): 0.2061 | Val (L1): 0.2185
+Epoch 07/100 | Train (L1): 0.1990 | Val (L1): 0.2154
+Epoch 08/100 | Train (L1): 0.1931 | Val (L1): 0.2067
+Epoch 09/100 | Train (L1): 0.1867 | Val (L1): 0.2033
+Epoch 10/100 | Train (L1): 0.1785 | Val (L1): 0.2135
+Epoch 11/100 | Train (L1): 0.1712 | Val (L1): 0.2053
+Epoch 12/100 | Train (L1): 0.1651 | Val (L1): 0.1908
+Epoch 13/100 | Train (L1): 0.1607 | Val (L1): 0.1935
+Epoch 14/100 | Train (L1): 0.1575 | Val (L1): 0.2007
+Epoch 15/100 | Train (L1): 0.1540 | Val (L1): 0.1816
+Epoch 16/100 | Train (L1): 0.1508 | Val (L1): 0.1965
+Epoch 17/100 | Train (L1): 0.1488 | Val (L1): 0.2034
+Epoch 18/100 | Train (L1): 0.1484 | Val (L1): 0.1987
+Epoch 19/100 | Train (L1): 0.1411 | Val (L1): 0.2052
+Epoch 20/100 | Train (L1): 0.1269 | Val (L1): 0.1799
+Epoch 21/100 | Train (L1): 0.1218 | Val (L1): 0.1836
+Epoch 22/100 | Train (L1): 0.1188 | Val (L1): 0.1812
+Epoch 23/100 | Train (L1): 0.1182 | Val (L1): 0.1810
+Epoch 24/100 | Train (L1): 0.1156 | Val (L1): 0.1811
+Epoch 25/100 | Train (L1): 0.1065 | Val (L1): 0.1781
+Epoch 26/100 | Train (L1): 0.1048 | Val (L1): 0.1771
+Epoch 27/100 | Train (L1): 0.1049 | Val (L1): 0.1801
+Epoch 28/100 | Train (L1): 0.1029 | Val (L1): 0.1776
+Epoch 29/100 | Train (L1): 0.1010 | Val (L1): 0.1784
+Epoch 30/100 | Train (L1): 0.1006 | Val (L1): 0.1786
+Epoch 31/100 | Train (L1): 0.0959 | Val (L1): 0.1760
+Epoch 32/100 | Train (L1): 0.0952 | Val (L1): 0.1728
+Epoch 33/100 | Train (L1): 0.0941 | Val (L1): 0.1739
+Epoch 34/100 | Train (L1): 0.0938 | Val (L1): 0.1742
+Epoch 35/100 | Train (L1): 0.0932 | Val (L1): 0.1766
+Epoch 36/100 | Train (L1): 0.0927 | Val (L1): 0.1740
+Epoch 37/100 | Train (L1): 0.0904 | Val (L1): 0.1742
+Epoch 38/100 | Train (L1): 0.0893 | Val (L1): 0.1730
+Epoch 39/100 | Train (L1): 0.0886 | Val (L1): 0.1733
+Epoch 40/100 | Train (L1): 0.0885 | Val (L1): 0.1737
+Epoch 41/100 | Train (L1): 0.0868 | Val (L1): 0.1732
+Epoch 42/100 | Train (L1): 0.0870 | Val (L1): 0.1739
+Early stopping triggered.
+
+--- 24-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 1478.60 | MAE: 1133.65 | WAPE: 4.03%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000397 seconds
+Training Latency  : 34.0218 seconds
+Model Disk Size   : 2.8151 MB
+Graph saved successfully to patchtst_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1478.60 | MAE: 1133.65 | WAPE: 4.03%
+
+[Trial 2/5] Executing ISO/24hr_patchtst.py...
+
+--- Starting ISO 24-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4252 | Val (L1): 0.2720
+Epoch 02/100 | Train (L1): 0.2719 | Val (L1): 0.2495
+Epoch 03/100 | Train (L1): 0.2446 | Val (L1): 0.2302
+Epoch 04/100 | Train (L1): 0.2291 | Val (L1): 0.2215
+Epoch 05/100 | Train (L1): 0.2171 | Val (L1): 0.2212
+Epoch 06/100 | Train (L1): 0.2075 | Val (L1): 0.2227
+Epoch 07/100 | Train (L1): 0.1950 | Val (L1): 0.2093
+Epoch 08/100 | Train (L1): 0.1887 | Val (L1): 0.2002
+Epoch 09/100 | Train (L1): 0.1854 | Val (L1): 0.2034
+Epoch 10/100 | Train (L1): 0.1723 | Val (L1): 0.2012
+Epoch 11/100 | Train (L1): 0.1666 | Val (L1): 0.1933
+Epoch 12/100 | Train (L1): 0.1668 | Val (L1): 0.1973
+Epoch 13/100 | Train (L1): 0.1601 | Val (L1): 0.1904
+Epoch 14/100 | Train (L1): 0.1575 | Val (L1): 0.2025
+Epoch 15/100 | Train (L1): 0.1556 | Val (L1): 0.1903
+Epoch 16/100 | Train (L1): 0.1513 | Val (L1): 0.1973
+Epoch 17/100 | Train (L1): 0.1498 | Val (L1): 0.1864
+Epoch 18/100 | Train (L1): 0.1455 | Val (L1): 0.2039
+Epoch 19/100 | Train (L1): 0.1417 | Val (L1): 0.2015
+Epoch 20/100 | Train (L1): 0.1395 | Val (L1): 0.1939
+Epoch 21/100 | Train (L1): 0.1400 | Val (L1): 0.1939
+Epoch 22/100 | Train (L1): 0.1186 | Val (L1): 0.1844
+Epoch 23/100 | Train (L1): 0.1159 | Val (L1): 0.1861
+Epoch 24/100 | Train (L1): 0.1154 | Val (L1): 0.1878
+Epoch 25/100 | Train (L1): 0.1116 | Val (L1): 0.1833
+Epoch 26/100 | Train (L1): 0.1109 | Val (L1): 0.1830
+Epoch 27/100 | Train (L1): 0.1102 | Val (L1): 0.1819
+Epoch 28/100 | Train (L1): 0.1084 | Val (L1): 0.1830
+Epoch 29/100 | Train (L1): 0.1074 | Val (L1): 0.1833
+Epoch 30/100 | Train (L1): 0.1061 | Val (L1): 0.1838
+Epoch 31/100 | Train (L1): 0.1053 | Val (L1): 0.1856
+Epoch 32/100 | Train (L1): 0.0965 | Val (L1): 0.1798
+Epoch 33/100 | Train (L1): 0.0945 | Val (L1): 0.1804
+Epoch 34/100 | Train (L1): 0.0945 | Val (L1): 0.1815
+Epoch 35/100 | Train (L1): 0.0929 | Val (L1): 0.1825
+Epoch 36/100 | Train (L1): 0.0928 | Val (L1): 0.1806
+Epoch 37/100 | Train (L1): 0.0879 | Val (L1): 0.1788
+Epoch 38/100 | Train (L1): 0.0868 | Val (L1): 0.1785
+Epoch 39/100 | Train (L1): 0.0865 | Val (L1): 0.1787
+Epoch 40/100 | Train (L1): 0.0858 | Val (L1): 0.1790
+Epoch 41/100 | Train (L1): 0.0858 | Val (L1): 0.1777
+Epoch 42/100 | Train (L1): 0.0847 | Val (L1): 0.1796
+Epoch 43/100 | Train (L1): 0.0848 | Val (L1): 0.1778
+Epoch 44/100 | Train (L1): 0.0843 | Val (L1): 0.1794
+Epoch 45/100 | Train (L1): 0.0838 | Val (L1): 0.1790
+Epoch 46/100 | Train (L1): 0.0816 | Val (L1): 0.1775
+Epoch 47/100 | Train (L1): 0.0803 | Val (L1): 0.1778
+Epoch 48/100 | Train (L1): 0.0805 | Val (L1): 0.1773
+Epoch 49/100 | Train (L1): 0.0802 | Val (L1): 0.1773
+Epoch 50/100 | Train (L1): 0.0799 | Val (L1): 0.1783
+Epoch 51/100 | Train (L1): 0.0802 | Val (L1): 0.1783
+Epoch 52/100 | Train (L1): 0.0796 | Val (L1): 0.1777
+Epoch 53/100 | Train (L1): 0.0793 | Val (L1): 0.1782
+Epoch 54/100 | Train (L1): 0.0781 | Val (L1): 0.1781
+Epoch 55/100 | Train (L1): 0.0774 | Val (L1): 0.1777
+Epoch 56/100 | Train (L1): 0.0778 | Val (L1): 0.1775
+Epoch 57/100 | Train (L1): 0.0775 | Val (L1): 0.1780
+Epoch 58/100 | Train (L1): 0.0767 | Val (L1): 0.1775
+Epoch 59/100 | Train (L1): 0.0765 | Val (L1): 0.1771
+Epoch 60/100 | Train (L1): 0.0765 | Val (L1): 0.1766
+Epoch 61/100 | Train (L1): 0.0763 | Val (L1): 0.1778
+Epoch 62/100 | Train (L1): 0.0762 | Val (L1): 0.1776
+Epoch 63/100 | Train (L1): 0.0764 | Val (L1): 0.1780
+Epoch 64/100 | Train (L1): 0.0758 | Val (L1): 0.1777
+Epoch 65/100 | Train (L1): 0.0756 | Val (L1): 0.1771
+Epoch 66/100 | Train (L1): 0.0755 | Val (L1): 0.1775
+Epoch 67/100 | Train (L1): 0.0756 | Val (L1): 0.1774
+Epoch 68/100 | Train (L1): 0.0754 | Val (L1): 0.1770
+Epoch 69/100 | Train (L1): 0.0753 | Val (L1): 0.1772
+Epoch 70/100 | Train (L1): 0.0755 | Val (L1): 0.1770
+Early stopping triggered.
+
+--- 24-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 1569.30 | MAE: 1201.46 | WAPE: 4.27%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000405 seconds
+Training Latency  : 51.6229 seconds
+Model Disk Size   : 2.8151 MB
+Graph saved successfully to patchtst_forecast.png
+
+  [Trial 2 Success] -> RMSE: 1569.30 | MAE: 1201.46 | WAPE: 4.27%
+
+[Trial 3/5] Executing ISO/24hr_patchtst.py...
+
+--- Starting ISO 24-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4184 | Val (L1): 0.2602
+Epoch 02/100 | Train (L1): 0.2713 | Val (L1): 0.2840
+Epoch 03/100 | Train (L1): 0.2448 | Val (L1): 0.2344
+Epoch 04/100 | Train (L1): 0.2390 | Val (L1): 0.2151
+Epoch 05/100 | Train (L1): 0.2169 | Val (L1): 0.2143
+Epoch 06/100 | Train (L1): 0.2082 | Val (L1): 0.2018
+Epoch 07/100 | Train (L1): 0.2000 | Val (L1): 0.2126
+Epoch 08/100 | Train (L1): 0.1889 | Val (L1): 0.2097
+Epoch 09/100 | Train (L1): 0.1831 | Val (L1): 0.2200
+Epoch 10/100 | Train (L1): 0.1790 | Val (L1): 0.2051
+Epoch 11/100 | Train (L1): 0.1547 | Val (L1): 0.1885
+Epoch 12/100 | Train (L1): 0.1487 | Val (L1): 0.1875
+Epoch 13/100 | Train (L1): 0.1451 | Val (L1): 0.1863
+Epoch 14/100 | Train (L1): 0.1435 | Val (L1): 0.1970
+Epoch 15/100 | Train (L1): 0.1406 | Val (L1): 0.1839
+Epoch 16/100 | Train (L1): 0.1365 | Val (L1): 0.1858
+Epoch 17/100 | Train (L1): 0.1346 | Val (L1): 0.1918
+Epoch 18/100 | Train (L1): 0.1330 | Val (L1): 0.1862
+Epoch 19/100 | Train (L1): 0.1306 | Val (L1): 0.1875
+Epoch 20/100 | Train (L1): 0.1190 | Val (L1): 0.1811
+Epoch 21/100 | Train (L1): 0.1182 | Val (L1): 0.1849
+Epoch 22/100 | Train (L1): 0.1171 | Val (L1): 0.1807
+Epoch 23/100 | Train (L1): 0.1157 | Val (L1): 0.1832
+Epoch 24/100 | Train (L1): 0.1134 | Val (L1): 0.1840
+Epoch 25/100 | Train (L1): 0.1129 | Val (L1): 0.1852
+Epoch 26/100 | Train (L1): 0.1118 | Val (L1): 0.1879
+Epoch 27/100 | Train (L1): 0.1072 | Val (L1): 0.1817
+Epoch 28/100 | Train (L1): 0.1049 | Val (L1): 0.1811
+Epoch 29/100 | Train (L1): 0.1052 | Val (L1): 0.1776
+Epoch 30/100 | Train (L1): 0.1045 | Val (L1): 0.1815
+Epoch 31/100 | Train (L1): 0.1036 | Val (L1): 0.1794
+Epoch 32/100 | Train (L1): 0.1025 | Val (L1): 0.1784
+Epoch 33/100 | Train (L1): 0.1026 | Val (L1): 0.1801
+Epoch 34/100 | Train (L1): 0.0994 | Val (L1): 0.1789
+Epoch 35/100 | Train (L1): 0.0988 | Val (L1): 0.1794
+Epoch 36/100 | Train (L1): 0.0983 | Val (L1): 0.1793
+Epoch 37/100 | Train (L1): 0.0977 | Val (L1): 0.1783
+Epoch 38/100 | Train (L1): 0.0962 | Val (L1): 0.1797
+Epoch 39/100 | Train (L1): 0.0961 | Val (L1): 0.1792
+Early stopping triggered.
+
+--- 24-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 1552.06 | MAE: 1192.73 | WAPE: 4.24%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000427 seconds
+Training Latency  : 30.9840 seconds
+Model Disk Size   : 2.8151 MB
+Graph saved successfully to patchtst_forecast.png
+
+  [Trial 3 Success] -> RMSE: 1552.06 | MAE: 1192.73 | WAPE: 4.24%
+
+[Trial 4/5] Executing ISO/24hr_patchtst.py...
+
+--- Starting ISO 24-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4078 | Val (L1): 0.2653
+Epoch 02/100 | Train (L1): 0.2703 | Val (L1): 0.2505
+Epoch 03/100 | Train (L1): 0.2434 | Val (L1): 0.2327
+Epoch 04/100 | Train (L1): 0.2266 | Val (L1): 0.2163
+Epoch 05/100 | Train (L1): 0.2154 | Val (L1): 0.2224
+Epoch 06/100 | Train (L1): 0.2087 | Val (L1): 0.2254
+Epoch 07/100 | Train (L1): 0.2005 | Val (L1): 0.2140
+Epoch 08/100 | Train (L1): 0.1893 | Val (L1): 0.1919
+Epoch 09/100 | Train (L1): 0.1816 | Val (L1): 0.2030
+Epoch 10/100 | Train (L1): 0.1750 | Val (L1): 0.2131
+Epoch 11/100 | Train (L1): 0.1698 | Val (L1): 0.1896
+Epoch 12/100 | Train (L1): 0.1654 | Val (L1): 0.1988
+Epoch 13/100 | Train (L1): 0.1616 | Val (L1): 0.2089
+Epoch 14/100 | Train (L1): 0.1582 | Val (L1): 0.1921
+Epoch 15/100 | Train (L1): 0.1534 | Val (L1): 0.2038
+Epoch 16/100 | Train (L1): 0.1342 | Val (L1): 0.1877
+Epoch 17/100 | Train (L1): 0.1296 | Val (L1): 0.1845
+Epoch 18/100 | Train (L1): 0.1260 | Val (L1): 0.1890
+Epoch 19/100 | Train (L1): 0.1240 | Val (L1): 0.1790
+Epoch 20/100 | Train (L1): 0.1233 | Val (L1): 0.1808
+Epoch 21/100 | Train (L1): 0.1216 | Val (L1): 0.1839
+Epoch 22/100 | Train (L1): 0.1191 | Val (L1): 0.1811
+Epoch 23/100 | Train (L1): 0.1169 | Val (L1): 0.1828
+Epoch 24/100 | Train (L1): 0.1080 | Val (L1): 0.1799
+Epoch 25/100 | Train (L1): 0.1059 | Val (L1): 0.1792
+Epoch 26/100 | Train (L1): 0.1055 | Val (L1): 0.1786
+Epoch 27/100 | Train (L1): 0.1057 | Val (L1): 0.1785
+Epoch 28/100 | Train (L1): 0.1027 | Val (L1): 0.1799
+Epoch 29/100 | Train (L1): 0.1032 | Val (L1): 0.1787
+Epoch 30/100 | Train (L1): 0.1013 | Val (L1): 0.1784
+Epoch 31/100 | Train (L1): 0.1008 | Val (L1): 0.1795
+Epoch 32/100 | Train (L1): 0.1004 | Val (L1): 0.1809
+Epoch 33/100 | Train (L1): 0.0993 | Val (L1): 0.1857
+Epoch 34/100 | Train (L1): 0.0985 | Val (L1): 0.1791
+Epoch 35/100 | Train (L1): 0.0937 | Val (L1): 0.1784
+Epoch 36/100 | Train (L1): 0.0927 | Val (L1): 0.1778
+Epoch 37/100 | Train (L1): 0.0922 | Val (L1): 0.1784
+Epoch 38/100 | Train (L1): 0.0921 | Val (L1): 0.1778
+Epoch 39/100 | Train (L1): 0.0911 | Val (L1): 0.1790
+Epoch 40/100 | Train (L1): 0.0918 | Val (L1): 0.1784
+Epoch 41/100 | Train (L1): 0.0909 | Val (L1): 0.1816
+Epoch 42/100 | Train (L1): 0.0902 | Val (L1): 0.1772
+Epoch 43/100 | Train (L1): 0.0896 | Val (L1): 0.1787
+Epoch 44/100 | Train (L1): 0.0895 | Val (L1): 0.1785
+Epoch 45/100 | Train (L1): 0.0893 | Val (L1): 0.1800
+Epoch 46/100 | Train (L1): 0.0887 | Val (L1): 0.1789
+Epoch 47/100 | Train (L1): 0.0856 | Val (L1): 0.1764
+Epoch 48/100 | Train (L1): 0.0852 | Val (L1): 0.1771
+Epoch 49/100 | Train (L1): 0.0853 | Val (L1): 0.1780
+Epoch 50/100 | Train (L1): 0.0847 | Val (L1): 0.1767
+Epoch 51/100 | Train (L1): 0.0847 | Val (L1): 0.1771
+Epoch 52/100 | Train (L1): 0.0831 | Val (L1): 0.1770
+Epoch 53/100 | Train (L1): 0.0828 | Val (L1): 0.1784
+Epoch 54/100 | Train (L1): 0.0826 | Val (L1): 0.1774
+Epoch 55/100 | Train (L1): 0.0829 | Val (L1): 0.1776
+Epoch 56/100 | Train (L1): 0.0815 | Val (L1): 0.1769
+Epoch 57/100 | Train (L1): 0.0814 | Val (L1): 0.1772
+Early stopping triggered.
+
+--- 24-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 1506.30 | MAE: 1152.88 | WAPE: 4.09%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000452 seconds
+Training Latency  : 45.8754 seconds
+Model Disk Size   : 2.8151 MB
+Graph saved successfully to patchtst_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1506.30 | MAE: 1152.88 | WAPE: 4.09%
+
+[Trial 5/5] Executing ISO/24hr_patchtst.py...
+
+--- Starting ISO 24-Hour-Ahead PatchTST Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4193 | Val (L1): 0.2557
+Epoch 02/100 | Train (L1): 0.2735 | Val (L1): 0.2470
+Epoch 03/100 | Train (L1): 0.2485 | Val (L1): 0.2335
+Epoch 04/100 | Train (L1): 0.2326 | Val (L1): 0.2197
+Epoch 05/100 | Train (L1): 0.2216 | Val (L1): 0.2113
+Epoch 06/100 | Train (L1): 0.2037 | Val (L1): 0.2289
+Epoch 07/100 | Train (L1): 0.1944 | Val (L1): 0.2052
+Epoch 08/100 | Train (L1): 0.1874 | Val (L1): 0.1940
+Epoch 09/100 | Train (L1): 0.1818 | Val (L1): 0.2098
+Epoch 10/100 | Train (L1): 0.1730 | Val (L1): 0.1988
+Epoch 11/100 | Train (L1): 0.1679 | Val (L1): 0.2074
+Epoch 12/100 | Train (L1): 0.1670 | Val (L1): 0.2029
+Epoch 13/100 | Train (L1): 0.1425 | Val (L1): 0.1878
+Epoch 14/100 | Train (L1): 0.1401 | Val (L1): 0.1866
+Epoch 15/100 | Train (L1): 0.1370 | Val (L1): 0.1799
+Epoch 16/100 | Train (L1): 0.1334 | Val (L1): 0.1918
+Epoch 17/100 | Train (L1): 0.1319 | Val (L1): 0.1840
+Epoch 18/100 | Train (L1): 0.1300 | Val (L1): 0.1837
+Epoch 19/100 | Train (L1): 0.1289 | Val (L1): 0.1826
+Epoch 20/100 | Train (L1): 0.1173 | Val (L1): 0.1796
+Epoch 21/100 | Train (L1): 0.1156 | Val (L1): 0.1799
+Epoch 22/100 | Train (L1): 0.1145 | Val (L1): 0.1796
+Epoch 23/100 | Train (L1): 0.1125 | Val (L1): 0.1762
+Epoch 24/100 | Train (L1): 0.1122 | Val (L1): 0.1800
+Epoch 25/100 | Train (L1): 0.1103 | Val (L1): 0.1828
+Epoch 26/100 | Train (L1): 0.1100 | Val (L1): 0.1791
+Epoch 27/100 | Train (L1): 0.1082 | Val (L1): 0.1809
+Epoch 28/100 | Train (L1): 0.1035 | Val (L1): 0.1765
+Epoch 29/100 | Train (L1): 0.1025 | Val (L1): 0.1761
+Epoch 30/100 | Train (L1): 0.1020 | Val (L1): 0.1775
+Epoch 31/100 | Train (L1): 0.1019 | Val (L1): 0.1756
+Epoch 32/100 | Train (L1): 0.1004 | Val (L1): 0.1767
+Epoch 33/100 | Train (L1): 0.1001 | Val (L1): 0.1758
+Epoch 34/100 | Train (L1): 0.0994 | Val (L1): 0.1765
+Epoch 35/100 | Train (L1): 0.0988 | Val (L1): 0.1758
+Epoch 36/100 | Train (L1): 0.0962 | Val (L1): 0.1756
+Epoch 37/100 | Train (L1): 0.0953 | Val (L1): 0.1749
+Epoch 38/100 | Train (L1): 0.0953 | Val (L1): 0.1764
+Epoch 39/100 | Train (L1): 0.0946 | Val (L1): 0.1770
+Epoch 40/100 | Train (L1): 0.0940 | Val (L1): 0.1764
+Epoch 41/100 | Train (L1): 0.0940 | Val (L1): 0.1763
+Epoch 42/100 | Train (L1): 0.0926 | Val (L1): 0.1754
+Epoch 43/100 | Train (L1): 0.0923 | Val (L1): 0.1745
+Epoch 44/100 | Train (L1): 0.0922 | Val (L1): 0.1758
+Epoch 45/100 | Train (L1): 0.0916 | Val (L1): 0.1748
+Epoch 46/100 | Train (L1): 0.0917 | Val (L1): 0.1756
+Epoch 47/100 | Train (L1): 0.0917 | Val (L1): 0.1754
+Epoch 48/100 | Train (L1): 0.0907 | Val (L1): 0.1752
+Epoch 49/100 | Train (L1): 0.0906 | Val (L1): 0.1749
+Epoch 50/100 | Train (L1): 0.0906 | Val (L1): 0.1747
+Epoch 51/100 | Train (L1): 0.0905 | Val (L1): 0.1746
+Epoch 52/100 | Train (L1): 0.0900 | Val (L1): 0.1748
+Epoch 53/100 | Train (L1): 0.0900 | Val (L1): 0.1746
+Early stopping triggered.
+
+--- 24-Hour-Ahead PatchTST Metrics (MW) ---
+RMSE: 1611.44 | MAE: 1253.82 | WAPE: 4.45%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000401 seconds
+Training Latency  : 37.9707 seconds
+Model Disk Size   : 2.8151 MB
+Graph saved successfully to patchtst_forecast.png
+
+  [Trial 5 Success] -> RMSE: 1611.44 | MAE: 1253.82 | WAPE: 4.45%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_patchtst.py
+==================================================
+RMSE: 1543.54 ± 46.80
+MAE:  1186.91 ± 41.75
+WAPE: 4.22% ± 0.15%
+Inference Latency: 0.000 ± 0.000 seconds
+Training Latency: 40.095 ± 7.625 seconds
+Model Disk Size: 2.815 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_patchtst.py ---
+
+--- STARTING EVALUATION: ISO/24hr_lstm.py ---
+Timestamp: 2026-12-14 20:39:49
+
+--- Starting 5-Run Evaluation for ISO/24hr_lstm.py ---
+
+[Trial 1/5] Executing ISO/24hr_lstm.py...
+
+--- Starting ISO 24-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4579 | Val (L1): 0.3139
+Epoch 02/100 | Train (L1): 0.2957 | Val (L1): 0.2775
+Epoch 03/100 | Train (L1): 0.2561 | Val (L1): 0.2392
+Epoch 04/100 | Train (L1): 0.2212 | Val (L1): 0.2097
+Epoch 05/100 | Train (L1): 0.1987 | Val (L1): 0.2080
+Epoch 06/100 | Train (L1): 0.1870 | Val (L1): 0.2039
+Epoch 07/100 | Train (L1): 0.1734 | Val (L1): 0.2065
+Epoch 08/100 | Train (L1): 0.1665 | Val (L1): 0.2091
+Epoch 09/100 | Train (L1): 0.1565 | Val (L1): 0.2050
+Epoch 10/100 | Train (L1): 0.1501 | Val (L1): 0.2016
+Epoch 11/100 | Train (L1): 0.1442 | Val (L1): 0.1964
+Epoch 12/100 | Train (L1): 0.1387 | Val (L1): 0.1949
+Epoch 13/100 | Train (L1): 0.1340 | Val (L1): 0.1970
+Epoch 14/100 | Train (L1): 0.1297 | Val (L1): 0.1986
+Epoch 15/100 | Train (L1): 0.1269 | Val (L1): 0.1990
+Epoch 16/100 | Train (L1): 0.1230 | Val (L1): 0.1956
+Epoch 17/100 | Train (L1): 0.1164 | Val (L1): 0.1927
+Epoch 18/100 | Train (L1): 0.1145 | Val (L1): 0.1933
+Epoch 19/100 | Train (L1): 0.1129 | Val (L1): 0.1881
+Epoch 20/100 | Train (L1): 0.1121 | Val (L1): 0.1946
+Epoch 21/100 | Train (L1): 0.1099 | Val (L1): 0.1915
+Epoch 22/100 | Train (L1): 0.1087 | Val (L1): 0.1911
+Epoch 23/100 | Train (L1): 0.1078 | Val (L1): 0.1898
+Epoch 24/100 | Train (L1): 0.1042 | Val (L1): 0.1935
+Epoch 25/100 | Train (L1): 0.1037 | Val (L1): 0.1901
+Epoch 26/100 | Train (L1): 0.1028 | Val (L1): 0.1940
+Epoch 27/100 | Train (L1): 0.1019 | Val (L1): 0.1930
+Epoch 28/100 | Train (L1): 0.1006 | Val (L1): 0.1911
+Epoch 29/100 | Train (L1): 0.1002 | Val (L1): 0.1903
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 1817.11 | MAE: 1379.79 | WAPE: 4.90%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000865 seconds
+Training Latency  : 20.5579 seconds
+Model Disk Size   : 0.8322 MB
+Graph saved successfully to direct_lstm_forecast.png
+
+  [Trial 1 Success] -> RMSE: 1817.11 | MAE: 1379.79 | WAPE: 4.90%
+
+[Trial 2/5] Executing ISO/24hr_lstm.py...
+
+--- Starting ISO 24-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4604 | Val (L1): 0.3244
+Epoch 02/100 | Train (L1): 0.2984 | Val (L1): 0.2849
+Epoch 03/100 | Train (L1): 0.2566 | Val (L1): 0.2460
+Epoch 04/100 | Train (L1): 0.2217 | Val (L1): 0.2171
+Epoch 05/100 | Train (L1): 0.1990 | Val (L1): 0.2156
+Epoch 06/100 | Train (L1): 0.1844 | Val (L1): 0.2042
+Epoch 07/100 | Train (L1): 0.1740 | Val (L1): 0.2045
+Epoch 08/100 | Train (L1): 0.1647 | Val (L1): 0.1977
+Epoch 09/100 | Train (L1): 0.1587 | Val (L1): 0.1951
+Epoch 10/100 | Train (L1): 0.1503 | Val (L1): 0.1926
+Epoch 11/100 | Train (L1): 0.1443 | Val (L1): 0.1937
+Epoch 12/100 | Train (L1): 0.1402 | Val (L1): 0.1914
+Epoch 13/100 | Train (L1): 0.1342 | Val (L1): 0.1907
+Epoch 14/100 | Train (L1): 0.1309 | Val (L1): 0.2002
+Epoch 15/100 | Train (L1): 0.1259 | Val (L1): 0.1878
+Epoch 16/100 | Train (L1): 0.1232 | Val (L1): 0.1799
+Epoch 17/100 | Train (L1): 0.1199 | Val (L1): 0.1833
+Epoch 18/100 | Train (L1): 0.1169 | Val (L1): 0.1827
+Epoch 19/100 | Train (L1): 0.1136 | Val (L1): 0.1736
+Epoch 20/100 | Train (L1): 0.1112 | Val (L1): 0.1787
+Epoch 21/100 | Train (L1): 0.1090 | Val (L1): 0.1788
+Epoch 22/100 | Train (L1): 0.1064 | Val (L1): 0.1816
+Epoch 23/100 | Train (L1): 0.1036 | Val (L1): 0.1746
+Epoch 24/100 | Train (L1): 0.0986 | Val (L1): 0.1697
+Epoch 25/100 | Train (L1): 0.0965 | Val (L1): 0.1744
+Epoch 26/100 | Train (L1): 0.0954 | Val (L1): 0.1734
+Epoch 27/100 | Train (L1): 0.0947 | Val (L1): 0.1740
+Epoch 28/100 | Train (L1): 0.0932 | Val (L1): 0.1758
+Epoch 29/100 | Train (L1): 0.0908 | Val (L1): 0.1745
+Epoch 30/100 | Train (L1): 0.0897 | Val (L1): 0.1737
+Epoch 31/100 | Train (L1): 0.0894 | Val (L1): 0.1727
+Epoch 32/100 | Train (L1): 0.0890 | Val (L1): 0.1739
+Epoch 33/100 | Train (L1): 0.0876 | Val (L1): 0.1726
+Epoch 34/100 | Train (L1): 0.0874 | Val (L1): 0.1714
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 2064.17 | MAE: 1569.50 | WAPE: 5.57%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000861 seconds
+Training Latency  : 19.5833 seconds
+Model Disk Size   : 0.8322 MB
+Graph saved successfully to direct_lstm_forecast.png
+
+  [Trial 2 Success] -> RMSE: 2064.17 | MAE: 1569.50 | WAPE: 5.57%
+
+[Trial 3/5] Executing ISO/24hr_lstm.py...
+
+--- Starting ISO 24-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4669 | Val (L1): 0.3140
+Epoch 02/100 | Train (L1): 0.2951 | Val (L1): 0.2777
+Epoch 03/100 | Train (L1): 0.2505 | Val (L1): 0.2322
+Epoch 04/100 | Train (L1): 0.2199 | Val (L1): 0.2158
+Epoch 05/100 | Train (L1): 0.1997 | Val (L1): 0.2084
+Epoch 06/100 | Train (L1): 0.1830 | Val (L1): 0.2028
+Epoch 07/100 | Train (L1): 0.1730 | Val (L1): 0.2028
+Epoch 08/100 | Train (L1): 0.1635 | Val (L1): 0.1979
+Epoch 09/100 | Train (L1): 0.1557 | Val (L1): 0.1957
+Epoch 10/100 | Train (L1): 0.1502 | Val (L1): 0.1955
+Epoch 11/100 | Train (L1): 0.1448 | Val (L1): 0.1910
+Epoch 12/100 | Train (L1): 0.1393 | Val (L1): 0.1893
+Epoch 13/100 | Train (L1): 0.1352 | Val (L1): 0.1877
+Epoch 14/100 | Train (L1): 0.1298 | Val (L1): 0.1849
+Epoch 15/100 | Train (L1): 0.1262 | Val (L1): 0.1883
+Epoch 16/100 | Train (L1): 0.1229 | Val (L1): 0.1865
+Epoch 17/100 | Train (L1): 0.1197 | Val (L1): 0.1845
+Epoch 18/100 | Train (L1): 0.1158 | Val (L1): 0.1893
+Epoch 19/100 | Train (L1): 0.1140 | Val (L1): 0.1865
+Epoch 20/100 | Train (L1): 0.1103 | Val (L1): 0.1818
+Epoch 21/100 | Train (L1): 0.1093 | Val (L1): 0.1891
+Epoch 22/100 | Train (L1): 0.1056 | Val (L1): 0.1898
+Epoch 23/100 | Train (L1): 0.1045 | Val (L1): 0.1874
+Epoch 24/100 | Train (L1): 0.1015 | Val (L1): 0.1931
+Epoch 25/100 | Train (L1): 0.0959 | Val (L1): 0.1871
+Epoch 26/100 | Train (L1): 0.0938 | Val (L1): 0.1818
+Epoch 27/100 | Train (L1): 0.0931 | Val (L1): 0.1873
+Epoch 28/100 | Train (L1): 0.0921 | Val (L1): 0.1917
+Epoch 29/100 | Train (L1): 0.0912 | Val (L1): 0.1877
+Epoch 30/100 | Train (L1): 0.0905 | Val (L1): 0.1856
+Epoch 31/100 | Train (L1): 0.0878 | Val (L1): 0.1890
+Epoch 32/100 | Train (L1): 0.0868 | Val (L1): 0.1907
+Epoch 33/100 | Train (L1): 0.0867 | Val (L1): 0.1881
+Epoch 34/100 | Train (L1): 0.0863 | Val (L1): 0.1920
+Epoch 35/100 | Train (L1): 0.0850 | Val (L1): 0.1904
+Epoch 36/100 | Train (L1): 0.0846 | Val (L1): 0.1898
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 1923.54 | MAE: 1466.23 | WAPE: 5.21%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000866 seconds
+Training Latency  : 19.4977 seconds
+Model Disk Size   : 0.8322 MB
+Graph saved successfully to direct_lstm_forecast.png
+
+  [Trial 3 Success] -> RMSE: 1923.54 | MAE: 1466.23 | WAPE: 5.21%
+
+[Trial 4/5] Executing ISO/24hr_lstm.py...
+
+--- Starting ISO 24-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4580 | Val (L1): 0.3219
+Epoch 02/100 | Train (L1): 0.2983 | Val (L1): 0.2771
+Epoch 03/100 | Train (L1): 0.2609 | Val (L1): 0.2530
+Epoch 04/100 | Train (L1): 0.2309 | Val (L1): 0.2226
+Epoch 05/100 | Train (L1): 0.2080 | Val (L1): 0.2156
+Epoch 06/100 | Train (L1): 0.1897 | Val (L1): 0.2060
+Epoch 07/100 | Train (L1): 0.1772 | Val (L1): 0.2109
+Epoch 08/100 | Train (L1): 0.1685 | Val (L1): 0.2053
+Epoch 09/100 | Train (L1): 0.1604 | Val (L1): 0.2091
+Epoch 10/100 | Train (L1): 0.1521 | Val (L1): 0.2112
+Epoch 11/100 | Train (L1): 0.1457 | Val (L1): 0.2033
+Epoch 12/100 | Train (L1): 0.1396 | Val (L1): 0.2071
+Epoch 13/100 | Train (L1): 0.1354 | Val (L1): 0.2081
+Epoch 14/100 | Train (L1): 0.1306 | Val (L1): 0.2049
+Epoch 15/100 | Train (L1): 0.1282 | Val (L1): 0.2037
+Epoch 16/100 | Train (L1): 0.1193 | Val (L1): 0.2033
+Epoch 17/100 | Train (L1): 0.1168 | Val (L1): 0.2022
+Epoch 18/100 | Train (L1): 0.1153 | Val (L1): 0.1978
+Epoch 19/100 | Train (L1): 0.1138 | Val (L1): 0.1960
+Epoch 20/100 | Train (L1): 0.1130 | Val (L1): 0.1976
+Epoch 21/100 | Train (L1): 0.1103 | Val (L1): 0.2059
+Epoch 22/100 | Train (L1): 0.1091 | Val (L1): 0.1944
+Epoch 23/100 | Train (L1): 0.1077 | Val (L1): 0.1968
+Epoch 24/100 | Train (L1): 0.1061 | Val (L1): 0.1994
+Epoch 25/100 | Train (L1): 0.1055 | Val (L1): 0.1959
+Epoch 26/100 | Train (L1): 0.1036 | Val (L1): 0.1995
+Epoch 27/100 | Train (L1): 0.1005 | Val (L1): 0.1970
+Epoch 28/100 | Train (L1): 0.0993 | Val (L1): 0.1977
+Epoch 29/100 | Train (L1): 0.0984 | Val (L1): 0.2002
+Epoch 30/100 | Train (L1): 0.0981 | Val (L1): 0.2015
+Epoch 31/100 | Train (L1): 0.0963 | Val (L1): 0.1991
+Epoch 32/100 | Train (L1): 0.0960 | Val (L1): 0.1990
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 1841.13 | MAE: 1435.33 | WAPE: 5.10%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000864 seconds
+Training Latency  : 18.3391 seconds
+Model Disk Size   : 0.8322 MB
+Graph saved successfully to direct_lstm_forecast.png
+
+  [Trial 4 Success] -> RMSE: 1841.13 | MAE: 1435.33 | WAPE: 5.10%
+
+[Trial 5/5] Executing ISO/24hr_lstm.py...
+
+--- Starting ISO 24-Hour-Ahead Direct LSTM Pipeline ---
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+[slidingWindow] Target: 'CAISO' (idx 4) | Future covariates start at: 'PGE_Temp' (idx 5, 12 cols)
+Tensor Shapes | X_train_hist: (4280, 168, 17) | X_train_fut: (4280, 24, 12) | Y_train: (4280, 24)
+Epoch 01/100 | Train (L1): 0.4622 | Val (L1): 0.3250
+Epoch 02/100 | Train (L1): 0.2947 | Val (L1): 0.2877
+Epoch 03/100 | Train (L1): 0.2529 | Val (L1): 0.2417
+Epoch 04/100 | Train (L1): 0.2211 | Val (L1): 0.2184
+Epoch 05/100 | Train (L1): 0.2001 | Val (L1): 0.2141
+Epoch 06/100 | Train (L1): 0.1841 | Val (L1): 0.2148
+Epoch 07/100 | Train (L1): 0.1750 | Val (L1): 0.2014
+Epoch 08/100 | Train (L1): 0.1626 | Val (L1): 0.1945
+Epoch 09/100 | Train (L1): 0.1555 | Val (L1): 0.1975
+Epoch 10/100 | Train (L1): 0.1489 | Val (L1): 0.2051
+Epoch 11/100 | Train (L1): 0.1428 | Val (L1): 0.1914
+Epoch 12/100 | Train (L1): 0.1386 | Val (L1): 0.1897
+Epoch 13/100 | Train (L1): 0.1340 | Val (L1): 0.1896
+Epoch 14/100 | Train (L1): 0.1298 | Val (L1): 0.1894
+Epoch 15/100 | Train (L1): 0.1275 | Val (L1): 0.1904
+Epoch 16/100 | Train (L1): 0.1238 | Val (L1): 0.1832
+Epoch 17/100 | Train (L1): 0.1209 | Val (L1): 0.1865
+Epoch 18/100 | Train (L1): 0.1168 | Val (L1): 0.1872
+Epoch 19/100 | Train (L1): 0.1152 | Val (L1): 0.1851
+Epoch 20/100 | Train (L1): 0.1128 | Val (L1): 0.1881
+Epoch 21/100 | Train (L1): 0.1061 | Val (L1): 0.1893
+Epoch 22/100 | Train (L1): 0.1037 | Val (L1): 0.1858
+Epoch 23/100 | Train (L1): 0.1024 | Val (L1): 0.1882
+Epoch 24/100 | Train (L1): 0.1013 | Val (L1): 0.1898
+Epoch 25/100 | Train (L1): 0.0981 | Val (L1): 0.1902
+Epoch 26/100 | Train (L1): 0.0972 | Val (L1): 0.1904
+Early stopping triggered.
+
+--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---
+RMSE: 1699.79 | MAE: 1305.78 | WAPE: 4.64%
+
+--- Hardware Efficiency Metrics ---
+Inference Latency : 0.000866 seconds
+Training Latency  : 14.5737 seconds
+Model Disk Size   : 0.8322 MB
+Graph saved successfully to direct_lstm_forecast.png
+
+  [Trial 5 Success] -> RMSE: 1699.79 | MAE: 1305.78 | WAPE: 4.64%
+
+==================================================
+FINAL STATISTICAL SUMMARY (5 SUCCESSFUL TRIALS)
+Target Script: ISO/24hr_lstm.py
+==================================================
+RMSE: 1869.15 ± 120.97
+MAE:  1431.33 ± 88.03
+WAPE: 5.08% ± 0.31%
+Inference Latency: 0.001 ± 0.000 seconds
+Training Latency: 18.510 ± 2.090 seconds
+Model Disk Size: 0.832 ± 0.000 MB
+==================================================
+
+--- SUCCESS: ISO/24hr_lstm.py ---
+
+======================================================================
+BATCH EVALUATION COMPLETED: 2026-12-14 20:41:59
+======================================================================
+

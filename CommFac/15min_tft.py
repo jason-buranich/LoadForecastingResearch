@@ -1,9 +1,9 @@
+import os
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import mean_squared_error, mean_absolute_error
-import os
 
 # Import components from the configured La Trobe pipeline
 from data import train_df, val_df, test_df, scaler
@@ -17,21 +17,21 @@ from metrics import profile_model_efficiency, TrainingTimer
 # ==============================================================================
 def main():
     # 15-Minute (1-Step) Configuration
-    HORIZON = 1              
-    SEQ_LEN = 96             
-    TARGET_IDX = 1           
+    HORIZON = 1
+    SEQ_LEN = 96
+    TARGET_IDX = 1
     COVARIATE_START_IDX = 2
-    
-    # Hyperparameters
+
+    # Hyperparameters (stabilized for 1-step Transformer convergence)
     BATCH_SIZE = 64
     EPOCHS = 100
     PATIENCE = 10
-    LEARNING_RATE = 3e-3
-    WEIGHT_DECAY = 5e-6
+    LEARNING_RATE = 5e-4
+    WEIGHT_DECAY = 1e-4
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"--- Starting 15-Minute-Ahead Grid Transformer Pipeline on {device} ---")
-    
+
     # 1. Extract 3D Tensors
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
@@ -42,117 +42,125 @@ def main():
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    
+
+    print(f"Tensor Shapes | X_train_hist: {tuple(X_train_hist.shape)} | "
+          f"X_train_fut: {tuple(X_train_fut.shape)} | Y_train: {tuple(Y_train.shape)}")
+
     # 2. Build DataLoaders
     train_dataset = TensorDataset(X_train_hist, X_train_fut, Y_train)
-    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
-    
+    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0)
+
     val_dataset = TensorDataset(X_val_hist, X_val_fut, Y_val)
-    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, shuffle=False)
-    
-    # 3. Instantiate Model
+    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
+
+    # 3. Instantiate Model (low dropout to preserve t -> t+1 persistence)
     hist_input_dim = X_train_hist.shape[2]
     future_input_dim = X_train_fut.shape[2]
-    
+
     model = GridTransformer(
         hist_input_dim=hist_input_dim,
         future_input_dim=future_input_dim,
         seq_len=SEQ_LEN,
         horizon=HORIZON,
-        d_model=64,
-        n_heads=2,
+        d_model=128,
+        n_heads=4,
         num_layers=1,
-        dropout=0.5
+        dropout=0.05
     ).to(device)
-    
+
     criterion = nn.L1Loss()
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
-    
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=3)
+
     # 4. Training Loop with Early Stopping
     print(f"Training Model for up to {EPOCHS} Epochs (Patience: {PATIENCE})...")
-    
+
     best_val_loss = float('inf')
     epochs_no_improve = 0
-    best_model_path = 'best_grid_transformer.pth'
-    
-    timer = TrainingTimer(use_cuda=device.type == "cuda")
-    timer.start()
+    best_model_path = f'best_15min_grid_transformer_{os.getpid()}.pth'
 
-    for epoch in range(1, EPOCHS + 1):
-        # --- Training Phase ---
-        model.train()
-        train_loss = 0.0
-        
-        for batch_hist, batch_fut, batch_y in train_loader:
-            batch_hist, batch_fut, batch_y = batch_hist.to(device), batch_fut.to(device), batch_y.to(device)
-            
-            optimizer.zero_grad()
-            predictions = model(batch_hist, batch_fut)
-            
-            loss = criterion(predictions, batch_y)
-            loss.backward()
-            optimizer.step()
-            
-            train_loss += loss.item() * batch_hist.size(0)
-            
-        train_loss /= len(train_loader.dataset)
-        
-        # --- Validation Phase ---
+    try:
+        with TrainingTimer(use_cuda=device.type == "cuda") as timer:
+            for epoch in range(1, EPOCHS + 1):
+                # --- Training Phase ---
+                model.train()
+                train_loss = 0.0
+
+                for batch_hist, batch_fut, batch_y in train_loader:
+                    batch_hist, batch_fut, batch_y = batch_hist.to(device), batch_fut.to(device), batch_y.to(device)
+
+                    optimizer.zero_grad()
+                    predictions = model(batch_hist, batch_fut)
+
+                    batch_size = batch_hist.size(0)
+                    loss = criterion(predictions.reshape(batch_size, -1), batch_y.reshape(batch_size, -1))
+                    loss.backward()
+                    nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                    optimizer.step()
+
+                    train_loss += loss.item() * batch_size
+
+                train_loss /= len(train_loader.dataset)
+
+                # --- Validation Phase ---
+                model.eval()
+                val_loss = 0.0
+
+                with torch.no_grad():
+                    for batch_hist, batch_fut, batch_y in val_loader:
+                        batch_hist, batch_fut, batch_y = batch_hist.to(device), batch_fut.to(device), batch_y.to(device)
+
+                        predictions = model(batch_hist, batch_fut)
+                        batch_size = batch_hist.size(0)
+                        loss = criterion(predictions.reshape(batch_size, -1), batch_y.reshape(batch_size, -1))
+
+                        val_loss += loss.item() * batch_size
+
+                val_loss /= len(val_loader.dataset)
+
+                print(f"Epoch {epoch:03d}/{EPOCHS} | Train Loss (L1): {train_loss:.4f} | Val Loss (L1): {val_loss:.4f}")
+
+                scheduler.step(val_loss)
+
+                # --- Early Stopping Check ---
+                if val_loss < best_val_loss:
+                    best_val_loss = val_loss
+                    epochs_no_improve = 0
+                    torch.save(model.state_dict(), best_model_path)
+                else:
+                    epochs_no_improve += 1
+                    if epochs_no_improve >= PATIENCE:
+                        print(f"\nEarly stopping triggered! No improvement in validation loss for {PATIENCE} epochs.")
+                        break
+
+        # 5. Evaluation Loop
+        print("\nLoading best model weights and evaluating on Test Set...")
+        model.load_state_dict(torch.load(best_model_path, map_location=device, weights_only=True))
         model.eval()
-        val_loss = 0.0
-        
-        with torch.no_grad():
-            for batch_hist, batch_fut, batch_y in val_loader:
-                batch_hist, batch_fut, batch_y = batch_hist.to(device), batch_fut.to(device), batch_y.to(device)
-                
-                predictions = model(batch_hist, batch_fut)
-                loss = criterion(predictions, batch_y)
-                
-                val_loss += loss.item() * batch_hist.size(0)
-                
-        val_loss /= len(val_loader.dataset)
-        
-        # Print every epoch
-        print(f"Epoch {epoch:03d}/{EPOCHS} | Train Loss (L1): {train_loss:.4f} | Val Loss (L1): {val_loss:.4f}")
-        
-        # --- Early Stopping Check ---
-        if val_loss < best_val_loss:
-            best_val_loss = val_loss
-            epochs_no_improve = 0
-            torch.save(model.state_dict(), best_model_path)
-        else:
-            epochs_no_improve += 1
-            if epochs_no_improve >= PATIENCE:
-                print(f"\nEarly stopping triggered! No improvement in validation loss for {PATIENCE} epochs.")
-                break
-                
-    timer.stop()
+        hw_metrics = profile_model_efficiency(
+            model=model,
+            test_input=(X_test_hist[0:1].to(device), X_test_fut[0:1].to(device)),
+            training_time_seconds=timer.training_time,
+            model_type="pytorch",
+            save_path=f"temp_15min_tft_{os.getpid()}"
+        )
+    finally:
+        if os.path.exists(best_model_path):
+            os.remove(best_model_path)
 
-    # 5. Evaluation Loop
-    print("\nLoading best model weights and evaluating on Test Set...")
-    model.load_state_dict(torch.load(best_model_path))
-    model.eval()
-    hw_metrics = profile_model_efficiency(
-        model=model,
-        test_input=(X_test_hist[0:1].to(device), X_test_fut[0:1].to(device)),
-        training_time_seconds=timer.training_time,
-        model_type="pytorch",
-        save_path="temp_15min_tft"
-    )
     test_preds = []
-    
     with torch.no_grad():
         test_dataset = TensorDataset(X_test_hist, X_test_fut)
-        test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False)
-        
+        test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
+
         for batch_hist, batch_fut in test_loader:
             batch_hist, batch_fut = batch_hist.to(device), batch_fut.to(device)
             preds = model(batch_hist, batch_fut)
             test_preds.append(preds.cpu().numpy())
-            
+
     preds_np = np.concatenate(test_preds, axis=0)
     Y_test_np = Y_test.numpy()
-    
+
     # 6. Inverse Scaling & Metrics
     def inverse_scale(data_flat):
         dummy = np.zeros((len(data_flat), scaler.mean_.shape[0]))
@@ -161,14 +169,14 @@ def main():
 
     preds_kw_flat = inverse_scale(preds_np.ravel())
     targets_kw_flat = inverse_scale(Y_test_np.ravel())
-    
+
     rmse = np.sqrt(mean_squared_error(targets_kw_flat, preds_kw_flat))
     mae = mean_absolute_error(targets_kw_flat, preds_kw_flat)
     wape = np.sum(np.abs(targets_kw_flat - preds_kw_flat)) / np.sum(np.abs(targets_kw_flat)) * 100
-    
+
     print("\n--- 15-Minute-Ahead Grid Transformer Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
-    
+
     # 7. Visualization
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
@@ -176,17 +184,13 @@ def main():
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
 
     plot_single_model_forecast(
-        targets_kw_flat, 
-        preds_kw_flat, 
-        start_idx=0, 
+        targets_kw_flat,
+        preds_kw_flat,
+        start_idx=0,
         horizon=96,
-        model_name="15-Min Grid Transformer", 
+        model_name="15-Min Grid Transformer",
         save_path='transformer_15min_ahead_forecast.png'
     )
-    
-    # Cleanup temporary weight file
-    if os.path.exists(best_model_path):
-        os.remove(best_model_path)
 
 if __name__ == "__main__":
     main()

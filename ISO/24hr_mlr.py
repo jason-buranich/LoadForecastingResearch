@@ -1,43 +1,52 @@
 from metrics import profile_model_efficiency, TrainingTimer
 import numpy as np
-from sklearn.linear_model import RidgeCV
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import only data and sequence generator
+# Import core ISO pipeline components
 from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
+from models import get_tabular_models
+from visualize import plot_single_model_forecast
+
+def flatten_for_tabular(X_hist, X_fut):
+    """Flattens 3D historical and future covariate tensors into a 2D feature matrix."""
+    N = X_hist.shape[0]
+    hist_flat = X_hist.numpy().reshape(N, -1)
+    fut_flat = X_fut.numpy().reshape(N, -1)
+    return np.hstack((hist_flat, fut_flat))
 
 def main():
+    # 1. 24-Hour ISO Configuration
     HORIZON = 24
     SEQ_LEN = 168
     TARGET_IDX = 4
-    
-    print(f"--- Starting Standalone MLR Pipeline: {HORIZON}h Horizon, {SEQ_LEN}h Lookback ---")
-    
-    # 1. Generate sliding window tensors
-    X_train_hist, X_train_fut, Y_train = create_safe_sequences(train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX)
-    X_test_hist, X_test_fut, Y_test    = create_safe_sequences(test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX)
-    
-    # 2. Flatten and combine historical data and future weather covariates
-    X_train_combined = np.hstack((
-        X_train_hist.numpy().reshape(X_train_hist.shape[0], -1), 
-        X_train_fut.numpy().reshape(X_train_fut.shape[0], -1)
-    ))
-    X_test_combined = np.hstack((
-        X_test_hist.numpy().reshape(X_test_hist.shape[0], -1), 
-        X_test_fut.numpy().reshape(X_test_fut.shape[0], -1)
-    ))
-    
-    Y_train_flat = Y_train.numpy()
-    Y_test_flat = Y_test.numpy()
-    
-    # 3. Initialize and train the L2-regularized baseline
-    alphas_to_test = [500] 
-    mlr = RidgeCV(alphas=alphas_to_test)
-    
-    print("Finding optimal alpha and fitting MLR...")
+    COVARIATE_START_IDX = 5
+
+    print("--- Starting ISO 24-Hour-Ahead MLR Pipeline ---")
+
+    # 2. Slice sequences strictly on train (8 months) and test (Aug/Dec)
+    X_train_hist, X_train_fut, Y_train = create_safe_sequences(
+        train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
+    )
+    X_test_hist, X_test_fut, Y_test = create_safe_sequences(
+        test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
+    )
+
+    # 3. Flatten features into 2D matrices; keep targets 2D (N_samples, 24)
+    X_train_combined = flatten_for_tabular(X_train_hist, X_train_fut)
+    X_test_combined = flatten_for_tabular(X_test_hist, X_test_fut)
+    Y_train_np = Y_train.numpy()
+    Y_test_np = Y_test.numpy()
+
+    print(f"Train matrix: {X_train_combined.shape} -> {Y_train_np.shape} | Test matrix: {X_test_combined.shape}")
+
+    # 4. Instantiate standardized model from models.py
+    mlr, _, _ = get_tabular_models(horizon=HORIZON)
+
+    print("Training 24-Hour MLR (Ridge Regression)...")
     with TrainingTimer(use_cuda=False) as timer:
-        mlr.fit(X_train_combined, Y_train_flat)
+        mlr.fit(X_train_combined, Y_train_np)
+
     hw_metrics = profile_model_efficiency(
         model=mlr,
         test_input=X_test_combined[0:1],
@@ -45,31 +54,42 @@ def main():
         model_type="tabular",
         save_path="temp_iso_24hr_mlr"
     )
-    
-    print(f"Optimal Alpha Selected: {mlr.alpha_}")
-    
-    # 4. Predict and Inverse Scale
-    preds = mlr.predict(X_test_combined)
-    
+
+    # 5. Predict; returns shape (N_samples, 24)
+    preds_np = mlr.predict(X_test_combined)
+
     def inverse_scale(data_flat):
         dummy = np.zeros((len(data_flat), scaler.mean_.shape[0]))
         dummy[:, TARGET_IDX] = data_flat
         return scaler.inverse_transform(dummy)[:, TARGET_IDX]
-        
-    preds_mw = inverse_scale(preds.flatten())
-    targets_mw = inverse_scale(Y_test_flat.flatten())
-    
-    # 5. Calculate Metrics
-    rmse = np.sqrt(mean_squared_error(targets_mw, preds_mw))
-    mae = mean_absolute_error(targets_mw, preds_mw)
-    wape = np.sum(np.abs(targets_mw - preds_mw)) / np.sum(np.abs(targets_mw)) * 100
-    
-    print("\n--- MLR Baseline Metrics (MW) ---")
+
+    # Composite metrics across the full 24-hour horizon block
+    preds_mw_flat = inverse_scale(preds_np.ravel())
+    targets_mw_flat = inverse_scale(Y_test_np.ravel())
+
+    rmse = np.sqrt(mean_squared_error(targets_mw_flat, preds_mw_flat))
+    mae = mean_absolute_error(targets_mw_flat, preds_mw_flat)
+    wape = np.sum(np.abs(targets_mw_flat - preds_mw_flat)) / np.sum(np.abs(targets_mw_flat)) * 100
+
+    print("\n--- 24-Hour-Ahead MLR Metrics (MW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
 
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
+
+    # Isolate t+24 interval (index 23) to avoid overlapping multi-step windows in plot
+    t24_preds = inverse_scale(preds_np[:, 23])
+    t24_targets = inverse_scale(Y_test_np[:, 23])
+
+    plot_single_model_forecast(
+        t24_targets,
+        t24_preds,
+        start_idx=0,
+        model_name="24-Hour MLR (t+24 step)",
+        save_path='mlr_24hr_forecast.png'
+    )
+
 if __name__ == "__main__":
     main()
