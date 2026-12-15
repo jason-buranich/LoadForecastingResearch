@@ -23,10 +23,14 @@ def process_substation_data(filepath):
     full_idx = pd.date_range(start=df_long.index.min(), end=df_long.index.max(), freq='15min')
     df_long = df_long.reindex(full_idx)
     
+    # Track originally missing intervals (useful if auditing/masking imputed test points)
+    raw_missing_mask = df_long['Load_MW'].isna()
+    
     # Forward-fill categorical metadata
     df_long['Zone Substation'] = df_long['Zone Substation'].ffill()
     
-    # 4. Impute missing MW using 7-day cyclical shift (672 intervals), then linear interpolate
+    # 4. Impute missing MW using two-pass 7-day cyclical shift (672 intervals) to handle
+    #    back-to-back missing Fridays (2024-07-12 & 2024-07-19), then linear fallback
     df_long['Load_MW'] = df_long['Load_MW'].fillna(df_long['Load_MW'].shift(672))
     df_long['Load_MW'] = df_long['Load_MW'].fillna(df_long['Load_MW'].shift(672))
     df_long['Load_MW'] = df_long['Load_MW'].interpolate(method='linear')
@@ -36,7 +40,7 @@ def process_substation_data(filepath):
     df_long['DayOfWeek'] = df_long.index.dayofweek
     df_long['Month'] = df_long.index.month
     
-    return df_long
+    return df_long, raw_missing_mask
 
 # --- Pipeline Execution ---
 
@@ -44,7 +48,7 @@ target_file = "Substation/Punchbowl 33_11kV FY25.csv"
 weather_file = "Substation/punchbowl_weather_15min.csv"
 
 # Process Substation and Weather Data
-substation_df = process_substation_data(target_file)
+substation_df, raw_missing_mask = process_substation_data(target_file)
 weather_df = pd.read_csv(weather_file, index_col='Datetime', parse_dates=True)
 
 # Merge on Datetime index (left join ensures we strictly keep the substation's timeline)
@@ -62,6 +66,7 @@ master_df['Load_Lag_168h'] = master_df['Load_MW'].shift(672)
 
 # Drop the initial 7-day warm-up (May 1-7, strictly inside the training split)
 master_df = master_df.dropna(subset=['Load_Lag_24h', 'Load_Lag_168h'])
+raw_missing_mask = raw_missing_mask.reindex(master_df.index)
 
 # Extract covariates and target (lags appended at end to preserve TARGET_IDX=1, COVARIATE_START_IDX=2)
 # Index 0: Month, Index 1: Load_MW (Target), Index 2: Hour, Index 3: DayOfWeek
@@ -84,6 +89,9 @@ train_data = features[~test_mask & ~val_mask].copy()
 val_data = features[val_mask].copy()
 test_data = features[test_mask].copy()
 
+# Optional mask identifying originally imputed intervals inside test_df
+test_imputed_mask = raw_missing_mask[test_mask].copy()
+
 # Catch any missing weather values at the very start strictly within the train set
 train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']] = train_data[['Temperature_2m', 'Humidity', 'Solar_Rad']].bfill()
 
@@ -105,4 +113,6 @@ val_df = pd.DataFrame(val_scaled, columns=feature_cols, index=val_data.index)
 test_df = pd.DataFrame(test_scaled, columns=feature_cols, index=test_data.index)
 
 print(f"Data Pipeline Initialized. Target Substation: {target_file}")
+print(f"Active Date Range (post 7-day lag warm-up): {master_df.index.min()} to {master_df.index.max()}")
 print(f"Train shape: {train_df.shape} | Val shape: {val_df.shape} | Test shape: {test_df.shape}")
+print(f"Imputed test intervals: {int(test_imputed_mask.sum())}/{len(test_imputed_mask)} ({test_imputed_mask.mean()*100:.2f}%)")

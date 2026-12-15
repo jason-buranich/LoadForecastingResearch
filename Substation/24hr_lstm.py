@@ -1,20 +1,19 @@
 from metrics import profile_model_efficiency, TrainingTimer
 import os
-import random
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-# Import components from the updated data.py
+# Import components from the unified Substation pipeline
 from data import train_df, val_df, test_df, scaler
 from slidingWindow import create_safe_sequences
 from models import DirectLSTM
 from visualize import plot_single_model_forecast
 
 class EarlyStopping:
-    def __init__(self, patience=10, min_delta=0, model_save_path='best_24hr_direct_lstm.pth'):
+    def __init__(self, patience=10, min_delta=0, model_save_path='best_substation_24hr_direct_lstm.pth'):
         self.patience = patience
         self.min_delta = min_delta
         self.model_save_path = model_save_path
@@ -39,8 +38,8 @@ class EarlyStopping:
         torch.save(model.state_dict(), self.model_save_path)
 
 
-def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=3e-4,
-                      weight_decay=1e-4, patience=10, model_save_path='best_24hr_direct_lstm.pth'):
+def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=3e-4, weight_decay=1e-4,
+                      patience=10, model_save_path='best_substation_24hr_direct_lstm.pth'):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = model.to(device)
 
@@ -95,14 +94,13 @@ def train_direct_lstm(model, train_loader, val_loader, epochs=100, lr=3e-4,
 
 
 def main():
-    
-    # 1. 24-Hour Substation Configuration
+    # 1. 24-Hour (96-Step) Substation Configuration
     HORIZON = 96             # Predict 96 steps ahead (24 hours)
     SEQ_LEN = 96             # 96 intervals = 24 hours of history
     TARGET_IDX = 1           # Load_MW is at index 1 before dropping Month
     COVARIATE_START_IDX = 2  # Future covariates start at index 2
 
-    print("--- Starting 24-Hour-Ahead Direct LSTM Pipeline ---")
+    print("--- Starting Substation 24-Hour-Ahead Direct LSTM Pipeline ---")
 
     # 2. Slice Sequences
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
@@ -115,21 +113,17 @@ def main():
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
 
-    # Verify feature alignment (expect hist=8, fut=7 with Load_Lag_24h & Load_Lag_168h)
     print(f"Tensor Shapes | X_train_hist: {tuple(X_train_hist.shape)} | "
           f"X_train_fut: {tuple(X_train_fut.shape)} | Y_train: {tuple(Y_train.shape)}")
 
-    # 3. DataLoaders (aligned to batch_size=64 across Substation suite)
-    train_loader = DataLoader(TensorDataset(X_train_hist, X_train_fut, Y_train), batch_size=64, shuffle=True, num_workers=4)
-    val_loader   = DataLoader(TensorDataset(X_val_hist, X_val_fut, Y_val), batch_size=64, shuffle=False, num_workers=4)
-    test_loader  = DataLoader(TensorDataset(X_test_hist, X_test_fut, Y_test), batch_size=64, shuffle=False, num_workers=4)
+    # 3. DataLoaders (num_workers=0 locked to prevent OpenMP deadlocks)
+    train_loader = DataLoader(TensorDataset(X_train_hist, X_train_fut, Y_train), batch_size=64, shuffle=True, num_workers=0)
+    val_loader   = DataLoader(TensorDataset(X_val_hist, X_val_fut, Y_val), batch_size=64, shuffle=False, num_workers=0)
+    test_loader  = DataLoader(TensorDataset(X_test_hist, X_test_fut, Y_test), batch_size=64, shuffle=False, num_workers=0)
 
-    # Process-safe checkpoint path to prevent stale weight reuse across runs
-    model_path = f'best_24hr_direct_lstm_{os.getpid()}.pth'
+    model_path = f'best_substation_24hr_direct_lstm_{os.getpid()}.pth'
 
-    # 4. Instantiate Model
-    # num_layers=2 activates inter-layer dropout (size ~3.390 MB with 2 lags).
-    # Set num_layers=1, dropout=0.0 to keep the 1-layer architecture (size ~1.382 MB with 2 lags).
+    # 4. Instantiate Model from models.py (num_layers=2 activates inter-layer dropout)
     model = DirectLSTM(
         hist_input_dim=X_train_hist.shape[-1],
         future_input_dim=X_train_fut.shape[-1],
@@ -139,6 +133,7 @@ def main():
         dropout=0.2
     )
 
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     try:
         with TrainingTimer(use_cuda=torch.cuda.is_available()) as timer:
             trained_model = train_direct_lstm(
@@ -152,8 +147,6 @@ def main():
                 model_save_path=model_path
             )
 
-        # 5. Evaluate on Test Set
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         trained_model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         trained_model.to(device)
         trained_model.eval()
@@ -174,8 +167,9 @@ def main():
         for batch_x_hist, batch_x_fut, batch_y in test_loader:
             batch_x_hist, batch_x_fut = batch_x_hist.to(device), batch_x_fut.to(device)
             preds = trained_model(batch_x_hist, batch_x_fut)
-            predictions.append(preds.cpu().numpy())
-            targets.append(batch_y.numpy())
+            batch_size = batch_x_hist.size(0)
+            predictions.append(preds.reshape(batch_size, HORIZON).cpu().numpy())
+            targets.append(batch_y.reshape(batch_size, HORIZON).numpy())
 
     preds_arr = np.concatenate(predictions, axis=0)
     targets_arr = np.concatenate(targets, axis=0)
@@ -186,6 +180,7 @@ def main():
         dummy[:, TARGET_IDX] = data_flat
         return scaler.inverse_transform(dummy)[:, TARGET_IDX]
 
+    # Composite metrics across the full 96-step horizon block
     preds_mw_flat = inverse_scale(preds_arr.ravel())
     targets_mw_flat = inverse_scale(targets_arr.ravel())
 
@@ -197,13 +192,14 @@ def main():
     print("\n--- 24-Hour-Ahead Direct LSTM Metrics (MW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
 
-    t96_preds = inverse_scale(preds_arr[:, 95])
-    t96_targets = inverse_scale(targets_arr[:, 95])
-
     print("\n--- Hardware Efficiency Metrics ---")
-    print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds ({hw_metrics['inference_latency_seconds']*1000:.3f} ms)")
+    print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
+
+    # 8. Visualization: Isolate the t+96 interval (index 95)
+    t96_preds = inverse_scale(preds_arr[:, 95])
+    t96_targets = inverse_scale(targets_arr[:, 95])
 
     plot_single_model_forecast(
         t96_targets,
@@ -213,7 +209,6 @@ def main():
         model_name="24-Hour Direct LSTM (t+96 step)",
         save_path='direct_lstm_24hr_ahead_forecast.png'
     )
-
 
 if __name__ == "__main__":
     main()

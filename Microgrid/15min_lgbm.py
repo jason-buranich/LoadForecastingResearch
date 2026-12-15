@@ -9,15 +9,10 @@ from models import get_tabular_models
 from visualize import plot_single_model_forecast
 
 def flatten_for_tabular(X_hist, X_fut):
-    """
-    Flattens 3D temporal tensors into 2D tabular matrices.
-    X_hist: (Samples, Seq_len, Features) -> (Samples, Seq_len * Features)
-    X_fut:  (Samples, Horizon, Covariates) -> (Samples, Horizon * Covariates)
-    Returns concatenated 2D array.
-    """
+    """Flattens 3D historical and future covariate tensors into a 2D feature matrix."""
     N = X_hist.shape[0]
-    hist_flat = X_hist.reshape(N, -1)
-    fut_flat = X_fut.reshape(N, -1)
+    hist_flat = X_hist.numpy().reshape(N, -1)
+    fut_flat = X_fut.numpy().reshape(N, -1)
     return np.hstack((hist_flat, fut_flat))
 
 def main():
@@ -26,35 +21,32 @@ def main():
     SEQ_LEN = 96             # 96 intervals = 24 hours of history
     TARGET_IDX = 1           # Load_kW is at index 1 before dropping Month
     COVARIATE_START_IDX = 2  # Future covariates start at index 2
-    
-    print("--- Starting 15-Minute-Ahead LightGBM Predictor ---")
-    
-    # 2. Slice Sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
+
+    print("--- Starting Microgrid 15-Minute-Ahead LightGBM Pipeline ---")
+
+    # 2. Slice Sequences strictly on train (8 months) and test (Aug/Dec)
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    
-    # 3. Flatten for LightGBM
-    X_train_flat = flatten_for_tabular(X_train_hist.numpy(), X_train_fut.numpy())
-    X_test_flat = flatten_for_tabular(X_test_hist.numpy(), X_test_fut.numpy())
-    
-    # Target shape is (N,) for 1-step
+
+    # 3. Flatten features into 2D matrices; flatten 1-step targets to 1D
+    X_train_flat = flatten_for_tabular(X_train_hist, X_train_fut)
+    X_test_flat = flatten_for_tabular(X_test_hist, X_test_fut)
     Y_train_np = Y_train.numpy().ravel()
     Y_test_np = Y_test.numpy().ravel()
-    
+
     print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
-    
-    # 4. Instantiate Model
+
+    # 4. Instantiate standardized model from models.py (n_jobs=4, random_state=42)
     _, _, lgbm = get_tabular_models(horizon=HORIZON)
-    
-    # 5. Train
-    print("Training LightGBM...")
+
+    print("Training 15-Minute LightGBM...")
     with TrainingTimer(use_cuda=False) as timer:
         lgbm.fit(X_train_flat, Y_train_np)
-        
+
     hw_metrics = profile_model_efficiency(
         model=lgbm,
         test_input=X_test_flat[0:1],
@@ -62,12 +54,10 @@ def main():
         model_type="tabular",
         save_path="temp_microgrid_15min_lgbm"
     )
-    
-    # 6. Predict
-    print("Evaluating on Test Set...")
+
+    # 5. Predict and Inverse Scale
     preds = lgbm.predict(X_test_flat)
-    
-    # 7. Inverse Scaling
+
     def inverse_scale(data_flat):
         dummy = np.zeros((len(data_flat), scaler.mean_.shape[0]))
         dummy[:, TARGET_IDX] = data_flat
@@ -75,27 +65,27 @@ def main():
 
     preds_kw = inverse_scale(preds)
     targets_kw = inverse_scale(Y_test_np)
-    
-    # 8. Metrics
+
+    # 6. Metrics
     rmse = np.sqrt(mean_squared_error(targets_kw, preds_kw))
     mae = mean_absolute_error(targets_kw, preds_kw)
     wape = np.sum(np.abs(targets_kw - preds_kw)) / np.sum(np.abs(targets_kw)) * 100
-    
+
     print("\n--- 15-Minute-Ahead LightGBM Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
-    
+
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
-    
-    # 9. Visualization
+
+    # 7. Visualization
     plot_single_model_forecast(
-        targets_kw, 
-        preds_kw, 
-        start_idx=0, 
-        horizon=96, 
-        model_name="15-Min LightGBM", 
+        targets_kw,
+        preds_kw,
+        start_idx=0,
+        horizon=96,
+        model_name="15-Min LightGBM",
         save_path='lgbm_15min_ahead_forecast.png'
     )
 

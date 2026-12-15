@@ -1,5 +1,4 @@
 import numpy as np
-import torch
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 # Import components from the configured La Trobe pipeline
@@ -19,11 +18,11 @@ def flatten_sequences(X_hist, X_fut):
     """
     hist_np = X_hist.numpy()
     fut_np = X_fut.numpy()
-    
+
     # Flatten temporal and feature dimensions into a single vector per sample
     hist_flat = hist_np.reshape(hist_np.shape[0], -1)
     fut_flat = fut_np.reshape(fut_np.shape[0], -1)
-    
+
     # Concatenate the historical sequence features with the known future covariates
     return np.hstack([hist_flat, fut_flat])
 
@@ -32,13 +31,13 @@ def flatten_sequences(X_hist, X_fut):
 # ==============================================================================
 def main():
     # 1-Hour (4-Step) Configuration
-    HORIZON = 4              
-    SEQ_LEN = 96             
-    TARGET_IDX = 1           
-    COVARIATE_START_IDX = 2  
-    
+    HORIZON = 4
+    SEQ_LEN = 96
+    TARGET_IDX = 1
+    COVARIATE_START_IDX = 2
+
     print("--- Starting 1-Hour-Ahead XGBoost Pipeline ---")
-    
+
     # Slice sequences strictly on train (8 months) and test (Aug/Dec) for cross-model parity
     X_train_hist, X_train_fut, Y_train = create_safe_sequences(
         train_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
@@ -46,23 +45,23 @@ def main():
     X_test_hist, X_test_fut, Y_test = create_safe_sequences(
         test_df, seq_len=SEQ_LEN, horizon=HORIZON, target_idx=TARGET_IDX, covariate_start_idx=COVARIATE_START_IDX
     )
-    
-    # Flatten features into 2D matrices; keep targets 2D (N_samples, 96) for MultiOutputRegressor
+
+    # Flatten features into 2D matrices; keep targets 2D (N_samples, 4) for MultiOutputRegressor
     X_train_flat = flatten_sequences(X_train_hist, X_train_fut)
     Y_train_np = Y_train.numpy()
-    
+
     X_test_flat = flatten_sequences(X_test_hist, X_test_fut)
     Y_test_np = Y_test.numpy()
-    
+
     print(f"Train matrix: {X_train_flat.shape} -> {Y_train_np.shape} | Test matrix: {X_test_flat.shape}")
-    
+
     # Instantiate standardized XGBoost wrapped in MultiOutputRegressor from models.py
     _, _, _, xgb_model = get_tabular_models(horizon=HORIZON, include_xgb=True)
-    
+
     print("Fitting XGBoost 1-Hour Predictor...")
     with TrainingTimer(use_cuda=False) as timer:
         xgb_model.fit(X_train_flat, Y_train_np)
-        
+
     hw_metrics = profile_model_efficiency(
         model=xgb_model,
         test_input=X_test_flat[0:1],
@@ -70,10 +69,10 @@ def main():
         model_type="tabular",
         save_path="temp_1hr_xgboost"
     )
-    
+
     # Predict on the test set; returns shape (N_samples, 4)
     preds_np = xgb_model.predict(X_test_flat)
-    
+
     # Inverse Scaling function
     def inverse_scale(data_flat):
         dummy = np.zeros((len(data_flat), scaler.mean_.shape[0]))
@@ -83,29 +82,29 @@ def main():
     # Calculate metrics across the entire 4-step composite block
     preds_kw_flat = inverse_scale(preds_np.ravel())
     targets_kw_flat = inverse_scale(Y_test_np.ravel())
-    
+
     # Metrics
     rmse = np.sqrt(mean_squared_error(targets_kw_flat, preds_kw_flat))
     mae = mean_absolute_error(targets_kw_flat, preds_kw_flat)
     wape = np.sum(np.abs(targets_kw_flat - preds_kw_flat)) / np.sum(np.abs(targets_kw_flat)) * 100
-    
+
     print("\n--- 1-Hour-Ahead XGBoost Metrics (kW) ---")
     print(f"RMSE: {rmse:.2f} | MAE: {mae:.2f} | WAPE: {wape:.2f}%")
-    
-    # Visualization: Isolate the t+4 interval (index 3)
-    t4_preds = inverse_scale(preds_np[:, 3])
-    t4_targets = inverse_scale(Y_test_np[:, 3])
-    
+
     print("\n--- Hardware Efficiency Metrics ---")
     print(f"Inference Latency : {hw_metrics['inference_latency_seconds']:.6f} seconds")
     print(f"Training Latency  : {hw_metrics['training_latency_seconds']:.4f} seconds")
     print(f"Model Disk Size   : {hw_metrics['size_mb']:.4f} MB")
 
+    # Visualization: Isolate the t+4 interval (index 3) and plot a full 24h window (96 steps)
+    t4_preds = inverse_scale(preds_np[:, 3])
+    t4_targets = inverse_scale(Y_test_np[:, 3])
+
     plot_single_model_forecast(
         t4_targets,
         t4_preds,
         start_idx=0,
-        horizon=4,
+        horizon=96,
         model_name="1-Hour XGBoost (t+4 step)",
         save_path='xgboost_1hr_ahead_forecast.png'
     )
