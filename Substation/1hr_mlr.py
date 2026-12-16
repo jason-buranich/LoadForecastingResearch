@@ -6,6 +6,7 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error
 # Import components from the unified Substation pipeline
 from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
+from models import get_tabular_models
 from visualize import plot_single_model_forecast
 
 def flatten_for_tabular(X_hist, X_fut):
@@ -40,9 +41,7 @@ def main():
 
     print(f"Train matrix: {X_train_combined.shape} -> {Y_train_np.shape} | Test matrix: {X_test_combined.shape}")
 
-    # 4. Fixed Ridge(alpha=10.0) matches optimal 1hr regularization (2.93% WAPE vs 3.23% at alpha=500)
-    #    without RidgeCV search/serialization overhead
-    mlr = Ridge(alpha=10.0, solver='lsqr')
+    mlr, _, _ = get_tabular_models(horizon=HORIZON)
 
     print("Training 1-Hour MLR (Ridge Regression)...")
     with TrainingTimer(use_cuda=False) as timer:

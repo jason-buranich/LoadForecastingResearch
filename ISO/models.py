@@ -49,7 +49,7 @@ def get_tabular_models(horizon=96, random_state=42, include_xgb=False, n_jobs=4)
     Returns (mlr, rf, lgbm) by default for backward compatibility with existing
     scripts, or (mlr, rf, lgbm, xgb_model) when include_xgb=True.
     """
-    mlr = Ridge(alpha=500.0, solver='lsqr')
+    mlr = Ridge(alpha=500.0, solver='auto')
 
     rf_base = RandomForestRegressor(
         n_estimators=50,

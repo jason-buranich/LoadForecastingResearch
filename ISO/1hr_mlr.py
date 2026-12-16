@@ -6,6 +6,7 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error
 # Import core ISO pipeline components
 from data import train_df, test_df, scaler
 from slidingWindow import create_safe_sequences
+from models import get_tabular_models
 from visualize import plot_single_model_forecast
 
 def flatten_for_tabular(X_hist, X_fut):
@@ -40,9 +41,7 @@ def main():
 
     print(f"Train matrix: {X_train_combined.shape} -> {y_train.shape} | Test matrix: {X_test_combined.shape}")
 
-    # 4. Fixed Ridge (alpha=1.0 avoids over-regularizing the ~5.6k-row 1hr ISO split
-    #    and avoids RidgeCV search/attribute overhead in SWaP profiling)
-    mlr = Ridge(alpha=1.0, solver='lsqr')
+    mlr, _, _ = get_tabular_models(horizon=HORIZON)
 
     print("Training MLR (Ridge Regression)...")
     with TrainingTimer(use_cuda=False) as timer:
